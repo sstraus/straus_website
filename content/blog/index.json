@@ -1,6 +1,21 @@
 {
   "articles": [
     {
+      "slug": "aristocracy-of-expertise-ai-backlash",
+      "title": "The aristocracy of expertise and the politics of the electricity bill",
+      "date": "2026-11-13",
+      "description": "After the US midterms, real grid costs and much weaker local grievances are being channelled into a national agenda to slow AI. Who gains from it, where the thesis is weak, why the rules tend to protect incumbents, and what it means for Europe.",
+      "tags": [
+        "ai",
+        "politics",
+        "data-centers",
+        "regulation",
+        "energy",
+        "labor"
+      ],
+      "file": "2026-11-13-aristocracy-of-expertise-ai-backlash.md"
+    },
+    {
       "slug": "cheap-code-expensive-quality",
       "title": "Cheap code, expensive quality",
       "date": "2026-11-01",
