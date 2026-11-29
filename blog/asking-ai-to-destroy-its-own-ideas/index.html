@@ -17,7 +17,7 @@
     window.siteAnalytics.track("/blog/asking-ai-to-destroy-its-own-ideas/", "How We Started Asking AI To Destroy Its Own Ideas | Stefano Straus");
   </script>
   <title>How We Started Asking AI To Destroy Its Own Ideas | Stefano Straus</title>
-  <meta name="description" content="Most AI workflows are built around constructive reasoning. The shift to adversarial prompting, asking the model how its own proposals fail, produces completely different and often more valuable reasoning.">
+  <meta name="description" content="Most AI workflows are built around constructive reasoning. Asking the model how its own proposals fail produces very different and often more valuable reasoning.">
   <meta name="author" content="Stefano Straus">
   <link rel="canonical" href="https://straus.it/blog/asking-ai-to-destroy-its-own-ideas/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -25,11 +25,11 @@
 
   <!-- Open Graph -->
   <meta property="og:title" content="How We Started Asking AI To Destroy Its Own Ideas">
-  <meta property="og:description" content="Most AI workflows are built around constructive reasoning. The shift to adversarial prompting, asking the model how its own proposals fail, produces completely different and often more valuable reasoning.">
+  <meta property="og:description" content="Most AI workflows are built around constructive reasoning. Asking the model how its own proposals fail produces very different and often more valuable reasoning.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://straus.it/blog/asking-ai-to-destroy-its-own-ideas/">
-  <meta property="og:image" content="https://straus.it/img/profile.jpg">
-  <meta property="og:image:alt" content="Stefano Straus">
+  <meta property="og:image" content="https://straus.it/img/asking-ai-to-destroy-its-own-ideas-cover.png">
+  <meta property="og:image:alt" content="Stylised illustration: a robot architect swinging a wrecking ball at its own glowing blueprint tower, revealing the cracks and weak beams inside.">
   <meta property="og:site_name" content="Stefano Straus">
   <meta property="article:published_time" content="2026-05-21">
   <meta property="article:author" content="https://straus.it">
@@ -42,8 +42,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@StefanoStraus">
   <meta name="twitter:title" content="How We Started Asking AI To Destroy Its Own Ideas">
-  <meta name="twitter:description" content="Most AI workflows are built around constructive reasoning. The shift to adversarial prompting, asking the model how its own proposals fail, produces completely different and often more valuable reasoning.">
-  <meta name="twitter:image" content="https://straus.it/img/profile.jpg">
+  <meta name="twitter:description" content="Most AI workflows are built around constructive reasoning. Asking the model how its own proposals fail produces very different and often more valuable reasoning.">
+  <meta name="twitter:image" content="https://straus.it/img/asking-ai-to-destroy-its-own-ideas-cover.png">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -51,9 +51,9 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "How We Started Asking AI To Destroy Its Own Ideas",
-  "description": "Most AI workflows are built around constructive reasoning. The shift to adversarial prompting, asking the model how its own proposals fail, produces completely different and often more valuable reasoning.",
+  "description": "Most AI workflows are built around constructive reasoning. Asking the model how its own proposals fail produces very different and often more valuable reasoning.",
   "url": "https://straus.it/blog/asking-ai-to-destroy-its-own-ideas/",
-  "image": "https://straus.it/img/profile.jpg",
+  "image": "https://straus.it/img/asking-ai-to-destroy-its-own-ideas-cover.png",
   "author": {
     "@type": "Person",
     "name": "Stefano Straus",
@@ -135,76 +135,32 @@
         <span class="tag">#ai</span> <span class="tag">#prompting</span> <span class="tag">#strategy</span> <span class="tag">#adversarial-reasoning</span>
       </div>
     </header>
-<p>For a long time, most AI workflows have been built around a simple assumption: if the model produces a coherent answer, the reasoning behind it is probably solid enough.</p>
-<p>That assumption is starting to collapse.</p>
-<p>Every day people use AI to generate software architectures, marketing strategies, business plans, operational processes, pricing models, investment decks, sales campaigns and internal decision documents. The interaction pattern is almost always identical. We ask for a solution, the model produces a plausible answer, we refine it slightly, and then we move forward assuming the reasoning is sound.</p>
-<p>The problem is that large language models are extremely good at completing narratives. Much better than they are at challenging them.</p>
-<p>An LLM naturally tries to preserve coherence. It fills missing gaps, stabilizes assumptions, reduces ambiguity and converges quickly toward an answer that &quot;looks right&quot;. Even when the underlying logic is fragile.</p>
-<p>This becomes dangerous the moment AI stops being a writing assistant and starts influencing real operational decisions.</p>
-<p>Because most failures do not come from obviously bad ideas.</p>
-<p>They come from hidden assumptions.</p>
-<p>A market assumption that turns out false six months later. A customer behavior nobody validated. A dependency on a platform policy that suddenly changes. A pricing strategy based on unrealistic conversion expectations. A growth model that only works under perfect conditions. A rollout plan that collapses once real human behavior enters the system.</p>
+<img src="/img/asking-ai-to-destroy-its-own-ideas-cover.png" alt="Stylised illustration: a robot architect swinging a wrecking ball at its own glowing blueprint tower, revealing the cracks and weak beams inside." style="max-width:100%;height:auto"><p><img src="/img/asking-ai-to-destroy-its-own-ideas-cover.png" alt="Stylised illustration: a robot architect swinging a wrecking ball at its own glowing blueprint tower, revealing the cracks and weak beams inside."></p>
+<p>For a long time most AI workflows have been built around a simple assumption: if the model produces a coherent answer, the reasoning behind it is probably solid enough. That assumption is starting to break down. Every day people use AI to produce software architectures, marketing strategies, business plans, operational processes, pricing models, investor decks, sales campaigns and internal decision documents. The interaction pattern is almost always the same. We ask for a solution, the model produces a plausible answer, we refine it slightly, and then we move forward assuming the reasoning is sound.</p>
+<p>The problem is that large language models are much better at completing narratives than at challenging them. An LLM naturally tries to preserve coherence. It fills gaps, stabilizes assumptions, reduces ambiguity and converges quickly toward an answer that looks right, even when the underlying logic is fragile. This becomes dangerous the moment AI stops being a writing assistant and starts influencing real operational decisions, because most failures do not come from obviously bad ideas. They come from hidden assumptions.</p>
+<p>It might be a market assumption that turns out false six months later, a customer behavior nobody validated, or a dependency on a platform policy that suddenly changes. It might be a pricing strategy built on unrealistic conversion expectations, a growth model that only works under perfect conditions, or a rollout plan that collapses once real human behavior enters the system. None of these look dangerous on the page, which is exactly why they survive review.</p>
 <h2>The instinct experienced operators already have</h2>
-<p>The interesting part is that experienced operators already reason this way instinctively.</p>
-<p>The best strategists, engineers, founders and operators rarely react by saying &quot;good idea&quot;. They immediately start probing for failure:</p>
-<ul>
-<li>What assumption are we making without noticing?</li>
-<li>What breaks first?</li>
-<li>What only works in ideal conditions?</li>
-<li>What external dependency can suddenly invalidate the plan?</li>
-</ul>
-<p>At some point we realized something important.</p>
-<p>We could ask the AI to behave the same way.</p>
-<p>So we changed the prompting strategy entirely.</p>
-<p>Instead of asking the model to improve a solution, we started asking it to assume the solution had already failed and explain exactly how it happened.</p>
-<p>That single change produces completely different reasoning.</p>
-<p>The model stops defending the proposal and starts attacking it.</p>
+<p>Experienced operators already reason this way by instinct. The best strategists, engineers and founders rarely react to a proposal by calling it a good idea. They start probing for failure straight away. They look for the assumption nobody noticed, the part that breaks first, the piece that only works in ideal conditions and the external dependency that could invalidate the whole plan overnight. At some point we realized we could ask the AI to behave the same way.</p>
+<p>So we changed the prompting strategy entirely. Instead of asking the model to improve a solution, we started asking it to assume the solution had already failed and to explain exactly how it happened. That single change produces completely different reasoning, because the model stops defending the proposal and starts attacking it.</p>
 <h2>A marketing campaign that looked perfect on paper</h2>
-<p>A simple example came from a marketing campaign strategy generated by AI. The initial proposal looked convincing: strong positioning, aggressive social amplification, influencer partnerships and AI-generated content pipelines to accelerate production.</p>
-<p>Then we asked:</p>
-<p>&quot;Assume this campaign failed after six months. Explain why.&quot;</p>
-<p>The reasoning immediately changed direction.</p>
-<p>The model identified that the entire strategy depended on short-term engagement metrics instead of durable audience trust. It highlighted content saturation risks, declining authenticity perception, rising acquisition costs and overdependence on algorithmic visibility from platforms the company did not control.</p>
-<p>None of that appeared in the original proposal.</p>
+<p>A simple example came from a marketing campaign strategy generated by AI. The initial proposal looked convincing, with strong positioning, aggressive social amplification, influencer partnerships and AI-generated content pipelines to accelerate production. Then we gave the model a different instruction: &quot;Assume this campaign failed after six months. Explain why.&quot;</p>
+<p>The reasoning changed direction immediately. The model identified that the entire strategy depended on short-term engagement metrics instead of durable audience trust. It highlighted the risk of content saturation, a declining perception of authenticity, rising acquisition costs and an overdependence on algorithmic visibility from platforms the company did not control. None of that appeared in the original proposal.</p>
 <h2>An expansion plan that optimized for the wrong thing</h2>
-<p>Another example came from a SaaS expansion plan.</p>
-<p>The model generated a very detailed roadmap for entering multiple European markets simultaneously. On paper it looked efficient: centralized operations, unified messaging and shared onboarding flows.</p>
-<p>Then we asked:</p>
-<p>&quot;Assume the expansion created operational chaos instead of growth. What assumption failed first?&quot;</p>
-<p>Suddenly the model started reasoning about localization complexity, support fragmentation, regulatory divergence, inconsistent buyer expectations and internal coordination costs between sales, onboarding and customer success teams.</p>
-<p>The original reasoning optimized for execution speed. The adversarial reasoning optimized for survivability.</p>
+<p>Another example came from a SaaS expansion plan. The model generated a very detailed roadmap for entering several European markets at the same time. On paper it looked efficient, with centralized operations, unified messaging and shared onboarding flows. Then we told it to assume the expansion had created operational chaos instead of growth, and to identify which assumption failed first. Suddenly the model started reasoning about localization complexity, fragmented support, regulatory divergence, inconsistent buyer expectations and the coordination costs between sales, onboarding and customer success. The original reasoning optimized for execution speed. The adversarial reasoning optimized for survival.</p>
 <h2>The same pattern shows up everywhere</h2>
-<p>The same thing happens constantly in software and infrastructure.</p>
-<p>Ask an LLM to design a deployment workflow and it optimizes efficiency. Ask it how the system causes a cascading outage and suddenly it starts reasoning about rollback impossibilities, hidden coupling and operational blind spots.</p>
-<p>Ask it to generate a business model and it optimizes growth. Ask it how the company dies and it starts reasoning about customer concentration, platform dependency, margin erosion and market timing risk.</p>
-<p>Ask it to design an AI agent workflow and it optimizes autonomy. Ask it how the system slowly degrades over a year and it starts discussing prompt drift, hidden state accumulation and feedback loop corruption.</p>
-<h2>Constructive reasoning is the default. It should not be the only mode.</h2>
-<p>Most AI prompting today is still built around constructive reasoning. We ask models to build, optimize, improve and complete.</p>
-<p>But some of the most valuable reasoning in business and engineering has always been destructive.</p>
-<p>Premortems work this way. Chaos engineering works this way. Security red-teaming works this way. Good boardrooms work this way.</p>
-<p>Strong organizations are not built around proving ideas work. They are built around discovering how ideas fail before reality does it for them.</p>
-<p>AI should probably work the same way.</p>
-<h2>The hostile phase</h2>
-<p>Today, whenever the model generates a strategy, an architecture, a business plan, a campaign or an operational workflow, we add a second phase to the process.</p>
-<p>A hostile phase.</p>
-<p>We ask the model to attack every assumption it just made. To identify the first condition that would trigger collapse. To explain which dependency is most likely to fail within the next year.</p>
-<p>Or sometimes we ask an even simpler question:</p>
-<p>&quot;How does this project die?&quot;</p>
-<p>Very often, the answers become more valuable than the original proposal itself.</p>
-<h2>Generation is cheap. Validation is not.</h2>
-<p>AI generation is rapidly becoming cheap.</p>
-<p>Adversarial validation is not.</p>
-<p>The organizations that will benefit the most from AI are probably not the ones generating faster. They will be the ones learning how to challenge generated reasoning before acting on it.</p>
-<p>We should stop treating AI outputs as answers.</p>
-<p>They are hypotheses.</p>
-<p>And hypotheses should survive hostile questioning before humans trust them.</p>
+<p>The same thing happens in software and infrastructure. A deployment workflow designed by an LLM is usually optimized for efficiency, but when we ask how that system causes a cascading outage, the model starts reasoning about rollbacks that cannot actually be performed, hidden coupling and operational blind spots. A generated business model optimizes for growth, while the question of how the company dies brings out customer concentration, platform dependency, margin erosion and market timing. Agent workflows are designed for autonomy, and asking how they degrade over a year surfaces prompt drift, hidden state that accumulates and feedback loops that slowly corrupt themselves.</p>
+<h2>Adding a hostile phase</h2>
+<p>Most AI prompting today is still built around constructive reasoning. We ask models to build, optimize, improve and complete. Yet some of the most valuable reasoning in business and engineering has always been destructive. Premortems work this way, and so do chaos engineering, security red teaming and good boardrooms. Strong organizations are not built around proving that ideas work. They are built around discovering how ideas fail before reality does it for them, and AI should probably be used the same way.</p>
+<p>Today, whenever the model generates a strategy, an architecture, a business plan, a campaign or an operational workflow, we add a second, hostile phase to the process. We ask the model to attack every assumption it just made, to identify the first condition that would trigger a collapse and to explain which dependency is most likely to fail within the next year. Sometimes we ask something even simpler: &quot;How does this project die?&quot; Very often the answers turn out to be more valuable than the original proposal.</p>
+<h2>Generation is cheap, validation is not</h2>
+<p>AI generation is quickly becoming cheap, while adversarial validation is not. The organizations that benefit most from AI will probably not be the ones generating faster, but the ones learning how to challenge generated reasoning before acting on it. That means treating AI outputs as hypotheses rather than answers, and hypotheses should survive hostile questioning before anyone trusts them with a real decision.</p>
 
   </article>
   <div class="terminal-link">
     Read this in the <a href="/#read/asking-ai-to-destroy-its-own-ideas">terminal view</a>
   </div>
   <nav class="post-nav" aria-label="Post navigation">
-    <a class="post-nav-link prev" href="/blog/the-ultimate-prompt-myth-or-reality/" rel="prev"><span>&larr; Older</span>The Ultimate Prompt: Myth or Reality?</a>
+    <a class="post-nav-link prev" href="/blog/the-ultimate-prompt-myth-or-reality/" rel="prev"><span>&larr; Older</span>The Ultimate Prompt, Myth or Reality</a>
     <a class="post-nav-link next" href="/blog/github-stars-marketing-metric/" rel="next"><span>Newer &rarr;</span>GitHub Stars Are Becoming a Marketing Metric, Not a Quality Signal</a>
   </nav>
   <footer class="site-footer">

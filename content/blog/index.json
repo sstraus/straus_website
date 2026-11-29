@@ -81,33 +81,41 @@
       "slug": "open-source-but-not-if-you-use-ai",
       "title": "Open Source, But Not If You Use AI",
       "date": "2026-10-17",
-      "description": "Experimental anti-AI software licences restrict coding agents, training or AI products. I examine the differences and the implications for development workflows.",
+      "description": "Experimental anti-AI licences restrict coding agents, AI training or AI products in different ways. A look at how they differ, whether they can work and what they mean for development workflows.",
       "tags": ["ai", "open-source", "licensing", "coding-agents", "legal"],
-      "file": "2026-10-17-open-source-but-not-if-you-use-ai.md"
+      "file": "2026-10-17-open-source-but-not-if-you-use-ai.md",
+      "cover": "img/open-source-but-not-if-you-use-ai-cover.png",
+      "coverAlt": "Stylised illustration: an open wooden gate made of code brackets with a small robot arm politely stopped by a velvet rope while a human developer walks through."
     },
     {
       "slug": "french-supermarket-fridge-hack",
       "title": "The French Fridge Hack Is Not About the Fridge",
       "date": "2026-10-14",
-      "description": "Around 700 French supermarkets lost their refrigeration to compromised Danfoss and Copeland controllers. The real lesson is asset intelligence, and an economic gap that AI keeps widening: finding old equipment gets cheaper while replacing it does not.",
+      "description": "Around 700 French supermarkets lost their refrigeration to compromised Danfoss and Copeland controllers. The real lesson is asset intelligence, and an economic gap that AI keeps widening, since finding old equipment gets cheaper while replacing it does not.",
       "tags": ["security", "iot", "ot", "ai", "asset-management"],
-      "file": "2026-10-14-french-supermarket-fridge-hack.md"
+      "file": "2026-10-14-french-supermarket-fridge-hack.md",
+      "cover": "img/french-supermarket-fridge-hack-cover.png",
+      "coverAlt": "Stylised illustration: rows of supermarket refrigerated display cases going dark and frosting over while a tiny glowing old controller box on the wall leaks red network lines."
     },
     {
       "slug": "gemini-4-argon-no-single-ranking",
       "title": "Gemini 4 Argon Changes the Ranking, but There Is No Longer One Ranking",
       "date": "2026-10-10",
-      "description": "Gemini 4 Argon leads the Vals Index and Finance Agent v2, ties Astra on Artificial Analysis and finishes seventh of eight on CUA-bench. A source-checked look at why a single frontier ranking no longer works.",
+      "description": "Gemini 4 Argon leads the Vals Index and Finance Agent v2, ties GPT-6 Astra on Artificial Analysis and finishes seventh of eight on CUA-bench. Why a single frontier ranking no longer works.",
       "tags": ["ai", "llm", "gemini", "claude", "gpt", "benchmarks"],
-      "file": "2026-10-10-gemini-4-argon-no-single-ranking.md"
+      "file": "2026-10-10-gemini-4-argon-no-single-ranking.md",
+      "cover": "img/gemini-4-argon-no-single-ranking-cover.png",
+      "coverAlt": "Stylised illustration: several separate podiums on different floating islands, each with a different abstract AI orb on top, no single tallest podium."
     },
     {
       "slug": "insulting-claude-usage-policy",
       "title": "Insulting Claude Is Now a Usage Policy Question",
       "date": "2026-10-10",
-      "description": "Anthropic now forbids sustained abuse of Claude, right after 5.5 fixed the behaviour that made people angry. The policy looks like insurance for the next bad release, and the classifier behind it raises real questions about training opt-outs and retention.",
+      "description": "Anthropic now forbids sustained and needless abuse of Claude, right after Opus 5.5 fixed the behaviour that made people angry. The rule looks like insurance for the next bad release, and the classifier behind it raises real questions about training opt-outs and retention.",
       "tags": ["ai", "claude", "anthropic", "privacy", "policy"],
-      "file": "2026-10-10-insulting-claude-usage-policy.md"
+      "file": "2026-10-10-insulting-claude-usage-policy.md",
+      "cover": "img/insulting-claude-usage-policy-cover.png",
+      "coverAlt": "Stylised illustration: a calm stylised AI assistant figure behind a translucent shield as angry speech bubbles with scribbles bounce off it, a referee whistle floating nearby."
     },
     {
       "slug": "herd-effect-of-vibe-coding",
@@ -115,23 +123,29 @@
       "date": "2026-09-26",
       "description": "Narrow technical observations get compressed into absolute claims as they travel through social feeds. Vibe coding now turns those claims into software in a weekend, and the software makes the claim look validated.",
       "tags": ["ai", "vibe-coding", "open-source", "social-media", "engineering"],
-      "file": "2026-09-26-herd-effect-of-vibe-coding.md"
+      "file": "2026-09-26-herd-effect-of-vibe-coding.md",
+      "cover": "img/herd-effect-of-vibe-coding-cover.png",
+      "coverAlt": "Stylised illustration: a herd of identical sheep made of glowing code blocks running in the same direction over a cliff edge toward a shiny laptop, one sheep stopping to look."
     },
     {
       "slug": "when-more-precise-ai-feels-less-clear",
       "title": "When More Precise AI Feels Less Clear",
       "date": "2026-08-19",
-      "description": "Opus answers became longer and more complete as many people found them harder to absorb. A 20-response benchmark shows why machine-scored coverage and human comprehension can move in opposite directions.",
+      "description": "Opus answers became longer and more complete just as many people found them harder to absorb. A 20-response benchmark shows why machine-scored coverage and human comprehension can move in opposite directions.",
       "tags": ["ai", "llm", "claude", "comprehension", "evaluation"],
-      "file": "2026-08-19-when-more-precise-ai-feels-less-clear.md"
+      "file": "2026-08-19-when-more-precise-ai-feels-less-clear.md",
+      "cover": "img/when-more-precise-ai-feels-less-clear-cover.png",
+      "coverAlt": "Stylised illustration: a person facing an enormous dense wall of perfectly arranged tiny text blocks, a small clear lantern in their hand."
     },
     {
       "slug": "measured-codex-claude-grok-one-defect",
       "title": "I Left Grok Out of the Last Benchmark",
       "date": "2026-08-18",
-      "description": "A coding-agent benchmark on reasoning, finding stale claims in text, then time and cost. The first ranking was Codex versus Claude. Grok was not in the table. On the same harness it went 10/10.",
+      "description": "A coding agent benchmark on reasoning, finding stale claims in text, time and cost. The first ranking was Codex versus Claude and Grok was not in the table. On the same harness it scored 10 out of 10.",
       "tags": ["ai", "llm", "coding", "benchmarks", "grok", "claude", "codex"],
-      "file": "2026-08-18-measured-codex-claude-grok-one-defect.md"
+      "file": "2026-08-18-measured-codex-claude-grok-one-defect.md",
+      "cover": "img/measured-codex-claude-grok-one-defect-cover.png",
+      "coverAlt": "Stylised illustration: three abstract robot runners on a laboratory test track with a stopwatch and a magnifying glass revealing one small crack in a block of code."
     },
     {
       "slug": "coding-ai-one-horse-race",
@@ -139,15 +153,19 @@
       "date": "2026-08-04",
       "description": "Anthropic is no longer the only reference for AI-assisted development. Codex, Grok 4.5 and the strongest Chinese models are now genuinely competitive, and the real advantage comes from orchestrating several of them, each doing the work it is best suited for.",
       "tags": ["ai", "llm", "coding", "tooling", "orchestration"],
-      "file": "2026-08-04-coding-ai-one-horse-race.md"
+      "file": "2026-08-04-coding-ai-one-horse-race.md",
+      "cover": "img/coding-ai-one-horse-race-cover.png",
+      "coverAlt": "Stylised illustration: a horse race where several different stylised mechanical horses run neck and neck, a conductor figure in the stands orchestrating them."
     },
     {
       "slug": "training-ai-to-talk-to-ai",
       "title": "Are We Training AI To Talk Only To Other AI?",
       "date": "2026-08-03",
-      "description": "The more capable coding models become, the less pleasant they are to work with. From RLHF to RLAIF, Constitutional AI and verifier-based reinforcement learning, the evaluation chain is increasingly made of models judging models, and the optimization target quietly moves from communicating with people to communicating with machines.",
+      "description": "The more capable coding models become, the less pleasant they are to work with. From RLHF to RLAIF, Constitutional AI and verifier-based reinforcement learning, more of the evaluation chain is made of models judging models, and the target quietly moves from communicating with people to communicating with machines.",
       "tags": ["ai", "llm", "training", "rlhf", "product"],
-      "file": "2026-08-03-training-ai-to-talk-to-ai.md"
+      "file": "2026-08-03-training-ai-to-talk-to-ai.md",
+      "cover": "img/training-ai-to-talk-to-ai-cover.png",
+      "coverAlt": "Stylised illustration: two robot heads in profile talking to each other in a closed loop of speech bubbles while a human stands outside the loop looking puzzled."
     },
     {
       "slug": "the-map-is-not-the-territory",
@@ -155,7 +173,9 @@
       "date": "2026-07-07",
       "description": "A working prototype and a production system look alike, which is exactly the trap. AI collapsed the cost of drawing the map while the territory stayed as hard as ever, and that is why experience is becoming more valuable, not less.",
       "tags": ["ai", "software-engineering", "production", "experience", "engineering"],
-      "file": "2026-07-07-the-map-is-not-the-territory.md"
+      "file": "2026-07-07-the-map-is-not-the-territory.md",
+      "cover": "img/the-map-is-not-the-territory-cover.png",
+      "coverAlt": "Stylised illustration: a neat glowing paper map of a city laid over rugged dark mountainous terrain full of cracks and rivers that the map does not show."
     },
     {
       "slug": "personal-guarantee-keeps-italy-small",
@@ -163,87 +183,109 @@
       "date": "2026-07-05",
       "description": "A conversation about Italy's stagnant productivity keeps returning to firm size, and to the personal guarantees and family legacy that quietly keep companies small on purpose.",
       "tags": ["italy", "productivity", "entrepreneurship", "economics", "business"],
-      "file": "2026-07-05-personal-guarantee-keeps-italy-small.md"
+      "file": "2026-07-05-personal-guarantee-keeps-italy-small.md",
+      "cover": "img/personal-guarantee-keeps-italy-small-cover.png",
+      "coverAlt": "Stylised illustration: a small Italian artisan workshop inside a glass jar, the owner holding a heavy chain attached to his house key, rolling hills and cypress trees in the background."
     },
     {
       "slug": "mistral-strategy-not-scale",
       "title": "Mistral Did Not Lose Because Europe Cannot Build AI",
       "date": "2026-06-14",
-      "description": "Why Mistral fell behind: an analysis of model competition, European AI sovereignty and the opportunity to build a trusted enterprise platform.",
+      "description": "Mistral did not fall behind for lack of GPUs or funding. A look at model competition, European AI sovereignty and the missed chance to become the trusted enterprise platform for Europe.",
       "tags": ["ai", "mistral", "europe", "strategy", "enterprise"],
-      "file": "2026-06-14-mistral-strategy-not-scale.md"
+      "file": "2026-06-14-mistral-strategy-not-scale.md",
+      "cover": "img/mistral-strategy-not-scale-cover.png",
+      "coverAlt": "Stylised illustration: a stylised European sailboat with a wind-filled sail at a crossroads of sea routes, one route leading to a fortress of enterprise buildings left unexplored."
     },
     {
       "slug": "github-stars-marketing-metric",
       "title": "GitHub Stars Are Becoming a Marketing Metric, Not a Quality Signal",
       "date": "2026-06-02",
-      "description": "There is now an open market selling GitHub stars, forks, and engagement. Stars increasingly measure launch execution, not engineering quality. Here is what I read instead before trusting a repository.",
+      "description": "An open market now sells GitHub stars, forks and engagement, so stars increasingly measure launch execution rather than engineering quality. What I read instead before trusting a repository.",
       "tags": ["open-source", "github", "metrics", "engineering"],
-      "file": "2026-06-02-github-stars-marketing-metric.md"
+      "file": "2026-06-02-github-stars-marketing-metric.md",
+      "cover": "img/github-stars-marketing-metric-cover.png",
+      "coverAlt": "Stylised illustration: a repository folder icon covered in shiny gold stars being sold from a street vendor cart, a developer with a magnifying glass inspecting the code underneath."
     },
     {
       "slug": "asking-ai-to-destroy-its-own-ideas",
       "title": "How We Started Asking AI To Destroy Its Own Ideas",
       "date": "2026-05-21",
-      "description": "Most AI workflows are built around constructive reasoning. The shift to adversarial prompting, asking the model how its own proposals fail, produces completely different and often more valuable reasoning.",
+      "description": "Most AI workflows are built around constructive reasoning. Asking the model how its own proposals fail produces very different and often more valuable reasoning.",
       "tags": ["ai", "prompting", "strategy", "adversarial-reasoning"],
-      "file": "2026-05-21-asking-ai-to-destroy-its-own-ideas.md"
+      "file": "2026-05-21-asking-ai-to-destroy-its-own-ideas.md",
+      "cover": "img/asking-ai-to-destroy-its-own-ideas-cover.png",
+      "coverAlt": "Stylised illustration: a robot architect swinging a wrecking ball at its own glowing blueprint tower, revealing the cracks and weak beams inside."
     },
     {
       "slug": "the-ultimate-prompt-myth-or-reality",
-      "title": "The Ultimate Prompt: Myth or Reality?",
+      "title": "The Ultimate Prompt, Myth or Reality",
       "date": "2026-05-08",
-      "description": "The golden prompt does not exist. What prompts like these actually do is compress uncertainty, amplify confidence, and degrade collaborative reasoning.",
+      "description": "The golden prompt does not exist. Prompts that promise a brutally honest genius mostly compress uncertainty, amplify confidence and degrade collaborative reasoning.",
       "tags": ["ai", "prompting", "llm", "misconceptions"],
-      "file": "2026-05-08-the-ultimate-prompt-myth-or-reality.md"
+      "file": "2026-05-08-the-ultimate-prompt-myth-or-reality.md",
+      "cover": "img/the-ultimate-prompt-myth-or-reality-cover.png",
+      "coverAlt": "Stylised illustration: a golden magic scroll on a pedestal under a spotlight, cracked and hollow, with a small human and AI figure working together at a simple desk beside it."
     },
     {
       "slug": "subq-sparse-attention-new-regime",
-      "title": "SubQ and the End of Quadratic Attention: Breakthrough or Familiar Promise?",
+      "title": "SubQ and the End of Quadratic Attention, Breakthrough or Familiar Promise",
       "date": "2026-05-05",
-      "description": "A seed-stage startup claims to have solved quadratic attention at frontier scale. The benchmarks are aggressive, the history is brutal, and the implications are structural.",
+      "description": "A seed-stage startup claims to have solved quadratic attention at frontier scale. The benchmarks are aggressive, the history of the field is unforgiving and the implications would be structural.",
       "tags": ["ai", "architecture", "attention", "infrastructure", "model-design"],
-      "file": "2026-05-05-subq-sparse-attention-new-regime.md"
+      "file": "2026-05-05-subq-sparse-attention-new-regime.md",
+      "cover": "img/subq-sparse-attention-new-regime-cover.png",
+      "coverAlt": "Stylised illustration: a vast grid of glowing connection lines between tokens thinning out into a sparse elegant network, a question mark shaped constellation above."
     },
     {
       "slug": "design-in-2026-when-everything-looks-the-same",
-      "title": "Converge or Disappear: AI Is Flattening Design Into Irrelevance",
+      "title": "Converge or Disappear, AI Is Flattening Design",
       "date": "2026-04-06",
-      "description": "AI collapsed the barrier to building. Now the competitive advantage is judgment, taste, and visible intention.",
+      "description": "AI has collapsed the barrier to building, so the competitive advantage moves to judgment, taste and visible intention.",
       "tags": ["design", "ai", "product", "craft"],
-      "file": "2026-04-06-design-in-2026-when-everything-looks-the-same.md"
+      "file": "2026-04-06-design-in-2026-when-everything-looks-the-same.md",
+      "cover": "img/design-in-2026-when-everything-looks-the-same-cover.png",
+      "coverAlt": "Stylised illustration: endless rows of identical grey app screens and one distinctive hand-crafted colourful interface standing out in the middle."
     },
     {
       "slug": "mcpmaccontrol-computer-use-before-claude",
       "title": "I Built Claude's Computer Use Before Claude Did. Then I Forgot to Tell Anyone.",
       "date": "2026-04-05",
-      "description": "MCPMacControl is an MCP server that gives Claude real eyes and hands on macOS, not just the browser. Why the token bill does not explode, the safety layer that tells you when the AI is driving, and the macOS permissions detail that shaped the architecture.",
+      "description": "MCPMacControl is an MCP server that gives Claude eyes and hands on the whole Mac, not just the browser. How it keeps the token bill under control, the safety layer that shows when the AI is driving, and the macOS permissions detail that shaped the architecture.",
       "tags": ["ai", "claude-code", "mcp", "macos", "automation", "agents"],
-      "file": "2026-04-05-mcpmaccontrol-computer-use-before-claude.md"
+      "file": "2026-04-05-mcpmaccontrol-computer-use-before-claude.md",
+      "cover": "img/mcpmaccontrol-computer-use-before-claude-cover.png",
+      "coverAlt": "Stylised illustration: a sleek desktop computer with robotic hands emerging from the screen, operating its own mouse and keyboard, a glowing border around the display signalling the AI is in control."
     },
     {
       "slug": "claude-code-source-leak-anatomy",
-      "title": "Anatomy of the Claude Code Source Leak: What 512K Lines of TypeScript Reveal",
+      "title": "Anatomy of the Claude Code Source Leak and What 512K Lines of TypeScript Reveal",
       "date": "2026-04-01",
-      "description": "Inside the Claude Code source leak: TypeScript architecture, prompt caching, context management and telemetry, plus lessons for release pipelines.",
+      "description": "What the accidental publication of the Claude Code TypeScript source shows about prompt caching, context management, telemetry and internal tooling, and why release pipelines are attack surface.",
       "tags": ["ai", "claude-code", "security", "software-engineering", "anthropic"],
-      "file": "2026-04-01-claude-code-source-leak-anatomy.md"
+      "file": "2026-04-01-claude-code-source-leak-anatomy.md",
+      "cover": "img/claude-code-source-leak-anatomy-cover.png",
+      "coverAlt": "Stylised illustration: an anatomical cutaway of a cardboard shipping package spilling out thousands of glowing code lines and gears, like a dissected specimen."
     },
     {
       "slug": "turboquant-end-of-gpu-scarcity",
       "title": "TurboQuant and the End of GPU Scarcity",
       "date": "2026-03-25",
-      "description": "Google's TurboQuant compresses model memory by 6x with no retraining. When one GPU does the work of six, the economics of AI change for everyone.",
+      "description": "Google's TurboQuant compresses the key-value cache by at least 6x with no retraining. Why cheaper memory per session changes the economics of running AI models.",
       "tags": ["ai", "google", "quantization", "infrastructure"],
-      "file": "2026-03-25-turboquant-end-of-gpu-scarcity.md"
+      "file": "2026-03-25-turboquant-end-of-gpu-scarcity.md",
+      "cover": "img/turboquant-end-of-gpu-scarcity-cover.png",
+      "coverAlt": "Stylised illustration: a giant memory block being compressed in a hydraulic press into a small dense glowing cube next to a row of GPUs."
     },
     {
       "slug": "supply-chain-attacks-love-ai-assisted-development",
       "title": "Supply Chain Attacks Love AI-Assisted Development",
       "date": "2026-03-24",
-      "description": "AI-assisted development optimizes for speed, not trust. The LiteLLM incident shows what happens when nobody reads the dependency graph anymore.",
+      "description": "AI-assisted development optimises for speed, not trust. The LiteLLM compromise on PyPI shows what happens when nobody reads the dependency graph anymore.",
       "tags": ["ai", "security", "software-engineering"],
-      "file": "2026-03-24-supply-chain-attacks-love-ai-assisted-development.md"
+      "file": "2026-03-24-supply-chain-attacks-love-ai-assisted-development.md",
+      "cover": "img/supply-chain-attacks-love-ai-assisted-development-cover.png",
+      "coverAlt": "Stylised illustration: a long conveyor belt of software package boxes feeding a fast robot builder, one box hiding a snake inside."
     },
     {
       "slug": "the-accountability-gap",
@@ -251,135 +293,169 @@
       "date": "2026-02-21",
       "description": "AI collapses the cost of building software. It does not collapse the cost of being accountable when it breaks.",
       "tags": ["ai", "enterprise", "saas", "governance", "accountability"],
-      "file": "2026-02-21-the-accountability-gap.md"
+      "file": "2026-02-21-the-accountability-gap.md",
+      "cover": "img/the-accountability-gap-cover.png",
+      "coverAlt": "Stylised illustration: a cheap fast-built software tower made of blocks by robot cranes, cracking at the base, with a single human holding a pager standing alone beneath it at night."
     },
     {
       "slug": "the-blog-post-selloff",
       "title": "The Blog Post Selloff",
       "date": "2026-02-21",
-      "description": "When Anthropic publishes a blog post, billions in market cap evaporate. The market conflates a well-designed skill with a fully displaced platform.",
+      "description": "When Anthropic publishes a blog post, billions in market cap evaporate. The market confuses a well-designed skill with a fully displaced platform.",
       "tags": ["ai", "markets", "anthropic", "saas", "cybersecurity", "market-dynamics"],
-      "file": "2026-02-21-the-blog-post-selloff.md"
+      "file": "2026-02-21-the-blog-post-selloff.md",
+      "cover": "img/the-blog-post-selloff-cover.png",
+      "coverAlt": "Stylised illustration: a single sheet of paper floating down onto a stock market trading floor where giant red arrows crash downward."
     },
     {
       "slug": "minimax-kimi-multipolar-ai",
       "title": "MiniMax, Kimi, and the End of the US-Only AI Narrative",
       "date": "2026-02-13",
-      "description": "On the benchmarks that matter for AI-driven software systems, Chinese models are no longer trailing. Model selection is now a workload decision.",
+      "description": "On the benchmarks that matter for AI-driven software systems, Chinese models are no longer trailing. Model selection is becoming a workload decision.",
       "tags": ["ai", "benchmarks", "minimax", "kimi", "model-selection"],
-      "file": "2026-02-13-minimax-kimi-multipolar-ai.md"
+      "file": "2026-02-13-minimax-kimi-multipolar-ai.md",
+      "cover": "img/minimax-kimi-multipolar-ai-cover.png",
+      "coverAlt": "Stylised illustration: a globe with several glowing AI towers rising from different continents connected by light, East Asian towers as tall as American ones."
     },
     {
       "slug": "saaspocalypse-thin-application-layer",
       "title": "The SaaSpocalypse Is a Clarification, Not a Collapse",
       "date": "2026-02-04",
-      "description": "What the market panic over Anthropic's releases reveals about where defensibility actually lives",
+      "description": "What the market panic over Anthropic's Cowork plugins reveals about where defensibility actually lives in the application layer.",
       "tags": ["ai", "saas", "foundation-models", "software-architecture", "market-dynamics"],
-      "file": "2026-02-04-saaspocalypse-thin-application-layer.md"
+      "file": "2026-02-04-saaspocalypse-thin-application-layer.md",
+      "cover": "img/saaspocalypse-thin-application-layer-cover.png",
+      "coverAlt": "Stylised illustration: a layered cake cross-section where the thin top icing layer is peeled away revealing solid data and workflow layers below."
     },
     {
       "slug": "keyboards-survive-voice-computing",
       "title": "The Noise Problem Nobody Talks About",
       "date": "2026-01-29",
-      "description": "Christian Klein predicts keyboards will disappear in three years. The constraint is social, not technical.",
+      "description": "SAP's CEO expects typing to fade within a few years as voice takes over. The constraint is social, not technical.",
       "tags": ["ai", "voice-computing", "predictions", "work"],
-      "file": "2026-01-29-keyboards-survive-voice-computing.md"
+      "file": "2026-01-29-keyboards-survive-voice-computing.md",
+      "cover": "img/keyboards-survive-voice-computing-cover.png",
+      "coverAlt": "Stylised illustration: a busy open-plan office full of people talking to their computers creating a chaos of overlapping sound waves, one person quietly typing on a keyboard."
     },
     {
       "slug": "the-junior-developer-problem",
       "title": "The Junior Developer Problem",
       "date": "2026-01-25",
-      "description": "Why investing in junior developers no longer makes sense for many companies, and what newcomers must do to survive",
+      "description": "Why investing in junior developers no longer makes sense for many companies, and what newcomers must do to stay relevant.",
       "tags": ["ai", "careers", "hiring", "industry-trends"],
-      "file": "2026-01-25-the-junior-developer-problem.md"
+      "file": "2026-01-25-the-junior-developer-problem.md",
+      "cover": "img/the-junior-developer-problem-cover.png",
+      "coverAlt": "Stylised illustration: a tall ladder leaning on a wall where the lower rungs are missing, a young developer at the bottom looking up at senior developers and robots above."
     },
     {
       "slug": "interpreting-2025-tech-layoffs",
       "title": "Interpreting 2025 Tech Layoffs Without the Hype",
       "date": "2026-01-18",
-      "description": "What the data actually shows when you check the numbers behind the narrative",
+      "description": "What the numbers behind the 2025 tech layoffs narrative actually show, and why employability depends more on reducing cost, risk and chaos than on job titles.",
       "tags": ["tech-industry", "layoffs", "data-analysis", "employability"],
-      "file": "2026-01-18-interpreting-2025-tech-layoffs.md"
+      "file": "2026-01-18-interpreting-2025-tech-layoffs.md",
+      "cover": "img/interpreting-2025-tech-layoffs-cover.png",
+      "coverAlt": "Stylised illustration: an office building with some lit windows going dark, a calm analyst figure looking at a simple chart through a magnifying glass, cutting through fog."
     },
     {
       "slug": "what-n8n-teaches-about-automation",
       "title": "What n8n Actually Teaches You About Automation",
       "date": "2026-01-17",
-      "description": "The constraints and disciplines that separate automation systems that survive from those that collapse",
+      "description": "The constraints that decide whether an n8n workflow survives or collapses, from data shape and visible decisions to pinned data, real executions and readable nodes.",
       "tags": ["automation", "n8n", "workflows", "systems-thinking"],
-      "file": "2026-01-17-what-n8n-teaches-about-automation.md"
+      "file": "2026-01-17-what-n8n-teaches-about-automation.md",
+      "cover": "img/what-n8n-teaches-about-automation-cover.png",
+      "coverAlt": "Stylised illustration: a tidy network of connected workflow nodes like pipes and valves carrying glowing data packets, one node opened to show its inner gears."
     },
     {
       "slug": "from-code-to-intent",
-      "title": "From Code to Intent - Why Software Development Is Changing Its Core Model",
+      "title": "From Code to Intent, Why Software Development Is Changing Its Core Model",
       "date": "2026-01-16",
-      "description": "The shift from instruction-based programming to intent-based systems and what it means for developers",
+      "description": "How AI agents move the core of software development from writing code to declaring intent, and why validation, tests and review become the real engineering work.",
       "tags": ["ai", "development", "intent-based-programming", "paradigm-shift"],
-      "file": "2026-01-16-from-code-to-intent.md"
+      "file": "2026-01-16-from-code-to-intent.md",
+      "cover": "img/from-code-to-intent-cover.png",
+      "coverAlt": "Stylised isometric illustration: a person on a platform looks at a glowing architectural plan from which light flows down and assembles blocks of code."
     },
     {
       "slug": "option-key-model-switcher",
-      "title": "The Option+P Trap: Why Claude Code's Model Switcher Doesn't Work on macOS",
+      "title": "The Option+P Trap, Why Claude Code's Model Switcher Doesn't Work on macOS",
       "date": "2026-01-15",
-      "description": "Why Option+P produces π instead of switching models and how to fix it",
+      "description": "Why Option+P types a π instead of opening the Claude Code model picker on macOS, how to enable Option as Meta in each terminal and what that setting costs.",
       "tags": ["ai", "claude-code", "macos", "keyboard-shortcuts", "troubleshooting"],
-      "file": "2026-01-15-option-key-model-switcher.md"
+      "file": "2026-01-15-option-key-model-switcher.md",
+      "cover": "img/option-key-model-switcher-cover.png",
+      "coverAlt": "Stylised illustration: a macOS-style keyboard with one Option key glowing, a small pi symbol floating out of it instead of a menu, inside a terminal window frame."
     },
     {
       "slug": "vibe-code-better-with-claude-code",
-      "title": "8 Ways to Vibe-Code Better with Claude Code",
+      "title": "Building the System Around Claude Code",
       "date": "2026-01-10",
-      "description": "The system around the prompt matters more than the prompt itself",
+      "description": "Better sessions with Claude Code come from the system around the prompt: instructions file, tasks, feedback loops, MCP, skills, memory, parallel agents and a real workspace.",
       "tags": ["ai", "claude-code", "vibe-coding", "productivity", "development"],
-      "file": "2026-01-10-vibe-code-better-with-claude-code.md"
+      "file": "2026-01-10-vibe-code-better-with-claude-code.md",
+      "cover": "img/vibe-code-better-with-claude-code-cover.png",
+      "coverAlt": "Stylised isometric illustration: a developer at a desk at the centre of a control room with floating terminals, a checklist, an archive and several small robots working in parallel, connected to servers and databases."
     },
     {
       "slug": "ralph-wiggum-autonomous-loops",
-      "title": "Ralph Wiggum - Autonomous Loops for Claude Code",
+      "title": "Ralph Wiggum, Autonomous Loops for Claude Code",
       "date": "2026-01-09",
-      "description": "The bash loop technique that took over AI development",
+      "description": "Ralph Wiggum is a simple loop that keeps Claude Code working on a task until it is done. How it works, where it fits, what it costs and where it fails.",
       "tags": ["ai", "claude-code", "ralph-wiggum", "automation", "development"],
-      "file": "2026-01-09-ralph-wiggum-autonomous-loops.md"
+      "file": "2026-01-09-ralph-wiggum-autonomous-loops.md",
+      "cover": "img/ralph-wiggum-autonomous-loops-cover.png",
+      "coverAlt": "Stylised isometric illustration: small robots run on a looped track carrying increasingly complete blocks of code toward a portal with a green checkmark and a lap counter."
     },
     {
       "slug": "native-lsp-in-claude-code",
-      "title": "Native LSP in Claude Code: The End of Serena and Workarounds",
+      "title": "Native LSP in Claude Code, the End of Serena and Workarounds",
       "date": "2026-01-08",
-      "description": "How native LSP support in Claude Code 2.0.74 makes Serena MCP and manual gopls commands obsolete",
+      "description": "How the native LSP plugins added in Claude Code 2.0.74 replace Serena MCP and manual gopls instructions for most projects, and where Serena still has a role.",
       "tags": ["ai", "claude-code", "lsp", "gopls", "development"],
-      "file": "2026-01-08-native-lsp-in-claude-code.md"
+      "file": "2026-01-08-native-lsp-in-claude-code.md",
+      "cover": "img/native-lsp-in-claude-code-cover.png",
+      "coverAlt": "Stylised illustration: an AI assistant figure plugged directly into a glowing code map with symbol links and references, older tangled adapter cables discarded on the floor."
     },
     {
       "slug": "claude-code-subagents-hidden-superpower",
-      "title": "Claude Code Subagents: The Hidden Superpower You're Not Using",
+      "title": "Claude Code Subagents, the Underused Feature Worth Knowing",
       "date": "2026-01-08",
-      "description": "How to use competing subagents for better code reviews and why a little pressure makes AI work harder",
+      "description": "How to use competing Claude Code subagents for more thorough code reviews, why framing the task as a competition helps and how custom subagents work.",
       "tags": ["ai", "claude-code", "subagents", "code-review", "development"],
-      "file": "2026-01-08-claude-code-subagents-hidden-superpower.md"
+      "file": "2026-01-08-claude-code-subagents-hidden-superpower.md",
+      "cover": "img/claude-code-subagents-hidden-superpower-cover.png",
+      "coverAlt": "Stylised illustration: two small robot reviewers competing with magnifying glasses over the same block of code, a main robot coordinating them from above."
     },
     {
       "slug": "beads-task-tracking-for-ai-agents",
-      "title": "Beads - External Memory for AI Agents",
+      "title": "Beads, External Memory for AI Agents",
       "date": "2026-01-07",
-      "description": "The task tracker that gives AI agents persistent memory across sessions",
+      "description": "Beads is a git-backed issue tracker that gives AI agents a memory they can query across sessions, branches and machines, with real dependencies between tasks.",
       "tags": ["ai", "claude-code", "beads", "task-tracking", "development"],
-      "file": "2026-01-07-beads-task-tracking-for-ai-agents.md"
+      "file": "2026-01-07-beads-task-tracking-for-ai-agents.md",
+      "cover": "img/beads-task-tracking-for-ai-agents-cover.png",
+      "coverAlt": "Stylised illustration: a string of glowing beads forming a dependency graph that a robot holds like a memory necklace, git branch lines in the background."
     },
     {
       "slug": "welcome-to-my-terminal",
       "title": "Welcome to My Terminal",
       "date": "2026-01-04",
-      "description": "An introduction to this unusual website and why I built it this way",
+      "description": "An introduction to this terminal-style website, how it is built and the commands you can use to explore it.",
       "tags": ["meta", "personal"],
-      "file": "2026-01-04-welcome-to-my-terminal.md"
+      "file": "2026-01-04-welcome-to-my-terminal.md",
+      "cover": "img/welcome-to-my-terminal-cover.png",
+      "coverAlt": "Stylised illustration: a cosy retro computer terminal glowing green on a desk, its screen opening like a door into a starry world of command prompts."
     },
     {
       "slug": "building-software-without-writing-it-first",
       "title": "Building Software Without Writing It First",
       "date": "2026-01-01",
-      "description": "Twelve Months Inside AI-Driven Development",
+      "description": "Twelve months of AI-driven development, building software by shaping systems rather than writing every line, and the discipline that makes it work.",
       "tags": ["ai", "development", "llm", "vibe-coding"],
-      "file": "2026-01-01-building-software-without-writing-it-first.md"
+      "file": "2026-01-01-building-software-without-writing-it-first.md",
+      "cover": "img/building-software-without-writing-it-first-cover.png",
+      "coverAlt": "Stylised illustration: an architect shaping a glowing software system from abstract building blocks with hand gestures, while robotic arms fill in the small details."
     },
     {
       "slug": "claude-code-setup",

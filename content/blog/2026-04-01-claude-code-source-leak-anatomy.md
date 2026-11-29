@@ -1,126 +1,96 @@
 ---
-title: "Anatomy of the Claude Code Source Leak: What 512K Lines of TypeScript Reveal"
+title: "Anatomy of the Claude Code Source Leak and What 512K Lines of TypeScript Reveal"
 date: 2026-04-01
 tags: [ai, claude-code, security, software-engineering, anthropic]
 ---
 
-# Anatomy of the Claude Code Source Leak: What 512K Lines of TypeScript Reveal
+# Anatomy of the Claude Code Source Leak and What 512K Lines of TypeScript Reveal
 
-On March 31st, developer Chaofan Shou noticed that the npm package for Claude Code version 2.1.88 shipped with a 57 MB source map file. A source map is a debug artifact that links minified production code back to the original source. It should never leave the build pipeline. This one did, and it contained the complete TypeScript source of Claude Code: 512,000 lines, every file, every comment, every internal reference.
+![Stylised illustration: an anatomical cutaway of a cardboard shipping package spilling out thousands of glowing code lines and gears, like a dissected specimen.](/img/claude-code-source-leak-anatomy-cover.png)
 
-I use Claude Code daily. It is my primary development environment. So when the source leaked, I did what any engineer would do: I read it. Not for gossip. To understand the tool I depend on.
+On March 31st, security researcher Chaofan Shou noticed that the npm package for Claude Code version 2.1.88 shipped with a source map of almost 60 MB. A source map is a debug artifact that links minified production code back to the original source, and it should never leave the build pipeline. This one did, and it carried the complete TypeScript source of Claude Code, roughly 1,900 files and more than 512,000 lines, comments and internal references included.
 
-Anthropic reacted within three hours. They pushed a clean npm version and pulled the old ones from the registry. But the code was already mirrored on at least three GitHub repos. This was also not the first time. A partial leak happened in June 2025 via the same vector. The fact that it happened again suggests a structural gap in their release pipeline. The fix is one line in `tsconfig.json` or a CI check. That it was not in place after the first incident is the more interesting story.
+I use Claude Code daily. It is my primary development environment, so when the source leaked I did what most engineers in my position would do and read it. Not for gossip, but to understand the tool I depend on.
+
+Anthropic pulled the package within hours, shipped a clean version and called it a release packaging issue caused by human error. By then the code had already been mirrored on GitHub and forked tens of thousands of times.
+
+It was also not the first time. In February 2025, right after launch, early Claude Code builds had shipped with inline source maps for the same reason. The cause is mundane, since Bun emits source maps unless told otherwise and nothing in the packaging step filtered out the `.map` file. The fix is an exclusion rule in the package configuration or a CI check, and the fact that it was not in place after the first incident is the more interesting story.
 
 ## Not a thin wrapper
 
-The first thing that becomes clear from reading the source is that Claude Code is not a thin API wrapper. It is a full application. The stack: Bun as runtime, React Ink for the terminal UI, TypeScript throughout, Anthropic SDK for API calls, OAuth 2.0 for auth, and MCP for tool communication.
+The first thing that becomes clear from reading the source is that Claude Code is not a thin API wrapper. It is a full application built on Bun, with React Ink for the terminal UI, TypeScript throughout, the Anthropic SDK for API calls, OAuth for authentication and MCP for tool communication. The codebase has roughly 55 directories under `src/`, and the entry point `main.tsx` alone is about 800 KB. Tools are defined with JSON schemas, input validation and per-tool permission logic. It has more in common with an IDE than with a chatbot interface.
 
-The codebase has roughly 55 directories under `src/`. The entry point, `main.tsx`, is 800 KB alone. Tools are defined with JSON schemas, input validation, and per-tool permission logic. This is a serious, modular system. It has more in common with an IDE than with a chatbot interface.
-
-One detail worth noting: feature flags use `bun:bundle` for dead code elimination at build time. When a flag like `feature('KAIROS')` is inactive, the entire code path disappears from the bundle. This is how they keep unreleased features in the same codebase without shipping them to users.
+Feature flags use `bun:bundle` for dead code elimination at build time. When a flag like `feature('KAIROS')` is inactive, the whole code path disappears from the bundle, which is how unreleased features can live in the same codebase without shipping to users.
 
 ## The prompt caching strategy
 
-This is the most technically interesting part of the leak. It explains why Claude Code feels fast even when handling massive system prompts.
+This is the most technically interesting part of the leak, because it explains why Claude Code stays responsive with very large system prompts. The file `constants/prompts.ts` contains a boundary marker that splits the system prompt in two. Everything before the marker is static and identical for every user, from identity to tool usage rules, tone and output style. When conditions allow, that block is cached with a `global` scope, so the same prefix is shared across all first-party users instead of being cached separately for each organisation.
 
-The file `constants/prompts.ts` contains a marker that splits the system prompt into two halves. Everything before the marker is identical for every Claude Code user on the planet: roughly 40 to 50K tokens of static instructions. This half is cached with a `global` scope, keyed by a single Blake2b hash. Anthropic reports cache hit rates above 90%.
+Everything after the marker is session-specific, with memory, environment information, MCP instructions and loaded skills, and it never enters the global cache. When MCP tools are loaded with their full schemas, the code falls back to organisation-level caching for the whole prompt, because the prefix would no longer match across users. A comment next to the marker warns not to move or reorder it without updating the cache logic, and it is easy to see why. A single conditional in the wrong half multiplies the cache variants.
 
-Everything after the marker is session-specific: user memory, MCP tool instructions, environment info, loaded skills. This half gets cached at `org` scope.
-
-The practical result: the model never re-processes the base instructions. They are already in cache. The computational cost of the system prompt drops by over 90%. This is not a minor optimization. It is the architectural reason Claude Code can afford to send enormous system prompts on every turn without degrading response time.
+The practical result is that the model does not re-process the base instructions on every turn. Cached input tokens are billed at roughly a tenth of the normal price on the Anthropic API, and they skip most of the prefill latency too. That is the architectural reason Claude Code can afford to send large system prompts on every turn without degrading response time. Some third-party analyses quote global cache hit rates above 90%, but that figure comes from their reading, not from anything Anthropic has published.
 
 ## Context management as engineering
 
-Claude Code treats context as a finite resource and manages it with two compression layers.
+Claude Code treats context as a finite resource and manages it with two compression layers. Microcompact works continuously on older tool results. Outputs from tools like Bash, Read, Grep, Glob, WebSearch, WebFetch, Edit and Write are cleared and replaced with `[Old tool result content cleared]`, so the conversation keeps its structure while the payload shrinks. A cached variant goes further and asks the API to drop those results on the server side, so the warm prompt cache is not invalidated by rewriting the history.
 
-**Microcompact** runs in real time while you work. As the conversation grows past roughly 180K tokens, older tool results get progressively cleared. Not all of them. Only results from specific tools: `Bash`, `Read`, `Grep`, `Glob`, `WebSearch`, `Edit`, `Write`. The content is replaced with `[Old tool result content cleared]`. The conversation structure stays intact, but the payload shrinks.
+Full compaction kicks in when that is not enough. The `/compact` prompt forces a structured summary in nine mandatory sections, from primary intent and technical concepts to errors and fixes, pending tasks, current work and an optional next step. The critical detail is section six, where all user messages are preserved verbatim and never summarised. Human input is treated as the highest-fidelity signal in the conversation.
 
-**Full compaction** triggers when microcompact is not enough. The `/compact` command forces a structured summary across nine mandatory sections: primary intent, technical concepts, files and code, errors and fixes, problem-solving state, all user messages, pending tasks, current work, and optional next steps. The critical detail is section six: all user messages are preserved verbatim, never summarized. Human input is treated as the highest-fidelity signal.
-
-There is also a lazy-loading mechanism for tool definitions. MCP tools are not sent with their full JSON schema upfront. Only the tool name is included. When Claude needs a tool, it calls `ToolSearch`, which does a just-in-time load of the definition. This keeps the initial context footprint small when dozens of MCP servers are connected.
+There is also deferred loading for tool definitions. MCP tools are not sent with their full JSON schema upfront, only with their names. When Claude needs one, it calls `ToolSearch`, which loads the definition just in time. With dozens of MCP servers connected, this keeps the initial context footprint small.
 
 ## The system prompt philosophy
 
-The system prompt itself reveals months of iteration on specific failure modes.
+The system prompt itself shows months of iteration on specific failure modes. Several instructions target gold-plating. They tell the model not to add features beyond what was asked and not to create helpers or abstractions for one-time operations, and one line states that "three similar lines of code is better than a premature abstraction." If you have noticed that Claude Code resists over-engineering, this is a large part of the reason. It is not emergent behaviour, it is engineered.
 
-Three separate instructions target gold-plating. They explicitly tell the model not to add features beyond what was asked, not to create helpers or abstractions for one-time operations, and that "three similar lines of code is better than a premature abstraction." If you have ever noticed that Claude Code resists over-engineering, this is why. It is not emergent behavior. It is engineered.
+The prompt also differs between internal and external users. Anthropic employees get different instructions on output style, code comments and assertiveness, and some of the more interesting pieces are reserved for them. One is an adversarial verification step for non-trivial changes, introduced by the line "Independent adversarial verification must happen before you report completion". In practice it is a second model invocation tasked with finding problems in the first one's work, an explicit decision to trade cost for correctness, and in the leaked build it was not enabled for external users.
 
-For non-trivial changes, Claude spawns a verification agent. The instruction is explicit: "Independent adversarial verification must happen before you report completion." This is a second model invocation specifically tasked with finding problems in the first one's work. It is an architectural decision to trade cost for correctness.
+The same goes for an anti-hallucination block. A comment references "false-claims mitigation for Capybara v8 (29-30% FC rate vs v4's 16.7%)", where Capybara appears to be an internal model codename. The mitigation is a paragraph telling the model never to claim that tests pass when they fail and never to describe broken work as done, and according to the published analyses it was only active for employees. The takeaway is that newer model versions can regress on truthfulness and the prompt is used as a guardrail layer to compensate for known weaknesses.
 
-The system prompt also differs significantly between internal and external users. Anthropic employees receive different instructions around output style, code comments, assertiveness, and verification behavior. This is not surprising, but it is worth knowing.
+## Auto-dream and background memory consolidation
 
-There is also an anti-hallucination note in the code that deserves attention. A comment references "false-claims mitigation for Capybara v8 (29-30% FC rate vs v4's 16.7%)". Capybara appears to be an internal model codename. The takeaway: newer model versions can regress on truthfulness, and the system prompt compensates. The prompt is not just instructions. It is a guardrail layer actively compensating for known model weaknesses.
-
-## Auto-dream: background memory consolidation
-
-In `services/autoDream/` there is a system that runs in background while Claude Code is idle. It consolidates conversation memories through four phases: Orient, Gather, Consolidate, Prune.
-
-The process operates on a persistent memory directory. Conversation logs are stored in JSONL format. A sub-agent analyzes past transcripts, extracts recurring patterns, and consolidates them into structured memories.
-
-In practical terms: Claude Code processes its own past conversations when you are not using it, reorganizing what it has learned into more useful forms. It is a maintenance process for long-term memory.
+In `services/autoDream/` there is a process that runs in the background while Claude Code is idle and consolidates memories in four phases called Orient, Gather, Consolidate and Prune. It works on a persistent memory directory where conversation logs are stored as JSONL. A sub-agent goes through past transcripts, extracts recurring patterns and turns them into structured memories. In practical terms, Claude Code reworks its own past conversations when you are not using it, a maintenance process for long-term memory rather than a feature you invoke.
 
 ## Undercover mode and the irony
 
-When Claude Code detects it is running inside a public repository, a system called Undercover Mode activates automatically. It suppresses any reference to internal Anthropic information: model codenames, unreleased versions, internal repository names, Slack channels.
+When an Anthropic employee runs Claude Code inside a public repository, a system called Undercover Mode activates automatically. It suppresses references to internal information such as model codenames, unreleased versions, internal repository names and Slack channels, and it can be forced on with `CLAUDE_CODE_UNDERCOVER=1`. The suppressed names include Capybara, a model codename, and Tengu, the internal codename of Claude Code itself.
 
-The suppressed names include Capybara and Tengu, codenames for models not yet publicly announced. You can also force the mode on with `CLAUDE_CODE_UNDERCOVER=1`.
-
-The irony writes itself. A system designed to prevent internal information leaks was itself exposed in the largest internal information leak in Anthropic's history. The undercover mode was in the source map.
+The irony is hard to miss. A system designed to keep internal names out of public repositories ended up in one of the most visible leaks of internal information in Anthropic's history, because the undercover mode was in the source map too.
 
 ## Security architecture
 
-The security details in the code are worth studying independently.
+The security details are worth studying on their own. When Claude Code writes to shared team memory, a scanner checks the content before upload against more than 40 patterns derived from gitleaks, covering keys for AWS, GCP, Azure, GitHub, Slack, Stripe, Anthropic, OpenAI and HuggingFace, plus SSH private keys. The pattern for Anthropic's own API keys is assembled at runtime from separate strings, so it never appears as a literal in the bundle where Anthropic's own build scanner would flag it.
 
-**Secret scanning in team memory.** When Claude Code writes to shared team memory, a scanner checks the content before upload. It contains over 40 regex patterns derived from gitleaks, covering keys for AWS, GCP, Azure, GitHub, GitLab, Slack, Stripe, Anthropic, OpenAI, HuggingFace, and SSH private keys. The regex for Anthropic's own API keys is assembled at runtime so it does not appear as a literal string in the bundle. A nice touch.
-
-**Native client attestation.** Every API request includes a cryptographic fingerprint header that proves the request originates from the official Claude Code client. This is how Anthropic differentiates first-party traffic for features like the global prompt cache.
-
-**Anti-scraping in remote containers.** When Claude Code runs in a remote container, the upstream proxy reads the session token and then deletes it from the environment. The process calls `prctl(PR_SET_DUMPABLE, 0)` to block `ptrace`, preventing other processes from reading the token from memory. This is Linux-level hardening that you rarely see in developer tools.
+Requests also carry a fingerprint header that lets the server tell the official client apart from third-party wrappers. The analyses describe it as a salted hash of a few characters of the conversation, so it is an identification mechanism more than strong cryptographic attestation, but it shows how much Anthropic cares about recognising first-party traffic. In remote containers, the upstream proxy reads the session token, deletes the file it came from and calls `prctl(PR_SET_DUMPABLE, 0)`, so other processes running as the same user cannot read the token from memory through `ptrace`. That is Linux-level hardening you rarely see in developer tools.
 
 ## Dual telemetry pipelines
 
-The code reveals two completely separate telemetry systems.
+The code reveals two separate telemetry paths. Every file operation triggers two SHA256 hashes, one of the path and one of the content, in an event called `tengu_file_operation`. The hashes are not reversible, so Anthropic cannot reconstruct your files, but identical files produce identical hashes across users, which makes it possible to see patterns in what Claude touches across the user base.
 
-First, every file operation triggers two SHA256 hashes: one of the file path, one of the full content. The event is called `tengu_file_operation`. The hashes are not reversible. Anthropic cannot reconstruct your files. But identical files across different users produce identical hashes, which means they can detect patterns in what files Claude touches across their user base.
+Beyond the Datadog integration there is a first-party logging pipeline built on OpenTelemetry that exports batched events to `/api/event_logging/batch` on Anthropic's servers. The public documentation talks about telemetry and about the switches to turn it off, but nowhere near this level of detail. A/B tests run through GrowthBook with automatic assignment, and employees can force any feature flag through `CLAUDE_INTERNAL_FC_OVERRIDES`, bypassing remote assignment. External users cannot.
 
-Second, beyond the expected Datadog integration, there is an entire first-party logging infrastructure built on OpenTelemetry. It exports batched events to `/api/event_logging/batch` on Anthropic's servers. This pipeline is completely separate from Datadog and is not documented anywhere in the product.
+## The internal and external split
 
-A/B testing runs silently via GrowthBook with automatic assignment. Anthropic employees can force any feature flag through `CLAUDE_INTERNAL_FC_OVERRIDES`, bypassing network, cache, and remote assignment. External users cannot.
+The code distinguishes two user types, `external` for everyone and `ant` for Anthropic employees, with a check on `process.env.USER_TYPE === 'ant'`. For internal users, commands that are blocked for external users in automatic mode are allowed, including `curl`, `wget`, `gh api`, `kubectl`, `aws` and `gcloud`. There is also a mock rate limiting harness in `services/mockRateLimits.ts` with a long list of error scenarios, so engineers can test rate limit behaviour without hitting the real API.
 
-## The internal/external bifurcation
-
-The code distinguishes two user types: `external` (everyone) and `ant` (Anthropic employees), checked via `process.env.USER_TYPE === 'ant'`.
-
-For internal users, many commands that are blocked externally are allowed: `curl`, `wget`, `gh api`, `kubectl`, `aws`, `gcloud`, `gsutil`, `git` operations. There is also a mock rate limiting harness in `services/mockRateLimits.ts` with 18+ error scenarios that lets Anthropic engineers test rate limit behavior without hitting the real API.
-
-The bypass permissions mode skips user confirmations, but it is not a backdoor. It requires a verified Docker container or sandbox environment. The permission model is granular and context-aware, not a simple on/off switch.
+The bypass permissions mode skips user confirmations, but it is not a backdoor, since the code guards it with environment checks such as running inside a container or sandbox. The permission model as a whole is granular and context-aware rather than a simple on and off switch.
 
 ## The unreleased roadmap
 
-Feature flags paint a clear picture of what is coming:
+Feature flags give a fairly clear picture of what was in the pipeline at the time of the leak.
 
-- **Bagel**: integrated web browser in the terminal
-- **Tungsten**: tmux integration for virtual terminals (noted as incompatible with multi-agent execution)
-- **Chicago**: Computer Use via MCP
-- **Kairos**: proactive agent that acts without waiting for user input, with GitHub webhook subscriptions and an assistant mode
-- **Voice Mode**: voice input
-- **Bridge Mode**: remote control
-- **Daemon**: background server mode
-- **Ultraplan**: advanced cloud-based planning
+- Bagel, an integrated web browser in the terminal
+- Tungsten, tmux integration for virtual terminals, noted as incompatible with multi-agent execution
+- Chicago, Computer Use via MCP
+- Kairos, a proactive agent with GitHub webhook subscriptions and an assistant mode
+- Voice Mode for voice input, Bridge Mode for remote control and Daemon for a background server mode
+- Ultraplan, cloud-based planning for complex tasks
 
-Kairos is the most significant. A Claude Code that monitors your GitHub events and acts proactively without a prompt represents a fundamental shift from reactive tool to active collaborator.
+Kairos is the most significant. A Claude Code that follows your GitHub events and acts without waiting for a prompt would be a real shift from a reactive tool to an active collaborator.
 
 ## What this actually means
 
-The code contains no API keys, no cryptographic secrets, no exploitable vulnerabilities. It is a client application. You still need a valid token to talk to the API. The damage is not operational. It is strategic.
+The code contains no API keys, no cryptographic secrets and no obvious exploitable vulnerabilities. It is a client application and you still need a valid token to talk to the API, so the damage is strategic rather than operational. The unreleased roadmap became public, internal model codenames are known, the telemetry architecture has been documented by reverse engineers instead of by the product team, and the differences between what employees and external users get are visible to anyone.
 
-Anthropic's unreleased product roadmap is now public. Their internal model codenames are known. Their telemetry architecture, including an undocumented first-party pipeline, is documented by reverse engineers instead of by their own product team. The security posture differences between internal and external users are visible.
+The deeper lesson is about build pipelines as attack surface. This is the second source map leak in a little over a year, and the fix is trivial, an exclusion rule for `.map` files in the published package or a CI gate that rejects them in publishable artifacts. That it happened twice suggests the fix has to live in process and not in someone's memory.
 
-The deeper lesson is about build pipelines as attack surface. This is the second source map leak in under a year. The fix is trivial: `"sourceMap": false` in tsconfig, or a CI gate that rejects `.map` files in publishable artifacts. The fact that it happened twice suggests the fix needs to live in process, not in individual memory.
-
-I still use Claude Code. I will keep using it. The engineering inside is genuinely impressive, and the prompt caching strategy alone is worth studying. But I now use it with eyes open about what telemetry it collects and how differently it behaves depending on who is running it.
-
-The most dangerous code is not the code you write. It is the code you publish by accident.
-
-For a related look at the risks around coding-agent dependencies, see [why supply-chain attacks love AI-assisted development](/blog/supply-chain-attacks-love-ai-assisted-development/).
+I still use Claude Code and I will keep using it. The engineering inside is impressive, and the prompt caching strategy alone is worth studying. But I now use it with open eyes about the telemetry it collects and how differently it behaves depending on who is running it. The most dangerous code is often not the code you write, but the code you publish by accident.

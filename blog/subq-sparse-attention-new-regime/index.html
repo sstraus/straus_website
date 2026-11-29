@@ -14,22 +14,22 @@
   </script>
   <script src="/js/analytics.js"></script>
   <script>
-    window.siteAnalytics.track("/blog/subq-sparse-attention-new-regime/", "SubQ and the End of Quadratic Attention: Breakthrough or Familiar Promise? | Stefano Straus");
+    window.siteAnalytics.track("/blog/subq-sparse-attention-new-regime/", "SubQ and the End of Quadratic Attention, Breakthrough or Familiar Promise | Stefano Straus");
   </script>
-  <title>SubQ and the End of Quadratic Attention: Breakthrough or Familiar Promise? | Stefano Straus</title>
-  <meta name="description" content="A seed-stage startup claims to have solved quadratic attention at frontier scale. The benchmarks are aggressive, the history is brutal, and the implications are structural.">
+  <title>SubQ and the End of Quadratic Attention, Breakthrough or Familiar Promise | Stefano Straus</title>
+  <meta name="description" content="A seed-stage startup claims to have solved quadratic attention at frontier scale. The benchmarks are aggressive, the history of the field is unforgiving and the implications would be structural.">
   <meta name="author" content="Stefano Straus">
   <link rel="canonical" href="https://straus.it/blog/subq-sparse-attention-new-regime/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Stefano Straus" href="/feed.xml">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="SubQ and the End of Quadratic Attention: Breakthrough or Familiar Promise?">
-  <meta property="og:description" content="A seed-stage startup claims to have solved quadratic attention at frontier scale. The benchmarks are aggressive, the history is brutal, and the implications are structural.">
+  <meta property="og:title" content="SubQ and the End of Quadratic Attention, Breakthrough or Familiar Promise">
+  <meta property="og:description" content="A seed-stage startup claims to have solved quadratic attention at frontier scale. The benchmarks are aggressive, the history of the field is unforgiving and the implications would be structural.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://straus.it/blog/subq-sparse-attention-new-regime/">
-  <meta property="og:image" content="https://straus.it/img/profile.jpg">
-  <meta property="og:image:alt" content="Stefano Straus">
+  <meta property="og:image" content="https://straus.it/img/subq-sparse-attention-new-regime-cover.png">
+  <meta property="og:image:alt" content="Stylised illustration: a vast grid of glowing connection lines between tokens thinning out into a sparse elegant network, a question mark shaped constellation above.">
   <meta property="og:site_name" content="Stefano Straus">
   <meta property="article:published_time" content="2026-05-05">
   <meta property="article:author" content="https://straus.it">
@@ -42,19 +42,19 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@StefanoStraus">
-  <meta name="twitter:title" content="SubQ and the End of Quadratic Attention: Breakthrough or Familiar Promise?">
-  <meta name="twitter:description" content="A seed-stage startup claims to have solved quadratic attention at frontier scale. The benchmarks are aggressive, the history is brutal, and the implications are structural.">
-  <meta name="twitter:image" content="https://straus.it/img/profile.jpg">
+  <meta name="twitter:title" content="SubQ and the End of Quadratic Attention, Breakthrough or Familiar Promise">
+  <meta name="twitter:description" content="A seed-stage startup claims to have solved quadratic attention at frontier scale. The benchmarks are aggressive, the history of the field is unforgiving and the implications would be structural.">
+  <meta name="twitter:image" content="https://straus.it/img/subq-sparse-attention-new-regime-cover.png">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "SubQ and the End of Quadratic Attention: Breakthrough or Familiar Promise?",
-  "description": "A seed-stage startup claims to have solved quadratic attention at frontier scale. The benchmarks are aggressive, the history is brutal, and the implications are structural.",
+  "headline": "SubQ and the End of Quadratic Attention, Breakthrough or Familiar Promise",
+  "description": "A seed-stage startup claims to have solved quadratic attention at frontier scale. The benchmarks are aggressive, the history of the field is unforgiving and the implications would be structural.",
   "url": "https://straus.it/blog/subq-sparse-attention-new-regime/",
-  "image": "https://straus.it/img/profile.jpg",
+  "image": "https://straus.it/img/subq-sparse-attention-new-regime-cover.png",
   "author": {
     "@type": "Person",
     "name": "Stefano Straus",
@@ -130,53 +130,48 @@
   </nav>
   <article class="reader-article">
     <header>
-      <h1>SubQ and the End of Quadratic Attention: Breakthrough or Familiar Promise?</h1>
+      <h1>SubQ and the End of Quadratic Attention, Breakthrough or Familiar Promise</h1>
       <div class="reader-meta">
-        <time datetime="2026-05-05">May 5, 2026</time> · <span>7 min read</span>
+        <time datetime="2026-05-05">May 5, 2026</time> · <span>8 min read</span>
         <span class="tag">#ai</span> <span class="tag">#architecture</span> <span class="tag">#attention</span> <span class="tag">#infrastructure</span> <span class="tag">#model-design</span>
       </div>
     </header>
-<p>I have been waiting for this one. Not for SubQ specifically, but for the moment someone would credibly claim they cracked the quadratic attention problem at frontier scale. Today a startup called Subquadratic launched with $29M in seed funding and a model that, if the claims hold, changes the cost structure of everything we build on top of LLMs.</p>
-<p>The pitch is straightforward. Current transformer models spend most of their compute on relationships between tokens that do not matter. Every token attends to every other token. Double the context, quadruple the cost. This is the reason frontier models cap out around one or two million tokens even when they claim more. It is elegant math that scales terribly.</p>
-<p>SubQ replaces this with what they call Sparse Sub-Quadratic Attention. Instead of evaluating all pairwise interactions, it selects the subset that carries signal and skips the rest. Not an approximation of dense attention. A different execution model where compute grows linearly with context length.</p>
+<img src="/img/subq-sparse-attention-new-regime-cover.png" alt="Stylised illustration: a vast grid of glowing connection lines between tokens thinning out into a sparse elegant network, a question mark shaped constellation above." style="max-width:100%;height:auto"><p><img src="/img/subq-sparse-attention-new-regime-cover.png" alt="Stylised illustration: a vast grid of glowing connection lines between tokens thinning out into a sparse elegant network, a question mark shaped constellation above."></p>
+<p>I have been waiting for this one. Not for SubQ specifically, but for the moment someone would credibly claim to have cracked the quadratic attention problem at frontier scale. Today a startup called Subquadratic launched with $29M in seed funding and a model that, if the claims hold, changes the cost structure of everything we build on top of LLMs.</p>
+<p>The pitch is straightforward. Standard transformer models spend much of their compute on relationships between tokens that do not matter. Every token attends to every other token, so doubling the context quadruples the attention cost. This is a big part of why frontier models top out around one or two million tokens, and why many of them degrade well before their advertised limit. It is elegant math that scales terribly.</p>
+<p>SubQ replaces it with what the company calls Subquadratic Sparse Attention, or SSA. Instead of evaluating all pairwise interactions, the model learns which ones carry signal, based on content rather than fixed positions, and skips the rest. It is not presented as an approximation of dense attention, but as a different execution model in which compute grows linearly with context length.</p>
 <h2>The numbers they are claiming</h2>
-<p>The headline benchmarks are aggressive. On RULER 128K, SubQ scores 95% accuracy at a reported cost of $8, compared to 94.8% accuracy and roughly $2,600 for Claude Opus. Their sparse attention mechanism is 52x faster than FlashAttention at one million tokens with 63% less compute. At 12 million tokens, the research model claims nearly 1,000x reduction in attention compute.</p>
-<p>On SWE-Bench Verified they report 81.8, slightly ahead of Opus 4.6 at 80.8 and DeepSeek 4.0 Pro at 80.0. On MRCR v2, the retrieval and reasoning benchmark, their research result hits 83 versus GPT 5.5 at 74 and Claude Opus 4.7 at 32.2. The production model, third-party verified, sits at 65.9.</p>
-<p>These numbers would be remarkable from an established lab. From a seed-stage startup, they demand scrutiny.</p>
+<p>The headline benchmarks are aggressive. On RULER at 128K tokens, SubQ 1M-Preview scores 95.6% against 94.8% for Claude Opus 4.6, and the company told the press that its run cost about $8 compared with roughly $2,600 for Opus. Its sparse attention is reported to be 52 times faster than FlashAttention at one million tokens while using 63% less compute. At 12 million tokens, the research model is claimed to cut attention compute by almost 1,000 times compared with other frontier models.</p>
+<p>On SWE-Bench Verified they report 81.8, slightly ahead of Opus 4.6 at 80.8 and DeepSeek 4.0 Pro at 80.0. On MRCR v2, a benchmark for retrieving and reasoning over several pieces of information spread across a long context, the research result reaches 83 against 74 for GPT-5.5 and 32.2 for Claude Opus 4.7. The production model, verified by a third party, sits at 65.9. These numbers would be remarkable from an established lab. From a seed-stage startup they demand scrutiny.</p>
 <h2>Why this is architecturally different</h2>
-<p>I have written before about efficiency gains in AI infrastructure. TurboQuant, DeepSeek&#39;s MLA, various quantization breakthroughs. Those are optimizations within the existing paradigm. They make the same computation cheaper.</p>
-<p>SubQ claims something different. Not the same computation done faster, but less computation needed in the first place. If most token-to-token interactions are irrelevant, then dense attention is overcomputing by design. The question shifts from &quot;how big can the model get&quot; to &quot;how much work is actually needed.&quot;</p>
-<p>This matters because of what it implies for system design. Right now, we build entire engineering stacks around the scarcity of context. We chunk documents. We build retrieval pipelines. We prune aggressively. We maintain elaborate indexing systems to compensate for the fact that models cannot see enough at once. Not because these approaches are optimal, but because attention makes full-context processing too expensive.</p>
-<p>If a model can genuinely operate on millions of tokens without quadratic explosion, most of that infrastructure becomes unnecessary overhead. Instead of partial views and clever retrieval, you feed the full corpus. Instead of short-lived sessions with context management, you maintain continuity. Instead of optimizing prompts for compression, you optimize for completeness.</p>
-<p>Their SubQ Code product leans into this directly. A CLI coding agent that loads entire codebases into a single context window. No chunking, no multi-agent coordination, no retrieval layer. One call, full repository. If it works as described, it eliminates an entire category of engineering complexity that we have spent the last two years building.</p>
-<h2>The skepticism is well-earned</h2>
-<p>Here is where I have to be honest about the history. We have been here before.</p>
-<p>Mamba promised linear complexity. It delivers it mathematically, but underperforms quadratic attention at frontier scale. RWKV followed the same trajectory. Kimi Linear achieves linear attention on 75% of its layers but still needs quadratic Multi-Latent Attention on the remaining 25% because, as their own paper states, &quot;pure Linear Attention still struggles with precise memory retrieval and exact copying.&quot; DeepSeek Sparse Attention&#39;s lightning indexer component is itself quadratic, making the overall system quadratic despite the marketing.</p>
-<p>A thorough LessWrong analysis from January concluded that every subquadratic attention mechanism that works in practice either remains quadratic in implementation, improving efficiency by only a constant factor, or underperforms on downstream benchmarks at frontier scale. The author&#39;s summary is blunt: these are &quot;incremental improvements to the transformer architecture,&quot; not paradigm shifts.</p>
-<p>SubQ claims to break this pattern. Fully subquadratic from first principles, no hybrid fallback to quadratic layers, frontier-competitive benchmarks. If true, they have solved a problem that Google, Meta, and every major lab has been working on for years. With $29M and a team of eleven researchers.</p>
-<p>That is either extraordinary or implausible. Possibly both.</p>
+<p>I have written before about efficiency gains in AI infrastructure, from TurboQuant to DeepSeek&#39;s MLA and the various advances in quantization. Those are optimizations within the existing paradigm. They make the same computation cheaper. SubQ claims something else, which is not the same computation done faster but less computation needed in the first place. If most token-to-token interactions are irrelevant, then dense attention overcomputes by design, and the question shifts from how big the model can get to how much work is actually needed.</p>
+<p>This matters because of what it implies for system design. Today we build entire engineering stacks around the scarcity of context. We chunk documents, build retrieval pipelines, prune aggressively and maintain elaborate indexing systems to compensate for the fact that models cannot see enough at once. We do it not because these approaches are optimal, but because attention makes full-context processing too expensive.</p>
+<p>If a model can genuinely work on millions of tokens without the quadratic explosion, much of that infrastructure becomes overhead. You feed the full corpus instead of partial views, keep continuity instead of short sessions with careful context management, and optimize for completeness instead of compression.</p>
+<p>The SubQ Code product leans into this directly. It is a command-line coding agent that loads an entire codebase into a single context window, with no chunking, no multi-agent coordination and no retrieval layer. One call, full repository. If it works as described, it removes a whole category of engineering complexity that we have spent the last two years building.</p>
+<h2>The skepticism is earned</h2>
+<p>Here I have to be honest about the history, because we have been here before. Mamba promised linear complexity and delivers it mathematically, but it has underperformed quadratic attention at frontier scale. RWKV followed a similar trajectory. Kimi Linear uses linear attention in three out of four layers but keeps full Multi-head Latent Attention in the remaining quarter, because, as its own paper admits, pure linear attention still struggles with precise memory retrieval and exact copying. DeepSeek Sparse Attention relies on a lightning indexer that still scores every token against the others, so the overall mechanism stays quadratic, only with a much smaller constant.</p>
+<p>An analysis published in January concluded that every subquadratic attention mechanism that works in practice either remains quadratic in its real implementation, improving efficiency by only a constant factor, or underperforms on downstream benchmarks at frontier scale. The author&#39;s verdict was blunt. These are better seen as incremental improvements to the transformer than as a new architecture.</p>
+<p>SubQ claims to break this pattern, with an architecture that is fully subquadratic from first principles, no hybrid fallback to quadratic layers and frontier-competitive benchmarks. If that is true, they have solved a problem that Google, Meta and every major lab have worked on for years, with $29M and a team of eleven PhD researchers and research engineers. That is either extraordinary or implausible, and possibly both.</p>
 <h2>The real test</h2>
-<p>The technical risk is specific and well understood. Sparse selection must be stable. If the model decides a token relationship is unimportant and skips it, but that relationship was actually critical for reasoning, the output degrades silently. Dense attention is wasteful but robust. It never misses a dependency because it computes all of them. Sparse attention is efficient but fragile. The failure mode is not slowness. It is subtle errors in reasoning that do not show up on standard benchmarks but surface in production under adversarial or unusual inputs.</p>
-<p>This is why benchmarks alone cannot validate the architecture. RULER, SWE-Bench, MRCR. These measure average-case performance on known distributions. The question that matters is edge-case stability. What happens at 3 AM when the model encounters a dependency pattern that the sparse selector did not anticipate? Dense attention would compute it anyway. Sparse attention might not.</p>
-<p>The team behind SubQ is credible. PhDs from Meta, Google, Oxford, Cambridge, ByteDance. Alex Whedon, the CTO, led generative AI at TribeAI with over 40 enterprise implementations. Justin Dangel, the CEO, is a five-time founder. The investors include early backers of Anthropic and OpenAI. This is not a weekend project.</p>
-<p>But credibility and correctness are different things. The model is not yet publicly available. Independent benchmarks have not been run. The production version scores significantly below the research version on MRCR (65.9 versus 83), which suggests the gap between lab results and deployed performance is real and meaningful.</p>
+<p>The technical risk is specific and well understood. Sparse selection must be stable. If the model decides a token relationship is unimportant and skips it, but that relationship was critical for the reasoning, the output degrades silently. Dense attention is wasteful but robust, since it never misses a dependency because it computes all of them. Sparse attention is efficient but fragile. Its failure mode is not slowness but subtle reasoning errors that do not show up on standard benchmarks and surface in production under adversarial or unusual inputs.</p>
+<p>This is why benchmarks alone cannot validate the architecture. RULER, SWE-Bench and MRCR measure average performance on known distributions, while what matters here is stability at the edges. When the model meets a dependency pattern at three in the morning that the sparse selector did not anticipate, dense attention would compute it anyway and sparse attention might not.</p>
+<p>The team behind SubQ is credible, with researchers coming from Meta, Google, Oxford, Cambridge and ByteDance. The CTO, Alex Whedon, previously worked as an engineer at Meta and led generative AI at TribeAI, where he ran more than 40 enterprise implementations. The CEO, Justin Dangel, is a five-time founder, and the investors include early backers of Anthropic and OpenAI. This is not a weekend project.</p>
+<p>Credibility and correctness are different things, though. The model is only available in a private beta. Apart from the third-party checks on two of the scores, there has been no independent evaluation yet, and the full technical report is still to come. The production version also scores well below the research version on MRCR, 65.9 against 83, which suggests that the gap between lab results and deployed performance is real and meaningful.</p>
 <h2>What changes if it works</h2>
-<p>If SubQ&#39;s architecture holds up under independent evaluation, the implications are not incremental.</p>
-<p>Cost curves flatten. At 5% of Opus pricing with comparable quality, the economics of LLM-powered systems change for every company running inference at scale. Context stops being something to manage and becomes something to use directly. The entire retrieval-augmented generation stack, which consumes significant engineering effort across the industry, becomes an optimization for a constraint that no longer exists.</p>
-<p>More importantly, it introduces a new scaling axis. So far, progress has been driven by more parameters and more data. SubQ suggests a third direction: reducing the amount of useless work the model does. If that scales, the competition shifts from &quot;who has the most GPUs&quot; to &quot;who wastes the least compute.&quot; That is a very different game, and one where incumbents do not necessarily have the advantage.</p>
+<p>If SubQ&#39;s architecture holds up under independent evaluation, the implications are not incremental. Cost curves flatten. At a small fraction of the cost of Opus with comparable quality, as the company claims, the economics of LLM-powered systems change for every company running inference at scale. Context stops being something to manage and becomes something to use directly, and much of the retrieval-augmented generation stack, which absorbs significant engineering effort across the industry, turns into an optimization for a constraint that matters far less.</p>
+<p>It also introduces a new scaling axis. So far progress has been driven by more parameters and more data. SubQ suggests a third direction, which is reducing the amount of useless work the model does. If that scales, the competition shifts from who has the most GPUs to who wastes the least compute. That is a very different game, and one where incumbents do not necessarily have the advantage.</p>
 <h2>Waiting with informed skepticism</h2>
-<p>I am not going to pretend I know whether SubQ delivers what it promises. The claims are extraordinary. The history of subquadratic attention is a graveyard of promising ideas that did not survive contact with frontier scale. And the gap between research results and production numbers in their own benchmarks suggests the team knows they are not fully there yet.</p>
-<p>But the direction is correct. Dense attention computing every pairwise interaction at quadratic cost is objectively wasteful. The question was always whether you could be selective without losing critical signal. If SubQ has found a way to do that reliably, it is not just another model release. It is a structural break in how LLMs use compute.</p>
-<p>I have requested early access. When it arrives, I will test it the way I test everything. Not on benchmarks, but on real work. Load a full codebase, run a complex refactor, check whether the output holds up when the context is adversarial rather than cooperative.</p>
-<p>Until then, cautious attention. Which, ironically, is exactly what SubQ is selling.</p>
+<p>I am not going to pretend I know whether SubQ delivers what it promises. The claims are extraordinary, the history of subquadratic attention is full of promising ideas that did not survive contact with frontier scale, and the gap between research and production numbers in their own benchmarks suggests the team knows it is not fully there yet.</p>
+<p>The direction is right, though. Dense attention computing every pairwise interaction at quadratic cost is wasteful, and the question was always whether you could be selective without losing critical signal. If SubQ has found a reliable way to do that, it is more than another model release. It would be a structural change in how LLMs use compute.</p>
+<p>I have requested early access. When it arrives I will test it the way I test everything, not on benchmarks but on real work. That means loading a full codebase, running a complex refactor and checking whether the output holds up when the context is adversarial rather than cooperative. Until then, cautious attention, which is ironically exactly what SubQ is selling.</p>
 
   </article>
   <div class="terminal-link">
     Read this in the <a href="/#read/subq-sparse-attention-new-regime">terminal view</a>
   </div>
   <nav class="post-nav" aria-label="Post navigation">
-    <a class="post-nav-link prev" href="/blog/design-in-2026-when-everything-looks-the-same/" rel="prev"><span>&larr; Older</span>Converge or Disappear: AI Is Flattening Design Into Irrelevance</a>
-    <a class="post-nav-link next" href="/blog/the-ultimate-prompt-myth-or-reality/" rel="next"><span>Newer &rarr;</span>The Ultimate Prompt: Myth or Reality?</a>
+    <a class="post-nav-link prev" href="/blog/design-in-2026-when-everything-looks-the-same/" rel="prev"><span>&larr; Older</span>Converge or Disappear, AI Is Flattening Design</a>
+    <a class="post-nav-link next" href="/blog/the-ultimate-prompt-myth-or-reality/" rel="next"><span>Newer &rarr;</span>The Ultimate Prompt, Myth or Reality</a>
   </nav>
   <footer class="site-footer">
     <a href="/">&larr; straus.it</a>

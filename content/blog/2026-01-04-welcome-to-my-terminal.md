@@ -1,49 +1,32 @@
 ---
-title: Welcome to My Terminal
+title: "Welcome to My Terminal"
 date: 2026-01-04
 tags: [meta, personal]
 ---
 
 # Welcome to My Terminal
 
-If you're reading this, you've successfully navigated my somewhat unconventional personal website. Congratulations!
+![Stylised illustration: a cosy retro computer terminal glowing green on a desk, its screen opening like a door into a starry world of command prompts.](/img/welcome-to-my-terminal-cover.png)
 
-## Why a Terminal?
+If you are reading this, you have found your way around a somewhat unconventional personal website. When I decided to build one, I wanted it to reflect how I actually work, and I spend most of my day in a terminal. I also wanted something that did not look like a template, that was interactive rather than a static page, and that was an interesting technical challenge to build. A terminal covered all four requirements, so that is what you are looking at.
 
-When I set out to create a personal website, I wanted something that:
+## How it works
 
-1. **Reflects my personality** – I spend most of my day in the terminal
-2. **Stands out** – No cookie-cutter templates here
-3. **Is interactive** – More engaging than a static page
-4. **Is technically interesting** – A fun challenge to build
+The whole site is written in vanilla JavaScript, with no frameworks and no build tools, and everything you see happens in the browser. The terminal you are typing into is a custom implementation that simulates a macOS terminal window, processes commands much like a real shell, renders the markdown of the articles in terminal style and supports keyboard navigation and command history.
 
-## How It Works
+## Available commands
 
-This entire site is built with vanilla JavaScript – no frameworks, no build tools. The "terminal" you're using is a custom implementation that:
+The quickest way to get oriented is to type a command and see what happens. These are the main ones, and `help` always shows the complete list with a short description of each.
 
-- Simulates a macOS terminal window
-- Processes commands just like a real shell
-- Renders markdown content in terminal style
-- Supports keyboard navigation and history
+- `help` shows all available commands
+- `about` tells you more about me
+- `blog` lets you browse the articles
+- `skills` shows my tech stack
+- `contact` explains how to get in touch
+- `clear` clears the screen
 
-## Available Commands
+A few familiar shell commands work as well, some of them with a small surprise attached. You can also open an article directly with the read command, or simply browse the list that the blog command shows and pick one from there.
 
-Here's what you can do:
+## What comes next
 
-- `help` – See all available commands
-- `about` – Learn more about me
-- `blog` – Browse my articles
-- `skills` – View my tech stack
-- `contact` – Get in touch
-- `clear` – Clear the screen
-
-## What's Next?
-
-I'll be posting articles about:
-
-- Software development best practices
-- AI and machine learning in development
-- Interesting projects I'm working on
-- Thoughts on the tech industry
-
-Feel free to explore, and don't hesitate to reach out if you have questions!
+I will use this space to write about software development practices, about AI and machine learning applied to development, about the interesting projects I am working on and about how I see the tech industry. Feel free to explore, and do not hesitate to reach out through the contact command if you have questions or want to discuss something you read here.

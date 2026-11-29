@@ -17,7 +17,7 @@
     window.siteAnalytics.track("/blog/supply-chain-attacks-love-ai-assisted-development/", "Supply Chain Attacks Love AI-Assisted Development | Stefano Straus");
   </script>
   <title>Supply Chain Attacks Love AI-Assisted Development | Stefano Straus</title>
-  <meta name="description" content="AI-assisted development optimizes for speed, not trust. The LiteLLM incident shows what happens when nobody reads the dependency graph anymore.">
+  <meta name="description" content="AI-assisted development optimises for speed, not trust. The LiteLLM compromise on PyPI shows what happens when nobody reads the dependency graph anymore.">
   <meta name="author" content="Stefano Straus">
   <link rel="canonical" href="https://straus.it/blog/supply-chain-attacks-love-ai-assisted-development/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -25,11 +25,11 @@
 
   <!-- Open Graph -->
   <meta property="og:title" content="Supply Chain Attacks Love AI-Assisted Development">
-  <meta property="og:description" content="AI-assisted development optimizes for speed, not trust. The LiteLLM incident shows what happens when nobody reads the dependency graph anymore.">
+  <meta property="og:description" content="AI-assisted development optimises for speed, not trust. The LiteLLM compromise on PyPI shows what happens when nobody reads the dependency graph anymore.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://straus.it/blog/supply-chain-attacks-love-ai-assisted-development/">
-  <meta property="og:image" content="https://straus.it/img/profile.jpg">
-  <meta property="og:image:alt" content="Stefano Straus">
+  <meta property="og:image" content="https://straus.it/img/supply-chain-attacks-love-ai-assisted-development-cover.png">
+  <meta property="og:image:alt" content="Stylised illustration: a long conveyor belt of software package boxes feeding a fast robot builder, one box hiding a snake inside.">
   <meta property="og:site_name" content="Stefano Straus">
   <meta property="article:published_time" content="2026-03-24">
   <meta property="article:author" content="https://straus.it">
@@ -41,8 +41,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@StefanoStraus">
   <meta name="twitter:title" content="Supply Chain Attacks Love AI-Assisted Development">
-  <meta name="twitter:description" content="AI-assisted development optimizes for speed, not trust. The LiteLLM incident shows what happens when nobody reads the dependency graph anymore.">
-  <meta name="twitter:image" content="https://straus.it/img/profile.jpg">
+  <meta name="twitter:description" content="AI-assisted development optimises for speed, not trust. The LiteLLM compromise on PyPI shows what happens when nobody reads the dependency graph anymore.">
+  <meta name="twitter:image" content="https://straus.it/img/supply-chain-attacks-love-ai-assisted-development-cover.png">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -50,9 +50,9 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "Supply Chain Attacks Love AI-Assisted Development",
-  "description": "AI-assisted development optimizes for speed, not trust. The LiteLLM incident shows what happens when nobody reads the dependency graph anymore.",
+  "description": "AI-assisted development optimises for speed, not trust. The LiteLLM compromise on PyPI shows what happens when nobody reads the dependency graph anymore.",
   "url": "https://straus.it/blog/supply-chain-attacks-love-ai-assisted-development/",
-  "image": "https://straus.it/img/profile.jpg",
+  "image": "https://straus.it/img/supply-chain-attacks-love-ai-assisted-development-cover.png",
   "author": {
     "@type": "Person",
     "name": "Stefano Straus",
@@ -134,43 +134,31 @@
         <span class="tag">#ai</span> <span class="tag">#security</span> <span class="tag">#software-engineering</span>
       </div>
     </header>
-<p>Every junior developer can now build a full application in an afternoon. AI assistants generate code, suggest packages, wire up integrations. The barrier to shipping has never been lower. And that is genuinely exciting, until you look at what is happening underneath.</p>
+<img src="/img/supply-chain-attacks-love-ai-assisted-development-cover.png" alt="Stylised illustration: a long conveyor belt of software package boxes feeding a fast robot builder, one box hiding a snake inside." style="max-width:100%;height:auto"><p><img src="/img/supply-chain-attacks-love-ai-assisted-development-cover.png" alt="Stylised illustration: a long conveyor belt of software package boxes feeding a fast robot builder, one box hiding a snake inside."></p>
+<p>Every junior developer can now build a full application in an afternoon. AI assistants generate code, suggest packages and wire up integrations, and the barrier to shipping has never been lower. That is genuinely exciting, until you look at what is happening underneath.</p>
 <h2>The trust decision nobody makes</h2>
-<p>When an AI suggests <code>pip install litellm</code> or <code>npm install some-wrapper</code>, it does not evaluate the dependency graph. It does not check who maintains the package, how many transitive dependencies it pulls in, or whether the supply chain is trustworthy. It suggests what works. The developer accepts, because the code runs, and moves on to the next prompt.</p>
-<p>This is creating a new category of software. Applications assembled from hundreds of packages by people who have never read a single line of what they are importing. Not out of laziness. Out of workflow. The AI-assisted development loop optimizes for speed and functionality. Security, dependency hygiene, trust evaluation. None of these are part of the feedback cycle.</p>
-<h2>One hour, one package, thousands of builds</h2>
-<p>The LiteLLM incident made this concrete. Someone published a poisoned version of a widely used Python package. It lived on PyPI for less than an hour.</p>
-<p>No exploit chain. No social engineering. A developer typed <code>pip install litellm</code> and that was enough.</p>
-<p>The package sits close to API keys and model routing by design. It is infrastructure glue that naturally has visibility into the highest-value material in a system. When you compromise something like this, you do not need privilege escalation. The privileges are already there.</p>
-<p>And nobody installs it in isolation. Something like DSPy pulls it in transitively, and the trust boundary expands without the developer even knowing. You are not trusting one maintainer. You are trusting hundreds, recursively.</p>
-<p>One hour sounds short until you think about CI/CD. Pipelines run continuously. Containers spin up fresh. One hour is enough to land inside thousands of builds globally.</p>
-<h2>Not smash-and-grab. Key harvesting.</h2>
-<p>The payload did not go after application data. It harvested identity material:</p>
-<ul>
-<li>SSH private keys</li>
-<li>Cloud credentials across AWS, GCP, Azure</li>
-<li>Kubernetes kubeconfigs</li>
-<li>API keys from environment variables</li>
-<li>Shell history</li>
-<li>TLS private keys</li>
-</ul>
-<p>Long-lived tokens that can be replayed weeks later in a completely different context. The attacker was not trying to win immediately. They were building an inventory.</p>
-<p>The discovery was accidental. The payload had a bug that crashed a machine. Without that bug, the exfiltration would have stayed silent. Most developer machines and CI environments have no outbound monitoring at all. High privilege, zero observability. Exactly backwards.</p>
+<p>When an AI suggests <code>pip install litellm</code> or <code>npm install some-wrapper</code>, it does not evaluate the dependency graph. It does not check who maintains the package, how many transitive dependencies it pulls in, or whether the supply chain is trustworthy. It suggests what works. The developer accepts because the code runs, and moves on to the next prompt.</p>
+<p>This is creating a new category of software, applications assembled from hundreds of packages by people who have never read a line of what they are importing. Not out of laziness, but out of workflow. The AI-assisted development loop optimises for speed and functionality, and security, dependency hygiene and trust evaluation are simply not part of the feedback cycle.</p>
+<h2>A few hours, one package, thousands of builds</h2>
+<p>The LiteLLM incident made this concrete. On March 24, two poisoned releases of a widely used Python package were published to PyPI using a publishing token that had been stolen through an earlier compromise of the Trivy security scanner. They stayed available for about two and a half hours before PyPI quarantined them. Nothing was asked of the victims beyond an ordinary install. Typing <code>pip install litellm</code> at the wrong moment was enough.</p>
+<p>The package sits close to API keys and model routing by design. It is infrastructure glue that naturally sees the highest-value material in a system, so when you compromise something like this you do not need privilege escalation. The privileges are already there. And nobody installs it in isolation. Frameworks like DSPy pull it in transitively, and the trust boundary expands without the developer even knowing. You are not trusting one maintainer, you are trusting hundreds, recursively.</p>
+<p>A couple of hours sounds short until you think about CI/CD. Pipelines run continuously and containers spin up fresh on every job, often installing whatever the latest version is. A window of that length is enough to land inside thousands of builds globally.</p>
+<h2>Not smash-and-grab but key harvesting</h2>
+<p>The payload did not go after application data. It harvested identity material, meaning SSH private keys, cloud credentials for AWS, GCP and Azure, Kubernetes configs and tokens, API keys from environment variables and <code>.env</code> files, database passwords and shell history. Where it found a Kubernetes service account, it also tried to spread across the cluster and leave a persistent backdoor. These are long-lived secrets that can be replayed weeks later in a completely different context. The attacker was not trying to win immediately, they were building an inventory.</p>
+<p>The discovery was partly accidental. One of the versions used a <code>.pth</code> file that runs on every Python startup, and a bug in the launcher turned it into a fork bomb that crashed the machine of a developer who had pulled the package in through an MCP plugin. That crash is what made people look. Most developer machines and CI environments have no outbound monitoring at all, so the exfiltration itself could easily have stayed silent. High privilege and zero observability is exactly backwards.</p>
 <h2>An ecosystem designed for velocity, not trust</h2>
-<p>Python and Node share the same structural problem. Publishing is frictionless. Version resolution is dynamic at install time. Lockfiles are optional in practice. Transitive dependencies are almost never audited.</p>
-<p>These are trade-offs for velocity, and they made sense when the average developer understood what they were importing. They make less sense when the assembly is automated and the assembler has no concept of trust.</p>
-<p>The attack surface is also worth more now. Ten years ago, environment variables might hold a database password. Today they hold LLM provider keys, cloud admin roles, access to production models. The stakes changed. The security model did not.</p>
+<p>Python and Node share the same structural problem. Publishing is frictionless, version resolution is dynamic at install time, lockfiles are optional in practice and transitive dependencies are almost never audited. These are trade-offs for velocity, and they made sense when the average developer understood what they were importing. They make less sense when assembly is automated and the assembler has no concept of trust.</p>
+<p>The attack surface is also worth more now. Ten years ago, environment variables might hold a database password. Today they hold LLM provider keys, cloud admin roles and access to production models. The stakes changed, but the security model did not.</p>
 <h2>Shrinking the trust surface</h2>
-<p>There is a wide middle ground of glue code and thin wrappers where a dependency adds more attack surface than actual functionality. If a function is 40 lines and stable, copying it into your project is not a technical decision. It is a risk decision. The principle of reuse assumed a trust model that AI-assisted development is quietly dissolving.</p>
-<p>For everything else, some patterns are becoming baseline rather than optional:</p>
+<p>There is a wide middle ground of glue code and thin wrappers where a dependency adds more attack surface than actual functionality. If a function is 40 lines and stable, copying it into your project is not a technical decision, it is a risk decision. The principle of reuse assumed a trust model that AI-assisted development is quietly dissolving. For everything else, some patterns are becoming baseline rather than optional.</p>
 <ul>
-<li><strong>Pin everything</strong>, including transitive dependencies. Treat lockfiles as artifacts, not suggestions. If a version changes, that should be a conscious event, not something that happens because a CI job ran at a different time.</li>
-<li><strong>Separate build-time from run-time environments.</strong> The machine that installs dependencies should not have access to production credentials. If exfiltration happens there, it should yield nothing useful.</li>
-<li><strong>Assume install-time code has full access to the machine.</strong> Because it does. Post-install hooks, setup scripts, dynamic imports. All execution points.</li>
-<li><strong>Minimize what lives in the environment.</strong> If your shell history contains secrets or your home directory holds long-lived keys, you are pre-loading the attacker&#39;s loot.</li>
-<li><strong>Treat every AI-suggested dependency as a trust decision</strong>, not a convenience.</li>
+<li>Pin everything, including transitive dependencies, and treat lockfiles as artifacts rather than suggestions. A version change should be a conscious event, not something that happens because a CI job ran at a different time.</li>
+<li>Separate build-time from run-time environments. The machine that installs dependencies should not have access to production credentials, so that exfiltration there yields nothing useful.</li>
+<li>Assume install-time code has full access to the machine, because it does. Post-install hooks, setup scripts, <code>.pth</code> files and dynamic imports are all execution points.</li>
+<li>Minimise what lives in the environment. If your shell history contains secrets or your home directory holds long-lived keys, you are pre-loading the attacker&#39;s loot.</li>
+<li>Treat every AI-suggested dependency as a trust decision, not a convenience.</li>
 </ul>
-<p>The attacker needed one publish, one hour, and one widely trusted node in the graph. That was enough.</p>
+<p>The attacker needed one stolen token, one publish and one widely trusted node in the graph, and that was enough.</p>
 
   </article>
   <div class="terminal-link">

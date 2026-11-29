@@ -1,143 +1,57 @@
 ---
-title: Beads - External Memory for AI Agents
+title: "Beads, External Memory for AI Agents"
 date: 2026-01-07
 tags: [ai, claude-code, beads, task-tracking, development]
 ---
 
-# Beads: External Memory for AI Agents
+# Beads, External Memory for AI Agents
 
-I found [Beads](https://github.com/steveyegge/beads) last week, and it solved a problem I didn't know how to fix.
+![Stylised illustration: a string of glowing beads forming a dependency graph that a robot holds like a memory necklace, git branch lines in the background.](/img/beads-task-tracking-for-ai-agents-cover.png)
 
-It's not a new AI model. Not a new IDE. It's a task tracker. But it completely changes how AI agents handle long projects.
+I found Beads last week, and it solved a problem I had not managed to fix on my own. It is not a new AI model and not a new IDE, it is a task tracker, but it changes quite a lot in how AI agents handle long projects. The interesting part is not the tool itself but the problem it targets, which is how an agent keeps track of a plan when its context window, its session and sometimes its branch keep changing under it.
 
-## The Problem I Had
+## The problem I had
 
-Markdown TODO lists don't work with AI agents. They work fine for me. I can remember context between sessions, track dependencies in my head. But agents can't.
+Markdown TODO lists do not work well with AI agents. They work fine for me, because I remember context between sessions and track dependencies in my head, but agents cannot. What kept happening was this. I would be two hundred messages deep in a session, with the agent halfway through my plan, and when I asked what came next it would either hope the markdown TODO was still in its context window, ask me to paste it again or simply guess.
 
-Here's what kept happening: I'd be 200 messages deep in a session. The agent had finished half my plan. I'd ask "what's next?" and it would either:
+Then I would hit the context limit, switch git branches or close the laptop and come back the next day, and the plan would fall apart. Early tasks were forgotten, and dependencies were just text notes like "TODO: fix auth (blocked on bd-3)". The agent could not actually query what was ready to work on. I was using markdown as write-only memory. The agent could write tasks down but could not read them back in any effective way, which is exactly backwards.
 
-1. Hope the markdown TODO was still in its context window
-2. Ask me to paste it again
-3. Guess
+## What Beads actually is
 
-Then I'd hit the context limit. Or switch git branches. Or close my laptop and come back tomorrow. The plan would fall apart. Early tasks would be forgotten. Dependencies were just text notes like "TODO: fix auth (blocked on bd-3)". The agent couldn't actually query what was ready to work on.
+Beads is an issue tracker that lives in git. It behaves like a database but stores everything as files in your repository, so you get both the ability to query tasks and full version control. Think of it as external memory for AI agents, memory they can actually search. Issues are stored as JSONL in a `.beads/` directory, with a local SQLite cache for fast queries and a background daemon that keeps the two in sync. IDs are hash-based, so tasks created on different branches or by different agents do not collide, and every command can output JSON.
 
-This drove me crazy. I was using markdown as write-only memory. The agent could write tasks down but couldn't effectively read them back. Completely backwards.
+The clever part is that dependencies are real relationships, not text. You do not write "blocked by X" in a comment, you create an actual link between tasks. When you find a bug while building a feature, you create an issue and link it with `discovered-from`. The resulting graph shows how the work actually unfolded instead of a flat list, and the agent can ask it which tasks have no open blockers.
 
-## What Beads Actually Is
+## How I use it
 
-Beads is an issue tracker that lives in git. It acts like a database but stores everything as files in your repo. So you get both: the ability to query tasks **and** full version control.
+The setup is simple. After initializing Beads in the repository, I tell Claude Code "We track work in Beads instead of Markdown. Run bd quickstart to see how." That is all, with no config files, no long explanations and no system prompt. Claude figures it out immediately. It starts running `bd ready --json` to find what is not blocked, creates tasks with `bd create`, updates their status and links dependencies, all without me explaining the commands. It works well because Beads was designed around how agents actually operate.
 
-Think of it as external memory for AI agents. Memory they can actually search.
+The first difference is that agents can query instead of just reading. Rather than parsing a markdown file and interpreting text, Claude runs `bd ready --json` and gets a clear list of real data. The second is that sessions stop losing context. When I come back the next day the work is still there, Claude does not need the TODO list pasted again and simply picks up where it left off. The third is that multiple agents stop conflicting. With markdown, two agents fight over the same TODO list and duplicate work, while with Beads both read the same database through git, see what is in progress and pick different tasks.
 
-Here's how it works:
+It also works across machines. Agents on different computers can share the same task database through git, and the hash-based IDs mean that tasks created in parallel do not end up with the same identifier. Finally there is a full history. Every change to a task is recorded with a timestamp and its author, and Claude can read that audit trail. With markdown you would need git blame, and even then you only see changed lines, not that a status went from open to in_progress.
 
-- Tasks stored in `.beads/` directory as JSON files
-- SQLite cache for fast queries
-- Background sync daemon
-- IDs that never collide across branches
-- Everything outputs JSON
+## A real example
 
-But here's the clever part: dependencies are real relationships, not text. You don't write "blocked by X" in a comment. You create an actual link between tasks. When you find a bug while building a feature, you create an issue and link it with `discovered-from`. The dependency graph shows how work actually unfolded, not just a flat list.
+Steve Yegge, who built Beads, shared a story that shows how well this works. He installed Beads and Sourcegraph Amp on an old computer and asked the agent to file issues for the decade-old TODO list of Wyvern, a long-running side project of his. In less than thirty seconds Amp understood the system and started filing issues. Half an hour later there were 128 issues, six of them main epics with five sub-epics, and all the dependencies mapped out. He could then ask which top priority tasks were ready to work on and get an immediate, correct answer.
 
-## How I Use It
+That is the difference. You can create issues fast, update them in batches, split them and merge them, and you always know what is open, what is blocked and what matters most, and your agents know it too. For me this changes how I work on long projects. I can give Claude Code work that takes days, across multiple sessions and git branches, and it does not lose track or ask me to explain everything again. It runs `bd ready --json` and continues.
 
-The setup is simple. I tell Claude Code:
+## How to install it
 
-> "We track work in Beads instead of Markdown. Run bd quickstart to see how."
-
-That's it. No config files. No long explanations. No system prompts.
-
-Claude figures it out immediately. It starts running `bd ready --json` to find what's not blocked. Creates tasks with `bd create`. Updates status. Links dependencies. All without me explaining the commands.
-
-Why does this work so well? Because Beads was built for how agents actually think.
-
-**Agents can query, not just read**
-Instead of reading markdown and trying to parse text, Claude runs `bd ready --json` and gets a clear list. The difference is huge. It's querying real data, not interpreting text.
-
-**Sessions don't lose context**
-When I close my laptop and come back tomorrow, the work is still there. Claude doesn't need me to paste the TODO list again. It just runs `bd ready --json` and picks up where it left off.
-
-**Multiple agents don't conflict**
-With markdown, two agents would fight over the same TODO list and duplicate work. With Beads, both query the same database (through git), see what's in progress, and pick different tasks. Simple.
-
-**It works across machines**
-I can have agents on different computers sharing the same task database through git. Even if they create tasks on different branches with the same ID, git handles the merge. No collisions.
-
-**Full history**
-When a task updates, it's logged with a timestamp and who did it. Claude can see the history. With markdown, you'd need to check git blame, and even then you only see line changes, not "status changed from open to in_progress."
-
-## A Real Example
-
-Steve Yegge built Beads. He shared a story that shows how well this works:
-
-He installed Beads on an old computer. Installed Sourcegraph Amp. Asked it to file issues for his decade-old TODO list for a project called Wyvern.
-
-**30 seconds**: Amp understood the system and started filing issues.
-
-**30 minutes later**: 128 issues created. Six main categories. Five sub-categories. All the dependencies mapped out.
-
-Then he could ask "what are the top priority tasks I can work on right now?" and get an instant, correct answer.
-
-That's the difference. You can create issues fast. Update them in batches. Split them. Merge them. You always know what's open, what's blocked, what matters most.
-
-**And your agents know too.**
-
-For me, this changes how I work on long projects. I can give Claude Code work that takes days, across multiple sessions, across git branches. It doesn't lose track. It doesn't ask me to explain again. It just runs `bd ready --json` and continues.
-
-## How to Install It
-
-You can install Beads through npm, Homebrew, or Go:
+Installation is the least interesting part, which is a good sign for a tool like this. At the time of writing Beads can be installed through npm, Homebrew or Go, and it runs on Linux, macOS and Windows. Any one of these three commands is enough.
 
 ```bash
-# npm
 npm install -g @beads/bd
-
-# Homebrew
 brew install steveyegge/beads/bd
-
-# Go
 go install github.com/steveyegge/beads/cmd/bd@latest
 ```
 
-Works on Linux, macOS, and Windows.
+Then, in your project, `bd init` sets up the `.beads/` directory once and `bd quickstart` prints a short guide to the main workflows, which takes a couple of minutes to read and is also what the agent uses to learn the tool.
 
-Then run this in your project:
+## Why this matters
 
-```bash
-bd quickstart
-```
+The bottleneck in AI development is increasingly not the models but the infrastructure around them, and in particular how agents keep track of long-term plans without you constantly reminding them. Markdown does not scale, GitHub Issues is built for humans rather than agents and JIRA is too heavy.
 
-The quickstart is interactive. Takes about two minutes to learn everything.
+Beads targets something different, external working memory for agents. That means data they can query instead of text they have to interpret, memory that survives when you close the laptop, real dependency graphs instead of dependencies written in comments, several agents working without stepping on each other and version control for the tasks themselves. It does all of this while staying small enough that agents learn it just from reading `bd --help`.
 
-## Why This Matters
-
-The problem with AI development isn't the models anymore. It's the infrastructure around them.
-
-Specifically: how do agents keep track of long-term plans without you constantly reminding them?
-
-Markdown doesn't scale. GitHub Issues are built for humans, not agents. JIRA is too heavy.
-
-Beads solves something different: **external working memory for agents**.
-
-Here's what agents actually need:
-
-1. **Data they can query** - not text they have to read and understand
-2. **Memory across sessions** - the plan survives when you close your laptop
-3. **Real dependency graphs** - not dependencies written in comments
-4. **Multi-agent coordination** - several agents working without stepping on each other
-5. **Git integration** - version control for the tasks themselves
-
-Beads does all of this. And it's small enough that agents learn it just from reading `bd --help`.
-
-This is what good infrastructure looks like. Not flashy. Not marketed. Just solving a real problem that was blocking real work.
-
-## What I Think
-
-Beads changed how I work with AI. Not because it's exciting, but because it removed friction I didn't know I had.
-
-If you're using Claude Code, Cursor, or any AI assistant for real projects, you need task persistence. Markdown doesn't work. Beads does.
-
-Try it. Run `bd quickstart`. Watch how Claude behaves when it has actual memory.
-
-You won't go back.
+This is what useful infrastructure tends to look like, not flashy and not heavily marketed, just solving a real problem that was blocking real work. Beads changed how I work with AI, not because it is exciting but because it removed friction I had stopped noticing. If you use Claude Code, Cursor or any other AI assistant on real projects, task persistence is something you need to solve, and in my experience markdown does not solve it. Beads does, so run `bd quickstart` and watch how Claude behaves when it has a memory it can query.

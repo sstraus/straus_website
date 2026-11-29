@@ -14,22 +14,22 @@
   </script>
   <script src="/js/analytics.js"></script>
   <script>
-    window.siteAnalytics.track("/blog/vibe-code-better-with-claude-code/", "8 Ways to Vibe-Code Better with Claude Code | Stefano Straus");
+    window.siteAnalytics.track("/blog/vibe-code-better-with-claude-code/", "Building the System Around Claude Code | Stefano Straus");
   </script>
-  <title>8 Ways to Vibe-Code Better with Claude Code | Stefano Straus</title>
-  <meta name="description" content="The system around the prompt matters more than the prompt itself">
+  <title>Building the System Around Claude Code | Stefano Straus</title>
+  <meta name="description" content="Better sessions with Claude Code come from the system around the prompt: instructions file, tasks, feedback loops, MCP, skills, memory, parallel agents and a real workspace.">
   <meta name="author" content="Stefano Straus">
   <link rel="canonical" href="https://straus.it/blog/vibe-code-better-with-claude-code/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Stefano Straus" href="/feed.xml">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="8 Ways to Vibe-Code Better with Claude Code">
-  <meta property="og:description" content="The system around the prompt matters more than the prompt itself">
+  <meta property="og:title" content="Building the System Around Claude Code">
+  <meta property="og:description" content="Better sessions with Claude Code come from the system around the prompt: instructions file, tasks, feedback loops, MCP, skills, memory, parallel agents and a real workspace.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://straus.it/blog/vibe-code-better-with-claude-code/">
-  <meta property="og:image" content="https://straus.it/img/profile.jpg">
-  <meta property="og:image:alt" content="Stefano Straus">
+  <meta property="og:image" content="https://straus.it/img/vibe-code-better-with-claude-code-cover.png">
+  <meta property="og:image:alt" content="Stylised isometric illustration: a developer at a desk at the centre of a control room with floating terminals, a checklist, an archive and several small robots working in parallel, connected to servers and databases.">
   <meta property="og:site_name" content="Stefano Straus">
   <meta property="article:published_time" content="2026-01-10">
   <meta property="article:author" content="https://straus.it">
@@ -42,19 +42,19 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@StefanoStraus">
-  <meta name="twitter:title" content="8 Ways to Vibe-Code Better with Claude Code">
-  <meta name="twitter:description" content="The system around the prompt matters more than the prompt itself">
-  <meta name="twitter:image" content="https://straus.it/img/profile.jpg">
+  <meta name="twitter:title" content="Building the System Around Claude Code">
+  <meta name="twitter:description" content="Better sessions with Claude Code come from the system around the prompt: instructions file, tasks, feedback loops, MCP, skills, memory, parallel agents and a real workspace.">
+  <meta name="twitter:image" content="https://straus.it/img/vibe-code-better-with-claude-code-cover.png">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "8 Ways to Vibe-Code Better with Claude Code",
-  "description": "The system around the prompt matters more than the prompt itself",
+  "headline": "Building the System Around Claude Code",
+  "description": "Better sessions with Claude Code come from the system around the prompt: instructions file, tasks, feedback loops, MCP, skills, memory, parallel agents and a real workspace.",
   "url": "https://straus.it/blog/vibe-code-better-with-claude-code/",
-  "image": "https://straus.it/img/profile.jpg",
+  "image": "https://straus.it/img/vibe-code-better-with-claude-code-cover.png",
   "author": {
     "@type": "Person",
     "name": "Stefano Straus",
@@ -130,111 +130,40 @@
   </nav>
   <article class="reader-article">
     <header>
-      <h1>8 Ways to Vibe-Code Better with Claude Code</h1>
+      <h1>Building the System Around Claude Code</h1>
       <div class="reader-meta">
         <time datetime="2026-01-10">January 10, 2026</time> · <span>5 min read</span>
         <span class="tag">#ai</span> <span class="tag">#claude-code</span> <span class="tag">#vibe-coding</span> <span class="tag">#productivity</span> <span class="tag">#development</span>
       </div>
     </header>
-<p>Vibe coding works. But not the way most people do it.</p>
-<p>It doesn&#39;t matter which IDE you use. It doesn&#39;t matter if you prefer Cursor, RooCode, or the terminals (Claude Code, Codex, OpenCode). The tools change every month. What matters is how you set up the relationship between you and the model.</p>
-<p>The difference between frustrating sessions and productive ones isn&#39;t the prompt. It&#39;s the system around the prompt.</p>
-<p>Here are seven things that actually move the needle.</p>
-<h2>1. Start with a README that teaches Claude who you are</h2>
-<p>Before skills. Before memory layers. Before anything else.</p>
-<p>Write a <code>CLAUDE.md</code> file that explains how you work. Your conventions. Your preferences. What you hate. What you expect. This is the foundation everything else builds on.</p>
-<p>Claude reads this file at the start of every session. It&#39;s your chance to turn a generic assistant into a teammate who understands your codebase.</p>
-<p>Include:</p>
-<ul>
-<li>Coding style rules</li>
-<li>Architecture patterns you follow</li>
-<li>What &quot;done&quot; means in your projects</li>
-<li>Things Claude should never do</li>
-</ul>
-<p>This single file prevents more problems than any other technique on this list.</p>
-<h2>2. Use a tasks file as your shared backlog</h2>
-<p>Chats are terrible backlogs. You lose track of what&#39;s done, what&#39;s blocked, what&#39;s next.</p>
-<p>A simple <code>tasks.md</code> becomes the source of truth. Claude reads it. Updates it. Plans against it. You both look at the same list.</p>
-<p>This externalizes state. It prevents the classic &quot;what were we doing again?&quot; problem that kills long sessions. When context resets, the tasks file doesn&#39;t.</p>
-<h2>3. Integrate automated pipelines</h2>
-<p>Manual copy-paste breaks flow. Every time you leave Claude to run a test manually, you lose momentum.</p>
-<p>Wire Claude into pipelines that run automatically:</p>
-<ul>
-<li>Tests after code changes</li>
-<li>Linters before commits</li>
-<li>Formatters on save</li>
-<li>Type checkers in the background</li>
-</ul>
-<p>The feedback loop should be fast and mechanical. Claude proposes changes. The system validates them. When something breaks, skills and agents are there to fix it. This keeps reasoning focused on design, not syntax cleanup.</p>
-<p>For repetitive fixes, the <a href="/blog/ralph-wiggum-autonomous-loops/">Ralph Wiggum technique</a> takes this further. Wrap the whole thing in a loop and let Claude iterate until tests pass.</p>
-<h2>4. Connect to real services via MCP</h2>
-<p>Claude becomes far more useful when it can talk to real systems.</p>
-<p>Model Context Protocol lets you expose APIs, databases, repos, and internal tools safely. This shifts Claude from speculative coding to grounded engineering. It can check actual data. Query real schemas. Verify assumptions against reality.</p>
-<p>Fewer hallucinations. More intent-aware changes.</p>
-<p>The best MCP servers I use daily:</p>
-<ul>
-<li><strong>Context7</strong>: Up-to-date documentation for any library</li>
-<li><strong>Chrome DevTools</strong>: Browser automation and debugging</li>
-<li><strong>Serena</strong>: Code intelligence and symbol search</li>
-</ul>
-<h2>5. Use Claude Skills deliberately</h2>
-<p>Skills are not decorations. They are behavioral constraints.</p>
-<p>A good skill definition reduces ambiguity. Narrows the solution space. Prevents stylistic drift. Instead of restating rules in every prompt, encode expectations once and let them persist.</p>
-<p>This is how you get consistency across long sessions and complex refactors. The skill tells Claude what kind of work this is and how to approach it.</p>
-<p>Write skills for:</p>
-<ul>
-<li>Code review standards</li>
-<li>Test generation patterns</li>
-<li>Documentation style</li>
-<li>Specific framework conventions</li>
-</ul>
-<h2>6. Add a memory layer</h2>
-<p>Stateless prompting kills momentum.</p>
-<p>A lightweight memory layer changes everything. Store decisions, conventions, rejected approaches, active assumptions. Feed them back selectively.</p>
-<p>The goal is not perfect recall. It&#39;s continuity. When Claude remembers why something exists, it stops fighting your architecture and starts extending it.</p>
-<p>Options:</p>
-<ul>
-<li>Journal files Claude writes to and reads from</li>
-<li>Beads for structured task memory with dependencies</li>
-<li>Custom MCP servers that persist context</li>
-</ul>
-<p>The format matters less than having something. Any persistent memory beats starting fresh every session.</p>
-<h2>7. Deploy multiple agents on repetitive work</h2>
-<p>Don&#39;t waste your main agent on mechanical tasks.</p>
-<p>Spin up focused agents for:</p>
-<ul>
-<li>Refactors across many files</li>
-<li>Test generation for existing code</li>
-<li>Documentation updates</li>
-<li>Data migrations</li>
-<li>Code review from different angles</li>
-</ul>
-<p>Parallelism is where AI actually saves time. One agent thinks. Others grind. You can run 5-10 agents on repetitive work while keeping your main session focused on design decisions.</p>
-<p>Claude Code&#39;s subagent system makes this easy. Define the task. Let it run. Check the results.</p>
-<h2>8. Create a workspace and run multi-terminals</h2>
-<p>Claude works best when embedded in a real workspace.</p>
-<p>Multiple terminals running side by side. Services. Logs. Tests. Builds. All visible at once. This mirrors how senior engineers actually think. Context is spatial, not just textual.</p>
-<p>The model performs better when the environment reflects reality. It can see what&#39;s running. Check logs in real time. Understand the full picture instead of guessing from fragments.</p>
-<p>Set up your workspace like you would for a pairing session. Because that&#39;s what this is.</p>
-<h2>The Pattern</h2>
-<p>Notice what these have in common: none of them are about prompting better.</p>
-<p>They&#39;re about building a system where Claude can do its best work:</p>
-<ol>
-<li><strong>Persistent context</strong> - README, tasks file, memory layer</li>
-<li><strong>Real feedback</strong> - automated pipelines, MCP connections</li>
-<li><strong>Clear constraints</strong> - skills that define behavior</li>
-<li><strong>Parallel execution</strong> - multiple agents for throughput</li>
-</ol>
-<p>Vibe coding isn&#39;t about letting an LLM run wild. It&#39;s about creating conditions where the model stays in flow, keeps context, and compounds usefulness instead of generating noise.</p>
-<p>Set up the system. Then let it work.</p>
+<img src="/img/vibe-code-better-with-claude-code-cover.png" alt="Stylised isometric illustration: a developer at a desk at the centre of a control room with floating terminals, a checklist, an archive and several small robots working in parallel, connected to servers and databases." style="max-width:100%;height:auto"><p><img src="/img/vibe-code-better-with-claude-code-cover.png" alt="Stylised isometric illustration: a developer at a desk at the centre of a control room with floating terminals, a checklist, an archive and several small robots working in parallel, connected to servers and databases."></p>
+<p>Vibe coding works, but not the way most people do it. The IDE does not matter much. Cursor, RooCode or a terminal agent like Claude Code, Codex or OpenCode, the tools change every month. What makes the difference between frustrating sessions and productive ones is rarely the prompt. It is the system around the prompt, and how you set up the relationship between you and the model. These are the eight things that, in my experience, actually change the outcome.</p>
+<h2>A CLAUDE.md that explains how you work</h2>
+<p>Before skills, before memory, before anything else, write a <code>CLAUDE.md</code> file that explains how you work: your conventions, your preferences, what you hate, what you expect. Claude Code loads it at the start of every session, so it is your chance to turn a generic assistant into something that understands your codebase. Put in your coding style, the architecture patterns you follow, what &quot;done&quot; means in your projects and the things Claude should never do. Keep it short and concrete, because it costs context in every session. This single file prevents more problems than anything else here.</p>
+<h2>A tasks file as shared backlog</h2>
+<p>Chats are terrible backlogs. You lose track of what is done, what is blocked and what comes next. A simple <code>tasks.md</code> becomes the source of truth. Claude reads it, updates it and plans against it, and you both look at the same list. This moves state out of the conversation. When the context is compacted or a session restarts, the tasks file is still there, and the classic &quot;what were we doing&quot; problem that kills long sessions mostly disappears.</p>
+<h2>Automated feedback</h2>
+<p>Manual copy and paste breaks the flow. Every time you leave the agent to run a test yourself, you lose momentum. Tests after code changes, linters before commits, formatters and type checkers should run mechanically, and Claude Code hooks are a good place to wire them. The loop becomes simple: Claude proposes a change, the system validates it, and when something breaks the agent sees the error and fixes it. Reasoning stays on design instead of syntax cleanup. For repetitive fixes you can go further with a Ralph Wiggum loop and let Claude iterate until the tests pass.</p>
+<h2>Real services via MCP</h2>
+<p>Claude becomes far more useful when it can talk to real systems. The Model Context Protocol lets you expose APIs, databases, repositories and internal tools in a controlled way. That moves the work from speculative coding to grounded engineering, because the agent can check actual data, query real schemas and verify assumptions. Fewer hallucinations, more changes that respect the intent. The servers I use every day are Context7 for up-to-date library documentation, Chrome DevTools for browser automation and debugging, and Serena for code intelligence and symbol search. Each server also adds tool definitions to the context, so it pays to enable only the ones a project needs.</p>
+<h2>Skills used deliberately</h2>
+<p>Skills are not decoration. They are behavioural constraints. A good skill reduces ambiguity, narrows the solution space and prevents stylistic drift. Instead of restating rules in every prompt, you encode expectations once and they are loaded when the task calls for them. This is how you get consistency across long sessions and complex refactors. I write them for code review standards, test generation patterns, documentation style and the conventions of specific frameworks.</p>
+<h2>A memory layer</h2>
+<p>Stateless prompting kills momentum. A lightweight memory layer stores decisions, conventions, rejected approaches and active assumptions, and feeds them back selectively. The goal is continuity, not perfect recall. When Claude knows why something exists, it stops fighting your architecture and starts extending it. Journal files the agent writes and reads, Beads for structured task memory with dependencies, or a custom MCP server that persists context all work. The format matters less than having something, and almost any persistent memory beats starting fresh every session.</p>
+<h2>Several agents on repetitive work</h2>
+<p>Do not waste the main agent on mechanical tasks. Refactors across many files, test generation for existing code, documentation updates, data migrations and reviews from different angles are good candidates for focused subagents. Parallelism is where AI really saves time. One agent thinks while others grind, and you can run several at once while the main session stays on design decisions. Claude Code subagents make this easy: define the task, let it run, check the results. The cost grows with every agent, so this is worth it only when the work is truly parallel.</p>
+<h2>A workspace with multiple terminals</h2>
+<p>Claude works best inside a real workspace. Several terminals side by side with services, logs, tests and builds, all visible at once. It mirrors how experienced engineers work, where context is spatial and not only textual. The model does better when the environment reflects reality, because it can see what is running and read logs as they happen instead of guessing from fragments. Set up the workspace as you would for a pairing session, because in practice that is what it is.</p>
+<h2>What they have in common</h2>
+<p>None of this is about prompting better. It is about building a system where Claude can do its best work, with persistent context from the instructions file, tasks and memory, real feedback from pipelines and MCP, clear constraints from skills, and throughput from parallel agents. Vibe coding is not about letting a model run wild. It is about creating conditions where it keeps context, stays on track and adds value over time instead of noise. Set up the system first, then let it work, and keep reviewing what comes out.</p>
 
   </article>
   <div class="terminal-link">
     Read this in the <a href="/#read/vibe-code-better-with-claude-code">terminal view</a>
   </div>
   <nav class="post-nav" aria-label="Post navigation">
-    <a class="post-nav-link prev" href="/blog/ralph-wiggum-autonomous-loops/" rel="prev"><span>&larr; Older</span>Ralph Wiggum - Autonomous Loops for Claude Code</a>
-    <a class="post-nav-link next" href="/blog/option-key-model-switcher/" rel="next"><span>Newer &rarr;</span>The Option+P Trap: Why Claude Code's Model Switcher Doesn't Work on macOS</a>
+    <a class="post-nav-link prev" href="/blog/ralph-wiggum-autonomous-loops/" rel="prev"><span>&larr; Older</span>Ralph Wiggum, Autonomous Loops for Claude Code</a>
+    <a class="post-nav-link next" href="/blog/option-key-model-switcher/" rel="next"><span>Newer &rarr;</span>The Option+P Trap, Why Claude Code's Model Switcher Doesn't Work on macOS</a>
   </nav>
   <footer class="site-footer">
     <a href="/">&larr; straus.it</a>

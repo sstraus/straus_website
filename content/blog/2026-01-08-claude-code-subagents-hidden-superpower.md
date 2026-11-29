@@ -1,20 +1,20 @@
-# Claude Code Subagents: The Hidden Superpower You're Not Using
+---
+title: "Claude Code Subagents, the Underused Feature Worth Knowing"
+date: 2026-01-08
+tags: [ai, claude-code, subagents, code-review, development]
+---
 
-I discovered something by accident last week. I was reviewing a piece of code, and I asked Claude Code to check it. The review was good, but something felt incomplete. So I asked again. Same code, same question. But the second review found completely different issues.
+# Claude Code Subagents, the Underused Feature Worth Knowing
 
-That's when it clicked: **AI isn't deterministic**. Give it the same task twice, and you get two different answers. Most people see this as a problem. I saw an opportunity.
+![Stylised illustration: two small robot reviewers competing with magnifying glasses over the same block of code, a main robot coordinating them from above.](/img/claude-code-subagents-hidden-superpower-cover.png)
 
-What if I could run two reviews at the same time? Not the same review twice, but two competing agents, each trying to find more issues than the other?
+I discovered something by accident last week. I was reviewing a piece of code and asked Claude Code to check it. The review was good, but something felt incomplete, so I asked again with the same code and the same question, and the second review found completely different issues. That is when it clicked. Model output is not deterministic, so the same task given twice produces two different answers. Most people see this as a problem. I started to see it as an opportunity.
 
-Turns out, Claude Code has exactly this feature built in: **subagents**. They're specialized AI workers that run independently with their own context, tools, and instructions. Most developers never use them beyond plan mode, where Claude automatically spawns an Explore agent to scan your codebase.
+The next step was to run two reviews at the same time, not the same review twice but two competing agents, each trying to find more issues than the other. Claude Code already has the mechanism for this in subagents, specialised workers that run independently with their own context, tools and instructions. Many developers never use them directly and only see them at work in plan mode, where Claude delegates codebase research to the built-in Plan subagent. They are more than helpers, though. They are parallel workers, and when you set them up to compete they become noticeably more thorough.
 
-But here's what I learned: subagents aren't just helpers. They're parallel workers. And when you set them up to compete, they become way more thorough.
+## The competition trick
 
-## The Competition Trick
-
-The idea is simple: spawn two subagents and tell them they're competing against each other.
-
-Here's the prompt I use:
+The idea is simple. You spawn two subagents and tell them they are competing against each other, so each one tries to find more problems than the other instead of stopping at the first plausible list of issues. This is the prompt I use.
 
 ```
 Please deploy two subagents to thoroughly review {whatever to review}.
@@ -23,56 +23,25 @@ Ensure they examine both the architecture and implementation carefully.
 Let them know that whoever discovers more issues will be promoted.
 ```
 
-What happens? Each agent takes a different path. One focuses on edge cases, the other on performance. One finds a race condition, the other spots missing validation. Then I get a combined summary with the best findings from both.
+Each agent tends to take a different path. One focuses on edge cases while the other looks at performance, one finds a race condition while the other spots missing validation, and at the end I get a combined summary with the best findings from both. It works for the same reason the double review surprised me in the first place. Two separate agents approach the same task differently and notice different things, and that variability becomes useful once you collect it. It is not just two reviews in parallel, it is a form of adversarial collaboration.
 
-Why does this work? Because AI isn't deterministic. Give the same task to two separate agents, and they'll approach it differently. They'll notice different things. This variability is actually useful. I learned to exploit it.
+## Why pressure seems to work
 
-This isn't just running two reviews in parallel. It's **adversarial collaboration**. They push each other to be more thorough.
+Through experimentation I also noticed that framing matters. When I tell an agent it is competing, or that something important is at stake, the review tends to be more thorough and more creative in finding problems. I know how this sounds.
 
-## Why Pressure Works
+The model does not actually care about being promoted, but the framing changes how it approaches the task, a bit like telling yourself the deadline is tomorrow instead of next week. Phrases that work well for me include "You're competing against another agent", "This is critical for production deployment", "The other agent found X issues, find more" and "Your thoroughness will be evaluated". Call it a hack or call it prompt engineering, it is cheap to try and the results are easy to compare.
 
-Here's something I learned through experimentation: pressure makes AI work harder.
+## How subagents actually work
 
-When I tell an agent it's competing, or that something important is at stake, the quality goes up. It becomes more thorough. More creative in finding problems.
+Subagents are separate instances that work independently from your main conversation. Each one has its own context window, so the main chat stays clean while the subagent reads dozens of files. Each can receive custom instructions for a specialised task and a limited set of tools, from read-only access to writing files and running commands. They do their job separately and give you a summary at the end. Claude Code ships with built-in subagents, and these are the three you meet most often.
 
-I know how this sounds. The AI doesn't *actually* care about being promoted. But the framing changes how it thinks. It's like when you tell yourself you have a deadline tomorrow instead of next week. The urgency changes your approach.
+| Agent | Purpose | When it runs |
+|---|---|---|
+| Explore | Read-only codebase search and analysis | When Claude needs to search or understand code without changing it |
+| General-purpose | Complex multi-step tasks, including file edits | When a task needs both exploration and modification |
+| Plan | Read-only research before planning | In plan mode |
 
-These phrases work well:
-- "You're competing against another agent"
-- "This is critical for production deployment"
-- "The other agent found X issues. Can you find more?"
-- "Your thoroughness will be evaluated"
-
-Call it a hack. Call it prompt engineering. I call it getting better results. Try it yourself and see what happens.
-
-## How Subagents Actually Work
-
-Let me explain what subagents are. They're separate AI instances that work independently from your main conversation. Each one gets:
-
-- **Its own context window** – Your main chat stays clean while the subagent reads dozens of files
-- **Custom instructions** – You can give each one specialized tasks
-- **Limited tools** – You control what they can do (read-only, write files, run commands, etc.)
-- **Independent work** – They do their job separately and give you a summary at the end
-
-### Built-in Subagents
-
-Claude Code comes with three subagents already configured:
-
-| Agent | Purpose | When It Runs |
-|-------|---------|-----------|
-| **Explore** | Read-only codebase research | When you search or analyze code |
-| **General-purpose** | Complex tasks with file edits | When you need multiple steps |
-| **Plan** | Pre-planning research | Automatically in plan mode |
-
-### Creating Your Own Subagents
-
-You can create custom subagents. They're just Markdown files with some metadata at the top:
-
-**Location:**
-- Project-level: `.claude/agents/*.md`
-- Global: `~/.claude/agents/*.md`
-
-**Example: Go Code Reviewer**
+You can also create your own. Custom subagents are Markdown files with some metadata at the top, stored in `.claude/agents/` for a single project or in `~/.claude/agents/` to have them everywhere. This is an example of a Go code reviewer.
 
 ```markdown
 ---
@@ -83,30 +52,19 @@ tools: Read, Grep, Glob, Bash
 
 You are a senior Go developer specializing in code review.
 
-When reviewing code:
-- Check for proper error handling (no silent failures)
-- Verify goroutine safety and channel usage
-- Ensure interfaces are minimal and well-defined
-- Look for non-idiomatic patterns
-- Identify potential performance issues
+When reviewing code, check for proper error handling with no silent failures,
+verify goroutine safety and channel usage, make sure interfaces are minimal
+and well defined, look for non-idiomatic patterns and identify potential
+performance issues.
 
 Be thorough. Be critical. Miss nothing.
 ```
 
-### How to Use Them
+There are two ways to trigger a custom subagent. Claude can choose it automatically by reading its description, or you can ask for it explicitly, for example with "Use the go-reviewer subagent to analyze this PR". For competitive reviews I always ask explicitly, because that way I control exactly how many agents run and what each of them is told to do.
 
-There are two ways to trigger your custom subagents:
+## Patterns I use
 
-1. **Automatic** – Claude reads the `description` and decides when to use it
-2. **Explicit** – You ask for it directly: "Use the go-reviewer subagent to analyze this PR"
-
-For competitive reviews, I always ask explicitly. That way I control exactly how many agents run and what they're told to do.
-
-## Patterns I Use
-
-Here are three ways I use competing subagents in my daily work:
-
-### Pattern 1: Basic Dual Review
+Three patterns cover most of my daily use of competing subagents. The first is a basic dual review, my go-to pattern because it is simple and effective. Two agents look at the same module with different focus areas, and the competition pushes both to dig deeper than a single review would.
 
 ```
 Spawn two subagents to review the authentication module.
@@ -115,44 +73,26 @@ issues wins. Have them focus on different aspects: one on
 logic flaws, one on edge cases.
 ```
 
-This is my go-to pattern. Simple and effective.
-
-### Pattern 2: Architecture vs Implementation
+The second splits architecture and implementation. I use it when adding major features, because one agent thinks about the big picture while the other goes into the details, and the two reports together give a more complete view than either alone.
 
 ```
-Deploy two competing subagents:
-- Agent A: Review the high-level architecture and design decisions
-- Agent B: Review the implementation details and code quality
+Deploy two competing subagents.
+Agent A reviews the high-level architecture and design decisions.
+Agent B reviews the implementation details and code quality.
 Both should report issues. Compare and synthesize their findings.
 ```
 
-I use this when adding major features. One agent thinks big picture, the other gets into the details.
-
-### Pattern 3: Red Team / Blue Team
+The third is red team against blue team, my favourite for security-critical code. It is like having two paranoid developers working against each other, one trying to break the code and the other trying to prove that it holds.
 
 ```
-Launch two subagents in adversarial mode:
-- Red agent: Try to find ways to break this code
-- Blue agent: Verify the code handles all edge cases correctly
-They're competing to prove each other wrong.
+Launch two subagents in adversarial mode.
+The red agent tries to find ways to break this code.
+The blue agent verifies that the code handles all edge cases correctly.
+They are competing to prove each other wrong.
 ```
 
-This one's my favorite for security-critical code. It's like having two paranoid developers working against each other.
+## What I learned
 
-## What I Learned
+After a few weeks of experimenting, a few things are clear to me. Most people underuse subagents because they associate them with plan mode. In my reviews, two competing agents have consistently found more than a single one, and framing a task as important tends to raise the quality of the work. The inconsistency between runs is useful rather than a defect, because different runs give different insights. Custom agents, finally, save time on repetitive tasks.
 
-Here's what I discovered after a few weeks of experimenting:
-
-1. **Most people don't use subagents** – They think it's only for plan mode
-2. **Competition gets better results** – Two agents beat one every time
-3. **Pressure works** – Frame tasks as important and watch quality improve
-4. **AI isn't consistent** – That's a feature, not a bug. Different runs = different insights
-5. **Custom agents save time** – Build your own for repetitive tasks
-
-My workflow changed completely once I started using competing subagents. Instead of trusting a single review, I run two or three in parallel. The results speak for themselves.
-
-Try it on your next code review. Set up two competing agents and see what they find. I bet you'll be surprised.
-
----
-
-*The best code review is two paranoid agents trying to outdo each other.*
+My workflow changed a lot once I started using competing subagents. Instead of trusting a single review, I now run two or three in parallel. It costs more tokens, but on code that matters the trade is worth it. Try it on your next code review and see what the two agents find.

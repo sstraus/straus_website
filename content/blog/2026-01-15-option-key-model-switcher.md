@@ -1,65 +1,39 @@
-# The Option+P Trap: Why Claude Code's Model Switcher Doesn't Work on macOS
+---
+title: "The Option+P Trap, Why Claude Code's Model Switcher Doesn't Work on macOS"
+date: 2026-01-15
+tags: [ai, claude-code, macos, keyboard-shortcuts, troubleshooting]
+---
 
-When Claude Code released the Option+P shortcut for switching models on the fly, I tried it immediately. Option+P should open a menu where you can instantly switch between Sonnet, Haiku, and Opus without leaving the conversation. Perfect for cost optimization.
+# The Option+P Trap, Why Claude Code's Model Switcher Doesn't Work on macOS
 
-Except it didn't work.
+![Stylised illustration: a macOS-style keyboard with one Option key glowing, a small pi symbol floating out of it instead of a menu, inside a terminal window frame.](/img/option-key-model-switcher-cover.png)
 
-I pressed Option+P and got a π symbol in my terminal instead of a model selector. Every time. I tried a few more times, saw more Greek letters, and gave up. I assumed it was broken and moved on.
+When Claude Code added the Option+P shortcut for switching models on the fly, I tried it immediately. The idea is simple. While you are writing a prompt, Option+P opens the model picker and you move between Haiku, Sonnet and Opus without leaving the conversation, which is exactly what you want for cost control. Instead of a model selector I got a π symbol in my terminal, every time. After a few more attempts and a few more Greek letters I assumed the feature was broken and moved on.
 
-But the problem kept nagging me. The cost savings matter. Starting with Haiku for simple tasks, then switching to Sonnet when complexity increases. That's the workflow. But the only way to change models was to wait for Claude to finish, then type `/model` when the session was idle. Frustrating. Workflow breaking. And completely unnecessary if Option+P actually worked.
+The problem kept nagging me, because the savings matter. Starting with Haiku for simple tasks and moving to Sonnet when complexity increases is a sensible workflow, but without the shortcut the alternative was typing /model, which breaks the flow of a prompt you are in the middle of writing. Then I found an issue about it on the Claude Code GitHub tracker and realised I was not alone. Several macOS users had reported the same thing in Terminal.app, iTerm2, the VS Code terminal, Warp and Ghostty, while the same shortcut, as Alt+P, works on Linux and Windows.
 
-Then I found [GitHub issue #13854](https://github.com/anthropics/claude-code/issues/13854). I wasn't alone. Dozens of macOS users reporting the same thing. The shortcut works perfectly on Linux and Windows. On macOS? Nothing but Greek letters.
+## The real problem
 
-## The Real Problem
+It is not really a Claude Code bug, it is a macOS convention. By default, macOS terminals do not treat the Option key as Meta. They treat it as a character modifier, so Option+P produces π, Option+S produces ß and Option+D produces ∂. This is by design and goes back to the original Macintosh, where Option gave access to accented letters and special symbols. Terminals on Linux and Windows send Alt as Meta by default, macOS terminals do not. Claude Code expects to receive Meta+P, but the terminal turns the keystroke into a character before the application ever sees it.
 
-Here's the thing. It's not a Claude Code bug. It's a macOS feature.
+## The fix
 
-By default, macOS terminals don't treat the Option key as a Meta key. They treat it as a character modifier. Option+P produces π. Option+S produces ß. Option+D produces ∂. This is by design. macOS inherited this behavior from NeXTSTEP decades ago.
+Every common macOS terminal has a setting that makes Option behave as Meta. You only need to find it and turn it on. In Terminal.app this is also what the /terminal-setup command of Claude Code changes for you, so if you ran it at some point the shortcut may already work there. Elsewhere you have to do it yourself.
 
-Terminal applications on Linux and Windows interpret Option/Alt as Meta by default. macOS doesn't. So keyboard shortcuts that rely on Option as Meta fail silently.
+- Terminal.app: Settings > Profiles > Keyboard, enable "Use Option as Meta key".
+- iTerm2: Settings > Profiles > Keys, set the left or right Option key to "Esc+".
+- VS Code: enable `terminal.integrated.macOptionIsMeta` in the settings.
+- Warp: Settings > Features, enable "Left Option key is Meta" or the right one.
+- Ghostty: add `macos-option-as-alt = true` to `~/.config/ghostty/config`.
 
-Claude Code assumes the terminal will handle this. It sends the key combination and expects the terminal to interpret it correctly. But macOS terminals intercept it first and produce special characters instead.
+After enabling it, Option+P works as intended. The model picker appears, you can change model in the middle of a conversation, and it is as fast as it should be. There is one trade-off worth knowing. With Option as Meta, that key no longer types special characters in the terminal, and several European keyboard layouts, Italian included, rely on Option for characters like @ and square brackets. This is why some terminals let you give the Meta role to only the left or only the right Option key, which is a reasonable compromise.
 
-## The Fix
+## The missing piece
 
-Every macOS terminal has a setting to enable "Option as Meta" behavior. You just need to find it and turn it on.
+What bothers me is that the application could do more. I use iTerm2, and modern terminals, iTerm2 among them, support extended keyboard protocols that an application can switch on to receive modifier keys in a more precise form. I would have expected Claude Code to take advantage of that, or at least to detect the problem. In the first versions with the shortcut nothing told you why it failed. You pressed Option+P, got a π and concluded the feature did not exist, and many users probably still do not know the model switcher is there. Later releases added a hint for macOS users when Alt shortcuts fail, which helps.
 
-**Terminal.app:**
-Preferences → Profiles → Keyboard → Enable "Use Option as Meta Key"
+The configuration, however, is still left to the user, along with reading GitHub issues to understand why it does not work.
 
-**iTerm2:**
-Preferences → Profiles → Keys → Enable "Left/Right Option key acts as: Esc+"
+## The takeaway
 
-**VS Code:**
-Settings → Search for "terminal.integrated.macOptionIsMeta" → Enable it
-
-**Warp:**
-Settings → Features → Enable "Option key is Meta"
-
-**Ghostty:**
-Add to `~/.config/ghostty/config`:
-```
-macos-option-as-alt = true
-```
-
-After enabling this, Option+P works perfectly. The model switcher appears. You can change models mid-conversation. It's as fast and effective as it should be.
-
-## The Missing Piece
-
-But here's what bothers me. Claude Code could handle this.
-
-I use iTerm2. iTerm2 allows applications to control Option key behavior programmatically. The application can tell the terminal "treat Option as Meta for these shortcuts." No user configuration needed. The terminal handles it automatically.
-
-Claude Code doesn't do this. It assumes you've already configured your terminal correctly. When you haven't, it fails silently. You press Option+P, get a π, and assume the feature doesn't exist. Many users probably don't know the model switcher is there at all.
-
-The technical capability exists. The terminal API supports it. But Claude Code doesn't use it. Instead, it pushes the burden onto users. Figure out your terminal settings. Enable Option as Meta manually. Read GitHub issues to discover why it's broken.
-
-I reported this in the GitHub issue. The team acknowledged it. Maybe a future version will handle it better. For now, you need to configure your terminal manually.
-
-## The Takeaway
-
-Keyboard shortcuts are hard. They seem simple until you realize every platform handles modifier keys differently. Every terminal application has its own quirks. And users expect things to just work.
-
-The Option+P model switcher is genuinely useful. Switching between Haiku for quick tasks and Sonnet for complex work saves time and money. But only if it works.
-
-If you're on macOS and Option+P produces π, now you know why. Enable "Option as Meta" in your terminal settings. The model switcher will work. And you'll understand why cross-platform terminal applications are harder than they look.
+Keyboard shortcuts look simple until you realise that every platform handles modifier keys differently, every terminal has its own quirks and users still expect things to just work. The Option+P model switcher is genuinely useful, because moving between Haiku for quick tasks and Sonnet for complex work saves time and money, but only when the keystroke reaches the application. If Option+P produces π on your Mac, now you know why. Enable Option as Meta in your terminal, decide which Option key keeps typing characters, and the switcher will work. It is also a small reminder of why cross-platform terminal applications are harder than they look.

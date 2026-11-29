@@ -17,7 +17,7 @@
     window.siteAnalytics.track("/blog/minimax-kimi-multipolar-ai/", "MiniMax, Kimi, and the End of the US-Only AI Narrative | Stefano Straus");
   </script>
   <title>MiniMax, Kimi, and the End of the US-Only AI Narrative | Stefano Straus</title>
-  <meta name="description" content="On the benchmarks that matter for AI-driven software systems, Chinese models are no longer trailing. Model selection is now a workload decision.">
+  <meta name="description" content="On the benchmarks that matter for AI-driven software systems, Chinese models are no longer trailing. Model selection is becoming a workload decision.">
   <meta name="author" content="Stefano Straus">
   <link rel="canonical" href="https://straus.it/blog/minimax-kimi-multipolar-ai/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -25,11 +25,11 @@
 
   <!-- Open Graph -->
   <meta property="og:title" content="MiniMax, Kimi, and the End of the US-Only AI Narrative">
-  <meta property="og:description" content="On the benchmarks that matter for AI-driven software systems, Chinese models are no longer trailing. Model selection is now a workload decision.">
+  <meta property="og:description" content="On the benchmarks that matter for AI-driven software systems, Chinese models are no longer trailing. Model selection is becoming a workload decision.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://straus.it/blog/minimax-kimi-multipolar-ai/">
-  <meta property="og:image" content="https://straus.it/img/profile.jpg">
-  <meta property="og:image:alt" content="Stefano Straus">
+  <meta property="og:image" content="https://straus.it/img/minimax-kimi-multipolar-ai-cover.png">
+  <meta property="og:image:alt" content="Stylised illustration: a globe with several glowing AI towers rising from different continents connected by light, East Asian towers as tall as American ones.">
   <meta property="og:site_name" content="Stefano Straus">
   <meta property="article:published_time" content="2026-02-13">
   <meta property="article:author" content="https://straus.it">
@@ -43,8 +43,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@StefanoStraus">
   <meta name="twitter:title" content="MiniMax, Kimi, and the End of the US-Only AI Narrative">
-  <meta name="twitter:description" content="On the benchmarks that matter for AI-driven software systems, Chinese models are no longer trailing. Model selection is now a workload decision.">
-  <meta name="twitter:image" content="https://straus.it/img/profile.jpg">
+  <meta name="twitter:description" content="On the benchmarks that matter for AI-driven software systems, Chinese models are no longer trailing. Model selection is becoming a workload decision.">
+  <meta name="twitter:image" content="https://straus.it/img/minimax-kimi-multipolar-ai-cover.png">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -52,9 +52,9 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "MiniMax, Kimi, and the End of the US-Only AI Narrative",
-  "description": "On the benchmarks that matter for AI-driven software systems, Chinese models are no longer trailing. Model selection is now a workload decision.",
+  "description": "On the benchmarks that matter for AI-driven software systems, Chinese models are no longer trailing. Model selection is becoming a workload decision.",
   "url": "https://straus.it/blog/minimax-kimi-multipolar-ai/",
-  "image": "https://straus.it/img/profile.jpg",
+  "image": "https://straus.it/img/minimax-kimi-multipolar-ai-cover.png",
   "author": {
     "@type": "Person",
     "name": "Stefano Straus",
@@ -132,16 +132,16 @@
     <header>
       <h1>MiniMax, Kimi, and the End of the US-Only AI Narrative</h1>
       <div class="reader-meta">
-        <time datetime="2026-02-13">February 13, 2026</time> · <span>5 min read</span>
+        <time datetime="2026-02-13">February 13, 2026</time> · <span>6 min read</span>
         <span class="tag">#ai</span> <span class="tag">#benchmarks</span> <span class="tag">#minimax</span> <span class="tag">#kimi</span> <span class="tag">#model-selection</span>
       </div>
     </header>
-<p>Last week I was setting up a new agent pipeline for a side project and caught myself doing something I would not have done six months ago. I was reading comments on X about Kimi K2.5&#39;s benchmark results alongside Claude&#39;s. Not out of curiosity. Out of genuine uncertainty about which model would handle the tool-calling layer better. Because the better these models get, the higher the expectations grow, and somehow it is never enough.</p>
-<p>That moment stuck with me, because it broke a habit I did not even know I had. For the past year, model selection in my work has been a two-body problem: Anthropic or OpenAI, occasionally Google. The rest was noise. Interesting noise, sometimes impressive noise, but not something I would seriously evaluate for production workflows.</p>
-<p>That assumption no longer holds.</p>
+<img src="/img/minimax-kimi-multipolar-ai-cover.png" alt="Stylised illustration: a globe with several glowing AI towers rising from different continents connected by light, East Asian towers as tall as American ones." style="max-width:100%;height:auto"><p><img src="/img/minimax-kimi-multipolar-ai-cover.png" alt="Stylised illustration: a globe with several glowing AI towers rising from different continents connected by light, East Asian towers as tall as American ones."></p>
+<p>Last week I was setting up a new agent pipeline for a side project and caught myself doing something I would not have done six months ago. I was reading comments on X about Kimi K2.5&#39;s benchmark results next to Claude&#39;s, not out of curiosity but out of genuine uncertainty about which model would handle the tool-calling layer better. The better these models get, the higher the expectations grow, and somehow it is never enough.</p>
+<p>That moment stuck with me because it broke a habit I did not know I had. For the past year, model selection in my work has been a two-body problem, Anthropic or OpenAI and occasionally Google. The rest was noise, sometimes interesting and sometimes impressive, but not something I would seriously evaluate for production workflows. That assumption no longer holds.</p>
 <h2>The numbers that matter</h2>
-<p>I am not going to walk through every benchmark. Most of them measure things that do not affect how I build software. But a handful of benchmarks do matter for teams running AI-driven development pipelines, and on those, the results have converged in ways that should change how you think about model selection.</p>
-<p><strong>SWE-Bench Verified</strong> measures whether a model can fix real bugs in real GitHub repositories, validated by running the actual test suite. This is the closest thing we have to a benchmark that reflects day-to-day engineering work.</p>
+<p>I am not going to walk through every benchmark, because most of them measure things that do not affect how I build software. A handful do matter for teams running AI-driven development pipelines, and on those the results have converged enough to change how you think about model selection. One caveat applies to everything below. These are mostly vendor-reported scores, produced with different harnesses and settings, so small gaps say less than they seem to.</p>
+<p>SWE-Bench Verified measures whether a model can fix real bugs in real GitHub repositories, validated by running the project&#39;s actual test suite. It is the closest thing we have to a benchmark that reflects day-to-day engineering work.</p>
 <table>
 <thead>
 <tr>
@@ -151,7 +151,7 @@
 </thead>
 <tbody><tr>
 <td>Opus 4.6</td>
-<td>80.9</td>
+<td>80.8</td>
 </tr>
 <tr>
 <td>MiniMax M2.5</td>
@@ -166,8 +166,8 @@
 <td>76.8</td>
 </tr>
 </tbody></table>
-<p>MiniMax is essentially tied with Anthropic and OpenAI. Kimi from Moonshot AI is slightly below the top cluster, but still in the same performance tier. For an open model iterating at this speed, that 4-point gap is strategically small. And Kimi&#39;s variants tell a deeper story: 73.0% on SWE-Bench Multilingual and 50.7% on SWE-Bench Pro, indicating robustness that extends well beyond standard English-language repositories.</p>
-<p><strong>BFCL</strong> evaluates structured tool use and API integration across multiple turns. If you are building agent systems, orchestration layers, or anything that chains tool calls, this is the benchmark that predicts real-world reliability.</p>
+<p>MiniMax M2.5 is essentially tied with Anthropic and OpenAI. Kimi K2.5 from Moonshot AI sits slightly below the top cluster but in the same performance tier, and for an open-weight model iterating at this speed a gap of four points is strategically small. Its variants tell a deeper story, with 73.0 on SWE-Bench Multilingual and 50.7 on SWE-Bench Pro, which points to robustness well beyond standard English-language repositories.</p>
+<p>BFCL evaluates structured tool use and API integration across multiple turns. If you are building agent systems, orchestration layers or anything that chains tool calls, it is the benchmark closest to real-world reliability.</p>
 <table>
 <thead>
 <tr>
@@ -188,8 +188,8 @@
 <td>61.0</td>
 </tr>
 </tbody></table>
-<p>MiniMax wins clearly. The gap is not marginal. It translates into fewer tool-call failures and less corrective scaffolding in production. Kimi K2.5 does not have a standardised BFCL score yet, but approaches the problem from a different angle. Its Agent Swarm architecture coordinates up to 100 parallel sub-agents for decomposition, retrieval, and tool chaining. That is not a function-calling benchmark. It is a different execution model entirely, and one that traditional single-pass scoring does not capture.</p>
-<p><strong>Multi-SWE-Bench</strong> measures bug fixing across multiple heterogeneous codebases, testing whether a model generalises beyond the repositories it was likely trained on.</p>
+<p>On MiniMax&#39;s own numbers the gap is not marginal, and if it holds in practice it means fewer tool-call failures and less corrective scaffolding in production. It is a self-reported multi-turn score, though, so it is worth testing on your own workload before trusting it. Kimi K2.5 has no comparable BFCL score, but it approaches the problem from a different angle. Its Agent Swarm mode coordinates up to 100 parallel sub-agents for decomposition, retrieval and tool chaining. That is a different execution model entirely, and one that single-pass scoring does not capture.</p>
+<p>Multi-SWE-Bench measures bug fixing across multiple heterogeneous codebases and languages, testing whether a model generalises beyond the repositories it was likely trained on.</p>
 <table>
 <thead>
 <tr>
@@ -210,10 +210,9 @@
 <td>42.7</td>
 </tr>
 </tbody></table>
-<p>MiniMax edges out Opus and significantly outperforms Google. This matters the moment you move beyond well-known open-source projects into the kind of proprietary, messy codebases most companies actually maintain.</p>
+<p>MiniMax edges out Opus and clearly outperforms Google here. That matters the moment you move beyond well-known open-source projects into the proprietary, messy codebases most companies actually maintain.</p>
 <h2>Where the models diverge</h2>
-<p>The picture gets more interesting when you move beyond pure code benchmarks.</p>
-<p>On <strong>BrowseComp</strong>, which measures web comprehension and multi-step reasoning over online content, the ranking shifts:</p>
+<p>The picture gets more interesting beyond pure code benchmarks. On BrowseComp, which measures multi-step research and reasoning over web content, the ranking shifts.</p>
 <table>
 <thead>
 <tr>
@@ -234,8 +233,8 @@
 <td>74.9</td>
 </tr>
 </tbody></table>
-<p>Opus leads here. For tasks that require deep narrative comprehension and long-form semantic integration, western frontier models retain an edge. But Kimi at 74.9 is close enough to MiniMax that the difference between them is noise, and both are within striking distance of Opus.</p>
-<p>On <strong>Humanity&#39;s Last Exam with tools</strong>, which evaluates long-horizon reasoning with active tool usage, the ranking inverts:</p>
+<p>Opus leads clearly here. For tasks that require deep comprehension and long-form integration of what the model reads, the western frontier models keep an edge. Kimi and MiniMax are close enough to each other that the difference is noise, and both scores were obtained with context management strategies that discard history when the context fills up.</p>
+<p>Humanity&#39;s Last Exam with tools evaluates hard, long-horizon reasoning with active tool use, and this is where Kimi made the most noise.</p>
 <table>
 <thead>
 <tr>
@@ -244,6 +243,10 @@
 </tr>
 </thead>
 <tbody><tr>
+<td>Opus 4.6</td>
+<td>53.1</td>
+</tr>
+<tr>
 <td>Kimi K2.5</td>
 <td>50.2</td>
 </tr>
@@ -253,18 +256,16 @@
 </tr>
 <tr>
 <td>Opus 4.5</td>
-<td>32.0</td>
+<td>43.2</td>
 </tr>
 </tbody></table>
-<p>Kimi leads by a wide margin. This is where the Agent Swarm architecture pays off. Tasks that require decomposition, parallel retrieval, and multi-step tool chaining play to Kimi&#39;s structural strengths. For anyone building autonomous systems rather than chat-based copilots, this benchmark matters more than SWE-Bench.</p>
+<p>In Moonshot&#39;s own comparison Kimi K2.5 beats GPT-5.2 and Opus 4.5 by a clear margin, and this is where the Agent Swarm design seems to pay off. Tasks that require decomposition, parallel retrieval and multi-step tool chaining play to its structural strengths. Opus 4.6, released at the beginning of February, reports a higher score, so Kimi does not lead outright, but an open model sitting this close to the newest frontier release on agentic reasoning is the real news. For anyone building autonomous systems rather than chat-based copilots, this benchmark matters more than SWE-Bench.</p>
 <h2>What this actually means</h2>
-<p>The pattern is not that one model wins everywhere. The pattern is that different models win on different workloads, and the winners are no longer exclusively American.</p>
-<p>MiniMax competes at the absolute top tier for real bug fixing and structured tool orchestration. Kimi is slightly behind on raw SWE-Bench Verified but leads on agentic reasoning and shows strong multilingual generalisation. Anthropic still leads on deep web reasoning and narrative comprehension. OpenAI remains competitive across the board but no longer holds a clear structural margin on engineering-heavy tasks.</p>
-<p>For teams building AI-native development platforms, autonomous remediation systems, or multi-agent toolchains, model selection is no longer a regional decision. It is a workload decision.</p>
-<p>I have been running my entire development workflow through Anthropic for the past year. I still think Claude is the best general-purpose model for the way I work. But I can no longer say that with the certainty I had six months ago, and I find myself testing alternatives in ways I previously considered a waste of time.</p>
-<p>Anthropic still leads with Opus, but the margin is thin and getting thinner. Improving at the top of the performance curve is exponentially harder than catching up from behind. Each incremental point on SWE-Bench costs more research, more compute, more time. The challengers do not have that problem yet. They are still on the steep part of the curve, where iteration is fast and gains are large. If Anthropic&#39;s release cadence does not accelerate, the lead could evaporate within a few quarters.</p>
-<p>The benchmark layer is now multipolar. If you are still defaulting to US-only models without evaluating MiniMax or Kimi for your specific workload, you are making a decision based on habit rather than data.</p>
-<p>2026 could be the year the map gets redrawn entirely. It is going to be an interesting race.</p>
+<p>The pattern is not that one model wins everywhere. Different models win on different workloads, and the winners are no longer exclusively American. MiniMax competes at the top tier for real bug fixing and, on its own numbers, for structured tool orchestration. Kimi is slightly behind on SWE-Bench Verified but strong on agentic reasoning and multilingual generalisation. Anthropic still leads on web research and long-horizon reasoning with tools, and keeps a thin edge on SWE-Bench Verified. OpenAI remains competitive across the board but no longer holds a clear structural margin on engineering-heavy tasks.</p>
+<p>For teams building AI-native development platforms, autonomous remediation systems or multi-agent toolchains, model selection is no longer a regional decision. It is a workload decision.</p>
+<p>I have been running my entire development workflow through Anthropic for the past year, and I still think Claude is the best general-purpose model for the way I work. But I can no longer say it with the certainty I had six months ago, and I find myself testing alternatives in ways I used to consider a waste of time.</p>
+<p>Anthropic still leads with Opus, but the margin is thin and getting thinner. Improving at the top of the performance curve is much harder than catching up from behind, and each extra point on SWE-Bench costs more research, more compute and more time. The challengers do not have that problem yet. They are still on the steep part of the curve, where iteration is fast and gains are large, and if Anthropic&#39;s release cadence does not accelerate the lead could evaporate within a few quarters.</p>
+<p>The benchmark layer is now multipolar. Defaulting to US-only models without evaluating MiniMax or Kimi for your specific workload means deciding on habit rather than data. 2026 could be the year the map gets redrawn entirely, and it is going to be an interesting race.</p>
 
   </article>
   <div class="terminal-link">

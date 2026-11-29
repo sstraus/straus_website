@@ -14,22 +14,22 @@
   </script>
   <script src="/js/analytics.js"></script>
   <script>
-    window.siteAnalytics.track("/blog/ralph-wiggum-autonomous-loops/", "Ralph Wiggum - Autonomous Loops for Claude Code | Stefano Straus");
+    window.siteAnalytics.track("/blog/ralph-wiggum-autonomous-loops/", "Ralph Wiggum, Autonomous Loops for Claude Code | Stefano Straus");
   </script>
-  <title>Ralph Wiggum - Autonomous Loops for Claude Code | Stefano Straus</title>
-  <meta name="description" content="The bash loop technique that took over AI development">
+  <title>Ralph Wiggum, Autonomous Loops for Claude Code | Stefano Straus</title>
+  <meta name="description" content="Ralph Wiggum is a simple loop that keeps Claude Code working on a task until it is done. How it works, where it fits, what it costs and where it fails.">
   <meta name="author" content="Stefano Straus">
   <link rel="canonical" href="https://straus.it/blog/ralph-wiggum-autonomous-loops/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Stefano Straus" href="/feed.xml">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Ralph Wiggum - Autonomous Loops for Claude Code">
-  <meta property="og:description" content="The bash loop technique that took over AI development">
+  <meta property="og:title" content="Ralph Wiggum, Autonomous Loops for Claude Code">
+  <meta property="og:description" content="Ralph Wiggum is a simple loop that keeps Claude Code working on a task until it is done. How it works, where it fits, what it costs and where it fails.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://straus.it/blog/ralph-wiggum-autonomous-loops/">
-  <meta property="og:image" content="https://straus.it/img/profile.jpg">
-  <meta property="og:image:alt" content="Stefano Straus">
+  <meta property="og:image" content="https://straus.it/img/ralph-wiggum-autonomous-loops-cover.png">
+  <meta property="og:image:alt" content="Stylised isometric illustration: small robots run on a looped track carrying increasingly complete blocks of code toward a portal with a green checkmark and a lap counter.">
   <meta property="og:site_name" content="Stefano Straus">
   <meta property="article:published_time" content="2026-01-09">
   <meta property="article:author" content="https://straus.it">
@@ -42,19 +42,19 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@StefanoStraus">
-  <meta name="twitter:title" content="Ralph Wiggum - Autonomous Loops for Claude Code">
-  <meta name="twitter:description" content="The bash loop technique that took over AI development">
-  <meta name="twitter:image" content="https://straus.it/img/profile.jpg">
+  <meta name="twitter:title" content="Ralph Wiggum, Autonomous Loops for Claude Code">
+  <meta name="twitter:description" content="Ralph Wiggum is a simple loop that keeps Claude Code working on a task until it is done. How it works, where it fits, what it costs and where it fails.">
+  <meta name="twitter:image" content="https://straus.it/img/ralph-wiggum-autonomous-loops-cover.png">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Ralph Wiggum - Autonomous Loops for Claude Code",
-  "description": "The bash loop technique that took over AI development",
+  "headline": "Ralph Wiggum, Autonomous Loops for Claude Code",
+  "description": "Ralph Wiggum is a simple loop that keeps Claude Code working on a task until it is done. How it works, where it fits, what it costs and where it fails.",
   "url": "https://straus.it/blog/ralph-wiggum-autonomous-loops/",
-  "image": "https://straus.it/img/profile.jpg",
+  "image": "https://straus.it/img/ralph-wiggum-autonomous-loops-cover.png",
   "author": {
     "@type": "Person",
     "name": "Stefano Straus",
@@ -130,82 +130,44 @@
   </nav>
   <article class="reader-article">
     <header>
-      <h1>Ralph Wiggum - Autonomous Loops for Claude Code</h1>
+      <h1>Ralph Wiggum, Autonomous Loops for Claude Code</h1>
       <div class="reader-meta">
-        <time datetime="2026-01-09">January 9, 2026</time> · <span>3 min read</span>
+        <time datetime="2026-01-09">January 9, 2026</time> · <span>4 min read</span>
         <span class="tag">#ai</span> <span class="tag">#claude-code</span> <span class="tag">#ralph-wiggum</span> <span class="tag">#automation</span> <span class="tag">#development</span>
       </div>
     </header>
-<p>The idea isn&#39;t new. Developers have been wrapping AI agents in while loops since GPT-4. Feed a prompt, check the output, repeat until done. Simple.</p>
-<p>But when Claude Code shipped with an official Ralph Wiggum plugin, the technique exploded. Suddenly everyone was running autonomous loops. Blog posts everywhere. Hackathon teams shipping overnight. The Simpsons meme took over AI Twitter.</p>
-<p>What changed? Claude Code made it easy. No more duct-taping scripts together. One command and you&#39;re looping.</p>
-<h2>What It Actually Is</h2>
-<p>Ralph Wiggum is a bash loop. That&#39;s it.</p>
-<p>You give Claude Code a task. It works on it. When it tries to exit, a hook blocks the exit and feeds the same prompt back in. The files it changed are still there. Each iteration builds on the last.</p>
-<p>Named after the Simpsons character, it embodies a simple philosophy: keep trying until it works.</p>
-<h2>Why It Works</h2>
-<p>The key insight: each iteration isn&#39;t starting fresh.</p>
-<p>Claude sees what it built in the last round. It reviews its own code. Notices what&#39;s broken. Fixes it. The loop creates a self-correcting feedback system.</p>
-<p>This is different from running the same prompt multiple times. The context accumulates. Errors get fixed. Tests start passing. The code improves with each round.</p>
-<h2>How to Use It</h2>
-<p>The official Claude Code plugin makes this easy:</p>
-<pre><code class="language-bash">/ralph-loop &quot;Implement feature X&quot; --max-iterations 20
-</code></pre>
-<p>Always set a max iteration limit. This is your safety net. Without it, you&#39;ll burn through tokens or hit rate limits.</p>
-<p>The loop will:</p>
-<ol>
-<li>Run your prompt</li>
-<li>Let Claude work until it thinks it&#39;s done</li>
-<li>Block the exit</li>
-<li>Feed the prompt back in</li>
-<li>Repeat until max iterations or success</li>
-</ol>
-<h2>When to Use It</h2>
-<p>Ralph shines for batch operations:</p>
+<img src="/img/ralph-wiggum-autonomous-loops-cover.png" alt="Stylised isometric illustration: small robots run on a looped track carrying increasingly complete blocks of code toward a portal with a green checkmark and a lap counter." style="max-width:100%;height:auto"><p><img src="/img/ralph-wiggum-autonomous-loops-cover.png" alt="Stylised isometric illustration: small robots run on a looped track carrying increasingly complete blocks of code toward a portal with a green checkmark and a lap counter."></p>
+<p>The idea is not new. People have wrapped coding agents in while loops for a while: feed a prompt, check the output, repeat until done. What changed is that Claude Code now has an official plugin, called Ralph Loop, in Anthropic&#39;s plugin marketplace, and the technique went from a niche trick to something everyone is trying. Hackathon teams ship overnight, the Simpsons meme is all over AI Twitter, and the reason is mostly convenience. No more duct tape scripts, one command and the loop is running.</p>
+<h2>What it actually is</h2>
+<p>Ralph Wiggum is a loop, nothing more. You give Claude Code a task and it works on it. When it tries to exit, a stop hook blocks the exit and feeds the same prompt back in. The files it changed are still on disk, so each iteration starts from what the previous one left behind. The name comes from the Simpsons character and the philosophy is just as simple: keep trying until it works.</p>
+<p>The interesting part is that iterations do not start from zero. Claude sees what it built in the last round, reviews it, notices what is broken and fixes it. State lives in the repository, the test results and the git history, not in a growing chat. That is different from running the same prompt several times in isolation, and it is why the code tends to converge instead of wandering.</p>
+<h2>Using it</h2>
+<p>With the plugin it is a single command, for example <code>/ralph-loop &quot;Implement feature X&quot; --max-iterations 20</code>. Always set an iteration limit. It is your safety net against burning tokens or hitting rate limits. The plugin also lets you define a completion phrase that Claude has to output when the task is really finished, which gives the loop an explicit exit condition beyond the counter.</p>
+<p>If you prefer to build it yourself, the core is a shell loop that calls the agent in non-interactive mode with the same prompt file until an exit condition is met. The plugin adds iteration limits, completion detection and better logging on top, and you can point the same idea at any CLI agent.</p>
+<h2>Where it fits and where it does not</h2>
+<p>Ralph works when there is a measurable finish line. Typical cases are:</p>
 <ul>
-<li><strong>Large refactors</strong> across many files</li>
-<li><strong>Test coverage</strong> improvements</li>
-<li><strong>Documentation</strong> generation</li>
-<li><strong>Bug fixing</strong> with clear reproduction steps</li>
-<li><strong>Migration</strong> tasks</li>
+<li>large refactors across many files</li>
+<li>raising test coverage</li>
+<li>generating or updating documentation</li>
+<li>fixing bugs with clear reproduction steps</li>
+<li>migrations</li>
 </ul>
-<p>The pattern works because these tasks have clear success criteria. Tests pass or they don&#39;t. The refactor compiles or it doesn&#39;t. Claude can measure its own progress.</p>
-<h2>When Not to Use It</h2>
-<p>Don&#39;t use Ralph for:</p>
-<ul>
-<li>Exploratory work where requirements are unclear</li>
-<li>Tasks that need human judgment at each step</li>
-<li>Anything involving external APIs with rate limits</li>
-<li>Work where &quot;good enough&quot; is subjective</li>
-</ul>
-<p>The loop assumes there&#39;s a measurable finish line. If you can&#39;t define done, Ralph can&#39;t help.</p>
-<h2>Cost Reality</h2>
-<p>Autonomous loops burn tokens. A 50-iteration loop on a large codebase can cost $50-100+ in API credits. On a Claude Code subscription, you&#39;ll hit usage limits faster.</p>
-<p>Start small. Test your prompt on a limited scope. Once it works, scale up.</p>
-<h2>The Setup</h2>
-<p>If you want to build your own Ralph loop instead of using the plugin:</p>
-<pre><code class="language-bash">while true; do
-  claude &quot;Your task prompt here&quot; # choose any tool
-  # Add exit conditions as needed
-done
-</code></pre>
-<p>The plugin adds safety features: iteration limits, exit detection, better logging. But the core idea is just a while loop.</p>
-<h2>Real Results</h2>
-<p>Geoffrey Huntley, who created the technique, ran a 3-month loop that built a complete programming language.</p>
-<p>YC hackathon teams shipped 6+ repos overnight for $297 in API costs.</p>
-<p>The technique works. Not because it&#39;s clever, but because persistence beats perfection.</p>
-<h2>My Take</h2>
-<p>Ralph Wiggum changed how I approach tedious tasks. Things I used to avoid because they were boring and repetitive are now &quot;set up the loop and check back in an hour&quot; problems.</p>
-<p>The mental shift matters. You stop trying to write the perfect prompt. Instead, you write a good-enough prompt and let iteration handle the rest.</p>
-<p>Don&#39;t aim for perfect on the first try. Let the loop refine the work.</p>
+<p>These tasks have clear success criteria. Tests pass or they do not, the refactor compiles or it does not, so Claude can measure its own progress. The loop is a poor fit for exploratory work with unclear requirements, for tasks that need human judgement at every step, for anything that hits external APIs with tight rate limits, and for work where &quot;good enough&quot; is a matter of taste. If you cannot define done, Ralph cannot help.</p>
+<h2>Cost</h2>
+<p>Autonomous loops burn tokens. A long loop on a large codebase can easily cost tens of dollars in API usage, and on a subscription you reach the usage limits much faster. Start small, test the prompt on a limited scope, and scale up only once the loop behaves. Reviewing the output is still on you, and a loop that converges on passing tests can also converge on tests that were weakened along the way.</p>
+<h2>Results so far</h2>
+<p>Geoffrey Huntley, who came up with the technique, ran Claude in a loop for about three months to build a new programming language called Cursed. He has also shared the case of an engineer he taught the technique to, who delivered a 50,000 dollar contract MVP for about 297 dollars in model costs. At a YC hackathon a team ran loops overnight that shipped six repositories, spending a little under 800 dollars on inference. These are anecdotes from enthusiastic early users, but they show the pattern is real. It works not because it is clever, but because persistence on a well-defined task beats a perfect first attempt.</p>
+<h2>My take</h2>
+<p>Ralph changed how I handle tedious tasks. Work I used to postpone because it was boring and repetitive is now a matter of setting up the loop and checking back in an hour. The mental shift is the important part. You stop chasing the perfect prompt, write a good enough one with clear exit criteria, and let iteration do the refinement while you review the result.</p>
 
   </article>
   <div class="terminal-link">
     Read this in the <a href="/#read/ralph-wiggum-autonomous-loops">terminal view</a>
   </div>
   <nav class="post-nav" aria-label="Post navigation">
-    <a class="post-nav-link prev" href="/blog/native-lsp-in-claude-code/" rel="prev"><span>&larr; Older</span>Native LSP in Claude Code: The End of Serena and Workarounds</a>
-    <a class="post-nav-link next" href="/blog/vibe-code-better-with-claude-code/" rel="next"><span>Newer &rarr;</span>8 Ways to Vibe-Code Better with Claude Code</a>
+    <a class="post-nav-link prev" href="/blog/native-lsp-in-claude-code/" rel="prev"><span>&larr; Older</span>Native LSP in Claude Code, the End of Serena and Workarounds</a>
+    <a class="post-nav-link next" href="/blog/vibe-code-better-with-claude-code/" rel="next"><span>Newer &rarr;</span>Building the System Around Claude Code</a>
   </nav>
   <footer class="site-footer">
     <a href="/">&larr; straus.it</a>

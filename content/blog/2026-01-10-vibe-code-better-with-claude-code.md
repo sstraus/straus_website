@@ -1,135 +1,47 @@
 ---
-title: 8 Ways to Vibe-Code Better with Claude Code
+title: Building the System Around Claude Code
 date: 2026-01-10
 tags: [ai, claude-code, vibe-coding, productivity, development]
 ---
 
-# 8 Ways to Vibe-Code Better with Claude Code
+# Building the System Around Claude Code
 
-Vibe coding works. But not the way most people do it.
+![Stylised isometric illustration: a developer at a desk at the centre of a control room with floating terminals, a checklist, an archive and several small robots working in parallel, connected to servers and databases.](/img/vibe-code-better-with-claude-code-cover.png)
 
-It doesn't matter which IDE you use. It doesn't matter if you prefer Cursor, RooCode, or the terminals (Claude Code, Codex, OpenCode). The tools change every month. What matters is how you set up the relationship between you and the model.
+Vibe coding works, but not the way most people do it. The IDE does not matter much. Cursor, RooCode or a terminal agent like Claude Code, Codex or OpenCode, the tools change every month. What makes the difference between frustrating sessions and productive ones is rarely the prompt. It is the system around the prompt, and how you set up the relationship between you and the model. These are the eight things that, in my experience, actually change the outcome.
 
-The difference between frustrating sessions and productive ones isn't the prompt. It's the system around the prompt.
+## A CLAUDE.md that explains how you work
 
-Here are seven things that actually move the needle.
+Before skills, before memory, before anything else, write a `CLAUDE.md` file that explains how you work: your conventions, your preferences, what you hate, what you expect. Claude Code loads it at the start of every session, so it is your chance to turn a generic assistant into something that understands your codebase. Put in your coding style, the architecture patterns you follow, what "done" means in your projects and the things Claude should never do. Keep it short and concrete, because it costs context in every session. This single file prevents more problems than anything else here.
 
-## 1. Start with a README that teaches Claude who you are
+## A tasks file as shared backlog
 
-Before skills. Before memory layers. Before anything else.
+Chats are terrible backlogs. You lose track of what is done, what is blocked and what comes next. A simple `tasks.md` becomes the source of truth. Claude reads it, updates it and plans against it, and you both look at the same list. This moves state out of the conversation. When the context is compacted or a session restarts, the tasks file is still there, and the classic "what were we doing" problem that kills long sessions mostly disappears.
 
-Write a `CLAUDE.md` file that explains how you work. Your conventions. Your preferences. What you hate. What you expect. This is the foundation everything else builds on.
+## Automated feedback
 
-Claude reads this file at the start of every session. It's your chance to turn a generic assistant into a teammate who understands your codebase.
+Manual copy and paste breaks the flow. Every time you leave the agent to run a test yourself, you lose momentum. Tests after code changes, linters before commits, formatters and type checkers should run mechanically, and Claude Code hooks are a good place to wire them. The loop becomes simple: Claude proposes a change, the system validates it, and when something breaks the agent sees the error and fixes it. Reasoning stays on design instead of syntax cleanup. For repetitive fixes you can go further with a Ralph Wiggum loop and let Claude iterate until the tests pass.
 
-Include:
-- Coding style rules
-- Architecture patterns you follow
-- What "done" means in your projects
-- Things Claude should never do
+## Real services via MCP
 
-This single file prevents more problems than any other technique on this list.
+Claude becomes far more useful when it can talk to real systems. The Model Context Protocol lets you expose APIs, databases, repositories and internal tools in a controlled way. That moves the work from speculative coding to grounded engineering, because the agent can check actual data, query real schemas and verify assumptions. Fewer hallucinations, more changes that respect the intent. The servers I use every day are Context7 for up-to-date library documentation, Chrome DevTools for browser automation and debugging, and Serena for code intelligence and symbol search. Each server also adds tool definitions to the context, so it pays to enable only the ones a project needs.
 
-## 2. Use a tasks file as your shared backlog
+## Skills used deliberately
 
-Chats are terrible backlogs. You lose track of what's done, what's blocked, what's next.
+Skills are not decoration. They are behavioural constraints. A good skill reduces ambiguity, narrows the solution space and prevents stylistic drift. Instead of restating rules in every prompt, you encode expectations once and they are loaded when the task calls for them. This is how you get consistency across long sessions and complex refactors. I write them for code review standards, test generation patterns, documentation style and the conventions of specific frameworks.
 
-A simple `tasks.md` becomes the source of truth. Claude reads it. Updates it. Plans against it. You both look at the same list.
+## A memory layer
 
-This externalizes state. It prevents the classic "what were we doing again?" problem that kills long sessions. When context resets, the tasks file doesn't.
+Stateless prompting kills momentum. A lightweight memory layer stores decisions, conventions, rejected approaches and active assumptions, and feeds them back selectively. The goal is continuity, not perfect recall. When Claude knows why something exists, it stops fighting your architecture and starts extending it. Journal files the agent writes and reads, Beads for structured task memory with dependencies, or a custom MCP server that persists context all work. The format matters less than having something, and almost any persistent memory beats starting fresh every session.
 
-## 3. Integrate automated pipelines
+## Several agents on repetitive work
 
-Manual copy-paste breaks flow. Every time you leave Claude to run a test manually, you lose momentum.
+Do not waste the main agent on mechanical tasks. Refactors across many files, test generation for existing code, documentation updates, data migrations and reviews from different angles are good candidates for focused subagents. Parallelism is where AI really saves time. One agent thinks while others grind, and you can run several at once while the main session stays on design decisions. Claude Code subagents make this easy: define the task, let it run, check the results. The cost grows with every agent, so this is worth it only when the work is truly parallel.
 
-Wire Claude into pipelines that run automatically:
-- Tests after code changes
-- Linters before commits
-- Formatters on save
-- Type checkers in the background
+## A workspace with multiple terminals
 
-The feedback loop should be fast and mechanical. Claude proposes changes. The system validates them. When something breaks, skills and agents are there to fix it. This keeps reasoning focused on design, not syntax cleanup.
+Claude works best inside a real workspace. Several terminals side by side with services, logs, tests and builds, all visible at once. It mirrors how experienced engineers work, where context is spatial and not only textual. The model does better when the environment reflects reality, because it can see what is running and read logs as they happen instead of guessing from fragments. Set up the workspace as you would for a pairing session, because in practice that is what it is.
 
-For repetitive fixes, the [Ralph Wiggum technique](/blog/ralph-wiggum-autonomous-loops/) takes this further. Wrap the whole thing in a loop and let Claude iterate until tests pass.
+## What they have in common
 
-## 4. Connect to real services via MCP
-
-Claude becomes far more useful when it can talk to real systems.
-
-Model Context Protocol lets you expose APIs, databases, repos, and internal tools safely. This shifts Claude from speculative coding to grounded engineering. It can check actual data. Query real schemas. Verify assumptions against reality.
-
-Fewer hallucinations. More intent-aware changes.
-
-The best MCP servers I use daily:
-- **Context7**: Up-to-date documentation for any library
-- **Chrome DevTools**: Browser automation and debugging
-- **Serena**: Code intelligence and symbol search
-
-## 5. Use Claude Skills deliberately
-
-Skills are not decorations. They are behavioral constraints.
-
-A good skill definition reduces ambiguity. Narrows the solution space. Prevents stylistic drift. Instead of restating rules in every prompt, encode expectations once and let them persist.
-
-This is how you get consistency across long sessions and complex refactors. The skill tells Claude what kind of work this is and how to approach it.
-
-Write skills for:
-- Code review standards
-- Test generation patterns
-- Documentation style
-- Specific framework conventions
-
-## 6. Add a memory layer
-
-Stateless prompting kills momentum.
-
-A lightweight memory layer changes everything. Store decisions, conventions, rejected approaches, active assumptions. Feed them back selectively.
-
-The goal is not perfect recall. It's continuity. When Claude remembers why something exists, it stops fighting your architecture and starts extending it.
-
-Options:
-- Journal files Claude writes to and reads from
-- Beads for structured task memory with dependencies
-- Custom MCP servers that persist context
-
-The format matters less than having something. Any persistent memory beats starting fresh every session.
-
-## 7. Deploy multiple agents on repetitive work
-
-Don't waste your main agent on mechanical tasks.
-
-Spin up focused agents for:
-- Refactors across many files
-- Test generation for existing code
-- Documentation updates
-- Data migrations
-- Code review from different angles
-
-Parallelism is where AI actually saves time. One agent thinks. Others grind. You can run 5-10 agents on repetitive work while keeping your main session focused on design decisions.
-
-Claude Code's subagent system makes this easy. Define the task. Let it run. Check the results.
-
-## 8. Create a workspace and run multi-terminals
-
-Claude works best when embedded in a real workspace.
-
-Multiple terminals running side by side. Services. Logs. Tests. Builds. All visible at once. This mirrors how senior engineers actually think. Context is spatial, not just textual.
-
-The model performs better when the environment reflects reality. It can see what's running. Check logs in real time. Understand the full picture instead of guessing from fragments.
-
-Set up your workspace like you would for a pairing session. Because that's what this is.
-
-## The Pattern
-
-Notice what these have in common: none of them are about prompting better.
-
-They're about building a system where Claude can do its best work:
-
-1. **Persistent context** - README, tasks file, memory layer
-2. **Real feedback** - automated pipelines, MCP connections
-3. **Clear constraints** - skills that define behavior
-4. **Parallel execution** - multiple agents for throughput
-
-Vibe coding isn't about letting an LLM run wild. It's about creating conditions where the model stays in flow, keeps context, and compounds usefulness instead of generating noise.
-
-Set up the system. Then let it work.
+None of this is about prompting better. It is about building a system where Claude can do its best work, with persistent context from the instructions file, tasks and memory, real feedback from pipelines and MCP, clear constraints from skills, and throughput from parallel agents. Vibe coding is not about letting a model run wild. It is about creating conditions where it keeps context, stays on track and adds value over time instead of noise. Set up the system first, then let it work, and keep reviewing what comes out.
