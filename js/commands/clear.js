@@ -16,6 +16,7 @@ const clear = {
       { label: 'help', command: 'help' },
       { label: 'about', command: 'about' },
       { label: 'blog', command: 'blog' },
+      { label: 'projects', command: 'projects' },
     ]);
 
     return { success: true };

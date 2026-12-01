@@ -37,6 +37,7 @@ const skills = {
       terminal.showSuggestions([
         { label: 'about', command: 'about' },
         { label: 'blog', command: 'blog' },
+        { label: 'projects', command: 'projects' },
         { label: 'contact', command: 'contact' },
       ]);
 

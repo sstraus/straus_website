@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MeetingAlert — Setup | straus.it</title>
+  <meta name="description" content="Set up MeetingAlert: connect an MCP calendar gateway, Microsoft 365 or Google Calendar, and mirror meetings into Apple Calendar.">
+  <meta name="author" content="Stefano Straus">
+  <link rel="canonical" href="https://straus.it/apps/meetingalert/setup.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../app.css">
+</head>
+<body>
+  <div class="mac-window">
+    <div class="window-titlebar">
+      <div class="traffic-lights" aria-hidden="true">
+        <span class="traffic-light traffic-light--close"></span>
+        <span class="traffic-light traffic-light--minimize"></span>
+        <span class="traffic-light traffic-light--expand"></span>
+      </div>
+      <div class="window-title">meetingalert — setup.md</div>
+      <div class="window-spacer"></div>
+    </div>
+    <main class="terminal">
+      <div class="prompt-line"><span class="cmd">cat meetingalert/setup.md</span></div>
+
+      <h1>Setup</h1>
+
+      <p>
+        MeetingAlert reads your meetings from one calendar source and shows a full-screen
+        alert when a meeting starts. Select the source in <strong>Settings &gt; Calendar source</strong>.
+        A change of source, server or token storage takes effect on the next launch.
+      </p>
+      <p>
+        On the first launch with a new source, MeetingAlert opens your browser to sign in.
+        The browser returns to MeetingAlert on <code>127.0.0.1</code> port <code>8080</code>.
+        After the first sign-in, MeetingAlert renews the token without the browser.
+      </p>
+
+      <h2 id="mcp">MCP gateway</h2>
+      <p>
+        Use this source when your organisation gives you an MCP calendar server.
+        Enter its URL in <strong>Server URL</strong>. You do not register an app: the
+        gateway registers MeetingAlert itself during the first sign-in.
+      </p>
+
+      <h2 id="microsoft">Microsoft 365</h2>
+      <p>
+        MeetingAlert reads Outlook calendars through Microsoft Graph. Microsoft requires an
+        app registration that you or your administrator create once:
+      </p>
+      <ol>
+        <li>Open the Microsoft Entra admin center and go to <strong>App registrations &gt; New registration</strong>.</li>
+        <li>Supported account types: accounts in any organizational directory, or your own directory only.</li>
+        <li>Redirect URI: platform <strong>Mobile and desktop applications</strong>, value <code>http://localhost/callback</code>.</li>
+        <li>In <strong>Authentication</strong>, set <strong>Allow public client flows</strong> to <strong>Yes</strong>.</li>
+        <li>In <strong>API permissions</strong>, add the Microsoft Graph delegated permission <code>Calendars.ReadWrite</code>.
+          If your organisation blocks user consent, an administrator must grant it.</li>
+        <li>Copy the <strong>Application (client) ID</strong> into MeetingAlert.</li>
+      </ol>
+      <p>
+        <strong>Tenant</strong>: <code>organizations</code> (default, any work account),
+        <code>common</code> (work and personal accounts) or your tenant ID.
+      </p>
+
+      <h2 id="google">Google Calendar</h2>
+      <p>
+        MeetingAlert reads your primary Google calendar. Google requires an OAuth client
+        that you create once in the Google Cloud console:
+      </p>
+      <ol>
+        <li>Create or select a project and enable the <strong>Google Calendar API</strong>.</li>
+        <li>Configure the OAuth consent screen and add the scope <code>.../auth/calendar.events</code>.
+          While the app is in testing, add your Google account as a test user.</li>
+        <li>Go to <strong>Credentials &gt; Create credentials &gt; OAuth client ID</strong> and select
+          <strong>Desktop app</strong>. A desktop client accepts the loopback redirect without more configuration.</li>
+        <li>Copy the <strong>client ID</strong> and the <strong>client secret</strong> into MeetingAlert.</li>
+      </ol>
+      <p>
+        Google shows an "unverified app" warning for a client in testing. Continue only if
+        you created the client yourself.
+      </p>
+
+      <h2 id="apple-calendar">Apple Calendar mirror</h2>
+      <p>
+        MeetingAlert can copy your meetings into a calendar of Calendar.app.
+        <strong>Mirror the next</strong> sets how many days, starting today, MeetingAlert copies:
+        1, 3, 7, 14 (default) or 30.
+      </p>
+      <ul>
+        <li>Today's meetings update at each alert refresh; later days update every four hours.</li>
+        <li>MeetingAlert writes only the events that it created, and without reminders.</li>
+        <li>When you shorten the range, MeetingAlert removes its events after the new last day.</li>
+        <li>When you turn the mirror off or select another calendar, MeetingAlert removes its events from the old calendar.</li>
+      </ul>
+
+      <h2>Troubleshooting</h2>
+      <ul>
+        <li>Sign-in does not complete: another app may use port 8080. Close it and launch MeetingAlert again.</li>
+        <li>Microsoft says the redirect URI does not match: register exactly <code>http://localhost/callback</code> as a Mobile and desktop platform.</li>
+        <li>Microsoft asks for administrator approval: your organisation blocks user consent for <code>Calendars.ReadWrite</code>.</li>
+        <li>The mirror stays empty: allow MeetingAlert full access in System Settings &gt; Privacy &amp; Security &gt; Calendars.</li>
+      </ul>
+
+      <div class="nav">
+        <a href="/apps/">apps</a>
+        <a href="/">straus.it</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

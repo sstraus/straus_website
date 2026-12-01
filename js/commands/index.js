@@ -8,7 +8,9 @@ import './blog.js';
 import './read.js';
 import './skills.js';
 import './contact.js';
+import './projects.js';
 import './zsh.js';
+import './agents.js';
 import './theme.js';
 import { initTheme } from '../utils/theme.js';
 

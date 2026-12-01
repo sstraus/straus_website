@@ -37,6 +37,7 @@ const about = {
 
       terminal.showSuggestions([
         { label: 'blog', command: 'blog' },
+        { label: 'projects', command: 'projects' },
         { label: 'skills', command: 'skills' },
         { label: 'contact', command: 'contact' },
       ]);

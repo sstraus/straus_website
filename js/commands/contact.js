@@ -38,6 +38,7 @@ const contact = {
       terminal.showSuggestions([
         { label: 'about', command: 'about' },
         { label: 'blog', command: 'blog' },
+        { label: 'projects', command: 'projects' },
         { label: 'skills', command: 'skills' },
       ]);
 
