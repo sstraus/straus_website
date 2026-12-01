@@ -5,9 +5,6 @@ tags: [security, cryptography, quantum, ai, post-quantum, crypto]
 ---
 
 # Shor, Grover and the lattice scare: what quantum computers will really break
-
-![Stylised illustration of a glowing quantum chip sending amber beams toward three padlocks, two cracking apart and one with a lattice pattern holding firm, on a dark navy background](/img/quantum-crypto-shor-grover-lattice-scare-cover.png)
-
 In the last week of November a very specific rumour was going around on X, namely that Anthropic had broken RSA-2048. On Sunday the 29th an Anthropic engineer posted a link to an almost empty website, the Cryptography Incident Review Group, and the speculation exploded. On Monday the 30th it became clear what was actually there. The group brings together 21 cryptographers, among them Dan Boneh, Matthew Green, Chris Peikert and Vadim Lyubashevsky of IBM Research. It is not an Anthropic committee, and the person who shared it later clarified that it is independent.
 
 Anthropic published four papers on lattices, the mathematics behind ML-KEM and ML-DSA, the two NIST post-quantum standards. The main result is a quantum algorithm that, in theory, solves certain Module-LWE problems much faster than expected. In practice it is a "galactic" algorithm. On the real parameters of ML-KEM and ML-DSA it would cost more than 2 to the power of 1000 quantum operations, far worse than the attacks we already know, which are out of reach anyway. RSA has nothing to do with it. According to Anthropic, the results were found by a Claude model that has not been released yet.
