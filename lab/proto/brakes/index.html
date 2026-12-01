@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e7ecec">
+  <meta name="description" content="See where a moving car's energy goes when disc brakes or regenerative braking slow it down.">
+  <title>Where the motion goes | Lab | Stefano Straus</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="../../lib/importmap.js"></script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <div id="stage"></div>
+  <div id="loader" role="status">Building the braking systems <span></span></div>
+  <header class="intro glass">
+    <div class="eyebrow"><a href="/lab/">← THE LAB</a><span>ENERGY / 004</span></div>
+    <h1>Where the<br><em>motion goes.</em></h1>
+    <p>A moving car carries energy. Two ways of stopping it send that energy to very different places.</p>
+    <div class="tiles">
+      <div><small>SPEED</small><strong id="speed">50</strong><small>km/h</small></div>
+      <div><small>DISC</small><strong id="temperature">20</strong><small>°C</small></div>
+      <div><small>RECOVERED</small><strong id="recovered">0</strong><small>Wh</small></div>
+    </div>
+    <p id="live" class="live" aria-live="polite">Press and hold the pedal to follow the energy.</p>
+  </header>
+  <div class="scene-label friction"><span>01 / FRICTION</span><b>Heat, into the air</b></div>
+  <div class="scene-label regen"><span>02 / REGENERATION</span><b>Current, into the battery</b></div>
+  <aside class="controls glass" aria-label="Braking controls">
+    <div class="panel-head"><span>THE EXPERIMENT</span><button id="about" aria-label="Read explanation">How it works ↗</button></div>
+    <label for="preset">Driving situation</label>
+    <select id="preset">
+      <option value="gentle">Gentle stop · 50 km/h</option>
+      <option value="motorway">Motorway stop · 130 km/h</option>
+      <option value="mountain">Mountain descent · 70 km/h</option>
+      <option value="emergency">Emergency stop · 100 km/h</option>
+    </select>
+    <div class="pressure-head"><label for="pressure">Pedal pressure</label><output id="pressure-value">35%</output></div>
+    <input id="pressure" type="range" min="5" max="100" value="35" aria-label="Pedal pressure">
+    <button id="brake" class="brake"><span class="pedal-icon">◀</span><span>Press & hold brake<small>SPACE OR TOUCH</small></span></button>
+    <div class="secondary"><button id="reset">↺ Reset</button><button id="explode">◎ Explode parts</button></div>
+  </aside>
+  <section class="energy glass" aria-label="Energy balance">
+    <div class="energy-head"><span>ENERGY TRANSFER</span><span id="energy-total">0 Wh kinetic</span></div>
+    <div class="balance"><div class="heat" id="heat-bar"></div><div class="charge" id="charge-bar"></div><div class="loss" id="loss-bar"></div></div>
+    <div class="energy-key"><span><i class="heat-dot"></i>Heat <b id="heat-wh">0 Wh</b></span><span><i class="charge-dot"></i>Battery <b id="charge-wh">0 Wh</b></span><span><i class="loss-dot"></i>Conversion loss <b id="loss-wh">0 Wh</b></span></div>
+  </section>
+  <div id="tooltip" class="tooltip glass" hidden></div>
+  <article id="card" class="spec glass" hidden><button id="card-close" aria-label="Close part detail">×</button><small>ANATOMY / SELECTED PART</small><h2 id="card-title"></h2><p id="card-body"></p><dl id="card-numbers"></dl></article>
+  <article id="essay" class="essay glass" hidden><button id="essay-close" aria-label="Close explanation">×</button><small>FIELD NOTES / 01</small><h2>Stopping is an energy transfer.</h2><p>At 50 km/h, a 1,500 kg car holds about 145 kJ of kinetic energy: E = ½mv². Double the speed and that energy quadruples. With a conventional disc brake, hydraulic pressure pushes a piston, the caliper squeezes two pads against the spinning rotor, and friction warms the disc and air.</p><p>In an electric car the drive motor can act as a generator. Wheel torque drives the rotor through a magnetic field; the inverter controls the electrical current returning to the battery. This model caps mechanical generation at 85 kW and battery input at 60 kW, with 72% effective wheel-to-battery efficiency. If discharge returns another 90%, a complete storage round trip returns about 65% of the captured mechanical work. These are illustrative values, not a vehicle specification.</p><p>The discs remain essential. Regeneration fades at low speed, battery charge and temperature can reduce acceptance, and a hard stop may need more braking power than the motor can provide. This simplified model omits tyre grip, brake bias, changing battery state, air drag, rolling resistance and thermal limits. The heat capacity and cooling rate represent an effective brake assembly, not a measured vehicle.</p></article>
+  <footer><span>DRAG TO ORBIT · SCROLL TO ZOOM · CLICK A PART</span><a href="/lab/">Explore the lab ↗</a></footer>
+</body>
+</html>

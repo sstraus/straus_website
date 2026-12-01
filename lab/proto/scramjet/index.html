@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#06111e">
+  <meta name="description" content="Explore why a rocket carries oxygen while a scramjet borrows it from the sky. A live cutaway of hypersonic flight.">
+  <title>Fire / Air — Rocket versus Scramjet | Straus Lab</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="../../lib/importmap.js"></script>
+  <script type="module" src="main.js"></script>
+</head>
+<body class="loading">
+  <div id="sky" aria-hidden="true"><div class="planet"></div><div class="clouds"></div><div class="clouds second"></div><div class="streaks"></div></div>
+  <div id="stage" aria-label="Interactive three-dimensional rocket and scramjet cutaways"></div>
+  <header class="top"><a href="/lab/" class="back">← <span>STRAUS / LAB</span></a><span class="edition">FIELD NOTE 04 / PROPULSION</span><button id="about" class="about" aria-label="How it works">?</button></header>
+  <section class="intro"><p class="eyebrow">TWO WAYS TO CARRY FIRE</p><h1>Fire <em>/</em> Air</h1><p class="lede">One brings its oxygen. The other borrows it from the sky.</p></section>
+  <div class="vehicle-label rocket-label"><span class="number">01</span><span><strong>ROCKET</strong><small>OXYGEN ON BOARD</small></span></div>
+  <div class="vehicle-label scram-label"><span class="number">02</span><span><strong>SCRAMJET</strong><small>THE SKY IS ITS OXIDIZER</small></span></div>
+  <div id="tooltip" role="status" hidden></div>
+  <aside id="card" class="card glass" hidden><button id="card-close" aria-label="Close detail">×</button><span id="card-kicker"></span><h2 id="card-title"></h2><p id="card-text"></p><div id="card-data"></div></aside>
+  <section class="dashboard glass" aria-label="Flight controls">
+    <div class="dash-top"><div class="state"><span class="pulse"></span><span id="status">HYPERSONIC FLIGHT</span></div><button id="cutaway" class="cutaway on">CUTAWAY <span>ON</span></button></div>
+    <div class="control-grid"><div class="control"><div class="control-head"><label for="mach">MACH NUMBER</label><strong id="mach-readout">6.0</strong></div><input id="mach" type="range" min="0" max="10" step="0.1" value="6"><div class="presets"><button data-mach="0.8">SUBSONIC</button><button data-mach="3">MACH 3</button><button data-mach="6" class="on">MACH 6</button><button data-mach="9">MACH 9</button></div></div><div class="control altitude"><div class="control-head"><label for="altitude">ALTITUDE</label><strong id="alt-readout">25 km</strong></div><input id="altitude" type="range" min="0" max="70" step="1" value="25"><div class="range-notes"><span>SEA LEVEL</span><span>STRATOSPHERE</span><span>SPACE</span></div></div></div>
+    <div class="metrics"><div><span>MACH / SPEED</span><strong id="metric-mach">6.0 <small>M</small></strong></div><div><span>COMBUSTOR / STATIC T</span><strong id="metric-temp">— <small>K</small></strong></div><div><span>SPECIFIC IMPULSE</span><strong id="metric-isp">— <small>s</small></strong><small class="metric-sub" id="metric-sub">rocket 300 s</small></div></div>
+    <p class="narration" id="narration" aria-live="polite"></p>
+  </section>
+  <footer><span>DRAG TO ORBIT · SCROLL TO ZOOM · HOVER TO INSPECT · CLICK TO FOCUS</span><span id="backend">INITIALIZING</span></footer>
+  <article id="essay" class="essay glass" hidden><button id="essay-close" aria-label="Close article">×</button><p class="eyebrow">THE PHYSICS IN BRIEF</p><h2>What the air makes possible</h2><p>A rocket carries fuel and oxidizer in separate tanks. That mass is the price of working anywhere, including vacuum. In this view the tanks drain and the exhaust forms bright shock cells. The roughly 300 s specific impulse shown here is representative, not a value for every rocket.</p><p>A scramjet has no rotating compressor. Its inlet ramp turns the incoming air through an oblique shock, raising its pressure and static temperature. Hydrogen is injected into a stream that remains supersonic through combustion; the nozzle expands it to make thrust. The shock angle is calculated from the weak solution of the θ–β–M relation.</p><p>At low speed the inlet cannot produce enough compression. Here the engine is shown unstarted below Mach 4.5; a booster is needed before it can run. A conventional ramjet slows incoming air to subsonic speed. At very high Mach numbers, the resulting stagnation temperature becomes so high that air dissociation and material heating consume energy and complicate useful combustion. This is a tendency, not a sharp universal Mach limit.</p><p>Air breathing can give much higher fuel specific impulse because atmospheric oxygen is not carried. This display uses an indicative 1000–3000 s scramjet range. The temperature tile is an illustrative combustor static temperature; real values depend on geometry, fuel, mixing and chemical equilibrium. Earth curvature, flow particles, tank drain rate, flame, shock brightness and exhaust diamonds are visual explanations, not a flight simulation.</p><p>NASA’s X-43A reached Mach 9.6 in 2004. The X-51A completed a sustained hypersonic flight in 2013. <a href="https://www.nasa.gov/history/x-43a-hyper-x/" target="_blank" rel="noopener">X-43A history ↗</a> · <a href="https://www.af.mil/News/Article-Display/Article/109450/x-51a-waverider-achieves-hypersonic-goal/" target="_blank" rel="noopener">X-51A report ↗</a></p></article>
+  <div id="loading" role="status"><div id="loading-copy">PREPARING THE FLIGHT</div><span class="loading-track"><i id="loading-fill"></i></span><div id="loading-percent">00%</div></div>
+</body>
+</html>

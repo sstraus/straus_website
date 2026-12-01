@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e7f2f5">
+  <meta name="description" content="See how CT and MRI make images from inside the body. Rotate an X-ray source, reconstruct a slice, and fill MRI k-space line by line.">
+  <title>How scanners see inside | Virtual Lab | Stefano Straus</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="../../lib/importmap.js"></script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <div id="stage"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a href="/lab/" class="back">← Lab index</a>
+    <span class="wordmark">THE OBSERVATION ROOM <span class="edition">/ 03</span></span>
+    <button id="about" class="text-button">The science <span aria-hidden="true">↗</span></button>
+  </header>
+  <section class="intro" aria-label="Experiment introduction">
+    <p class="eyebrow">A FIELD GUIDE TO SEEING THE INVISIBLE</p>
+    <h1>Inside,<br><em>without opening.</em></h1>
+    <p class="hook">Two machines. Two radically different ways to turn invisible signals into a picture of you.</p>
+    <div class="mode-switch" role="group" aria-label="Scanner">
+      <button id="mode-ct" class="active" aria-pressed="true"><span>01</span> CT scanner</button>
+      <button id="mode-mri" aria-pressed="false"><span>02</span> MRI scanner</button>
+    </div>
+    <p id="live" class="live" aria-live="polite">An X-ray tube rotates around the head, collecting its shadow from each angle.</p>
+    <div class="metrics" aria-label="Live metrics">
+      <div><span id="metric-a-label">TUBE ANGLE</span><strong id="metric-a">0°</strong></div>
+      <div><span id="metric-b-label">VIEWS</span><strong id="metric-b">1 / 96</strong></div>
+      <div><span id="metric-c-label">DOSE MODEL</span><strong id="metric-c">0.01 mSv*</strong></div>
+    </div>
+  </section>
+  <section class="scan-panel" aria-label="Live scan data">
+    <div class="scan-heading"><span id="scan-label">THE RECONSTRUCTION</span><span class="scan-index" id="scan-index">001 / 096</span></div>
+    <div class="scans">
+      <figure><canvas id="data-canvas" width="192" height="192" aria-label="CT sinogram"></canvas><figcaption id="data-caption">01 / RAW SHADOWS <span>sinogram</span></figcaption></figure>
+      <figure><canvas id="image-canvas" width="192" height="192" aria-label="Reconstructed head slice"></canvas><figcaption id="image-caption">02 / BUILT IMAGE <span>filtered back projection</span></figcaption></figure>
+    </div>
+    <div class="progress-track"><span id="progress"></span></div>
+    <p class="panel-note" id="panel-note">Drag the scanner’s source or use the slider to collect more views.</p>
+  </section>
+  <section class="control-panel" aria-label="Experiment controls">
+    <div class="control-row"><label for="amount" id="amount-label">NUMBER OF ANGLES</label><output id="amount-value">24 / 96</output></div>
+    <input id="amount" type="range" min="1" max="96" value="24" aria-label="Number of CT projection angles">
+    <div class="control-actions">
+      <button id="animate" class="action primary">▶ <span>Run the scan</span></button>
+      <button id="explode" class="action">⊕ <span>Explode view</span></button>
+      <button id="reset-camera" class="action">⌖ <span>Reset view</span></button>
+    </div>
+    <div class="presets"><span>PRESETS</span><button data-preset="bone" class="selected">Bone</button><button data-preset="soft">Soft tissue</button><button data-preset="detail">High detail</button></div>
+    <p class="gesture">DRAG TO ORBIT · SCROLL TO ZOOM · CLICK ANY PART TO EXPLORE</p>
+  </section>
+  <div id="tooltip" class="tooltip" hidden></div>
+  <aside id="part-card" class="part-card" hidden><button id="part-close" aria-label="Close part details">×</button><p class="eyebrow">INSIDE THE MACHINE</p><h2 id="part-title"></h2><p id="part-detail"></p></aside>
+  <article id="essay" class="essay" hidden>
+    <button id="essay-close" aria-label="Close science essay">×</button>
+    <p class="eyebrow">FIELD NOTES / 03</p>
+    <h2>The shadow and the song</h2>
+    <p>CT sends X-rays through the body from many directions. Bone weakens the beam much more than soft tissue. The detectors record what remains. A computer combines those shadows into a cross-section, using filtered back projection. More angles fill the sinogram and sharpen the result. The first clinical CT scanner was developed by Godfrey Hounsfield in 1971.</p>
+    <p>MRI starts with a magnetic field instead. Hydrogen nuclei align weakly with it and precess at 42.58 MHz for each tesla of field. A radio pulse tips their collective magnetisation. As it relaxes, the nuclei induce a signal in the receiver coil. Gradient coils change the frequency and phase by position, so each acquired row of k-space carries spatial information. Paul Lauterbur and Peter Mansfield made magnetic resonance imaging practical.</p>
+    <p>CT is quick and particularly clear for bone; it uses ionising radiation. MRI has no X-rays and separates many soft tissues well, but acquisition is usually slower. This exhibit is a teaching model: a 2D parallel-beam Radon transform stands in for a clinical CT fan beam; the dose is an illustrative dial, not a patient estimate. MRI uses a small Fourier-encoded phantom and simple T1/T2 curves; the visible spins run vastly slower than their real precession. The model leaves out pulse sequence design, motion, noise, and many tissue effects.</p>
+    <p class="essay-foot">A picture is not taken. It is inferred.</p>
+  </article>
+  <footer><span id="backend">INITIALISING THE INSTRUMENT</span><span>*Illustrative display, not clinical dose</span></footer>
+  <div id="loader" role="status">Preparing the instruments<span></span></div>
+</body>
+</html>

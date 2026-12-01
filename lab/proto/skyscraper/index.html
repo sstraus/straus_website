@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#dcebf1">
+  <meta name="description" content="See how a tuned mass damper calms a skyscraper under the same wind or earthquake. An interactive two-tower physics experiment.">
+  <title>Against the Sway — Virtual Lab</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="../../lib/importmap.js"></script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <div id="stage" aria-label="Interactive 3D comparison of two skyscrapers"></div>
+  <div class="wash"></div>
+  <header class="masthead">
+    <a class="lab-link" href="/lab/">← <span>THE LAB</span></a>
+    <span class="chapter">FIELD STUDY &nbsp;/&nbsp; 004</span>
+    <button class="about-button" id="about" aria-label="How this works">?</button>
+  </header>
+  <section class="intro">
+    <p class="eyebrow">STRUCTURAL DYNAMICS <span class="hairline"></span> AN INTERACTIVE EXPERIMENT</p>
+    <h1>Against<br><em>the sway.</em></h1>
+    <p class="dek">Two towers. The same force. One hidden pendulum changes everything.</p>
+    <div class="metrics" aria-live="polite">
+      <div class="metric"><span>RIGID ROOF SWAY</span><strong id="rigid-value">—</strong></div>
+      <div class="metric"><span>DAMPED ROOF SWAY</span><strong id="damped-value">—</strong></div>
+      <div class="metric benefit"><span>SWAY REDUCTION</span><strong id="reduction-value">—</strong></div>
+    </div>
+    <p class="live" id="live">Finding the building's rhythm…</p>
+  </section>
+  <div class="tower-label rigid-label"><span class="label-index">01 /</span> WITHOUT DAMPER <small>THE REFERENCE</small></div>
+  <div class="tower-label damped-label"><span class="label-index">02 /</span> WITH DAMPER <small>THE COUNTERMOVE</small></div>
+  <aside class="controls" aria-label="Experiment controls">
+    <div class="panel-top"><span>THE EXPERIMENT</span><span id="mode-tag">WIND</span></div>
+    <div class="preset-row" role="group" aria-label="Choose excitation">
+      <button data-preset="Breeze">Breeze</button><button data-preset="Typhoon">Typhoon</button><button data-preset="Earthquake">Earthquake</button><button data-preset="Resonance" class="active">Resonance</button>
+    </div>
+    <div class="range-head"><label for="strength">Force</label><output id="strength-output">60%</output></div>
+    <input id="strength" type="range" min="0" max="100" value="60" aria-label="Force strength">
+    <div class="range-head"><label for="frequency">Frequency</label><output id="frequency-output">0.24 Hz</output></div>
+    <input id="frequency" type="range" min="0.08" max="0.42" step="0.005" value="0.24" aria-label="Excitation frequency in hertz">
+    <div class="panel-bottom"><button id="xray">X-RAY <span>OFF</span></button><span>DRAG THE GROUND TO SHAKE · SCROLL TO ZOOM</span></div>
+  </aside>
+  <section class="trace" aria-label="Live roof displacement graph"><div class="trace-head"><span>ROOF DISPLACEMENT</span><span><i class="key rigid-key"></i> RIGID &nbsp; <i class="key damped-key"></i> DAMPED</span></div><canvas id="plot"></canvas><span class="trace-zero">0</span></section>
+  <div class="scale-note">MOTION EXAGGERATED ×22 FOR VISIBILITY &nbsp;·&nbsp; VALUES ARE PHYSICAL</div>
+  <div class="tooltip" id="tooltip" hidden></div>
+  <aside class="spec" id="spec" hidden><button id="spec-close" aria-label="Close damper detail">×</button><p class="eyebrow">INSIDE THE CROWN</p><h2>The counterweight</h2><p>As the tower moves, the tuned mass lags behind. Relative motion drives hydraulic dampers, turning the building's vibration into heat.</p><dl><div><dt>REAL WORLD EXAMPLE</dt><dd>Taipei 101</dd></div><div><dt>STEEL SPHERE</dt><dd>660 tonnes</dd></div><div><dt>MODEL MASS RATIO</dt><dd>2%</dd></div><div><dt>LIVE STROKE</dt><dd id="stroke-value">0 cm</dd></div></dl><button id="back-camera">RETURN TO BOTH TOWERS ↗</button></aside>
+  <article class="essay" id="essay" hidden><button id="essay-close" aria-label="Close explanation">×</button><p class="eyebrow">A SHORT FIELD NOTE</p><h2>When the rhythm lines up</h2><p>Every tall building has natural modes of vibration. Repeated wind gusts or ground motion near a mode can add energy faster than structural damping removes it, increasing the sway. Here the two towers receive exactly the same horizontal input.</p><p>A tuned mass damper adds a second moving mass near the roof. At the building's resonance it moves out of phase, so part of the input drives the mass instead of the roof. Hydraulic dampers dissipate that motion as heat. Taipei 101 makes the idea visible with a 660-tonne suspended steel sphere. Shanghai Tower uses a different pendulum-style tuned mass damper near its crown.</p><p>This is a first-mode, two-degree-of-freedom teaching model, with a 2% damper mass ratio and Den Hartog's classical optimal tuning for harmonic forcing. The two towers are otherwise identical. Real towers bend in many modes, and real wind, earthquakes, devices, and soil are much more complex. The shown deformation is magnified 22 times; the centimetres and milli-g figures use the unscaled motion.</p><p class="essay-source">Further reading: J. P. Den Hartog, <em>Mechanical Vibrations</em>, 4th ed., ch. 3; Taipei 101 tuned mass damper exhibit.</p></article>
+  <div id="loading">BUILDING THE SKYLINE <span></span></div>
+</body>
+</html>
