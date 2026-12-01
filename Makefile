@@ -15,7 +15,7 @@ generate:
 deploy: generate
 	@echo "Deploying to $(REMOTE):$(REMOTE_DIR)..."
 	ssh $(REMOTE) 'cd $(REMOTE_DIR) && find . -maxdepth 1 ! -name apps ! -name . -exec rm -rf {} +'
-	COPYFILE_DISABLE=1 tar cf - --exclude lab/proto $(DEPLOY_FILES) $(DEPLOY_DIRS) | ssh $(REMOTE) 'cd $(REMOTE_DIR) && tar xf -'
+	COPYFILE_DISABLE=1 tar --no-xattrs -cf - --exclude lab/proto $(DEPLOY_FILES) $(DEPLOY_DIRS) | ssh $(REMOTE) 'cd $(REMOTE_DIR) && tar xf -'
 	@echo "Done."
 
 # Local dev server
