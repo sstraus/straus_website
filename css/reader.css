@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap");
+
 /*
  * Reader - long-form article typography.
  * Shared by the terminal reader window and the static /blog/<slug>/ pages,
@@ -7,6 +9,7 @@
 .reader {
   --rd-bg: #12161d;
   --rd-ink: #d7dde4;
+  --rd-prose: #e6e4df;
   --rd-head: #f0f6fc;
   --rd-soft: #8b949e;
   --rd-rule: #262c36;
@@ -26,6 +29,7 @@
 .reader.light-theme {
   --rd-bg: #fbfaf7;
   --rd-ink: #2a2a2a;
+  --rd-prose: #2a2a2a;
   --rd-head: #141414;
   --rd-soft: #6f6a62;
   --rd-rule: #e5e2da;
@@ -72,6 +76,21 @@
 /* Body */
 .reader-article p,
 .reader-article ul,
+.reader-article ol,
+.reader-article blockquote {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-optical-sizing: auto;
+  color: var(--rd-prose);
+}
+
+.reader-article p strong,
+.reader-article li strong,
+.reader-article blockquote strong {
+  font-weight: 600;
+}
+
+.reader-article p,
+.reader-article ul,
 .reader-article ol {
   margin: 0 0 1.1em;
 }
@@ -115,7 +134,7 @@
   border-left: 3px solid var(--rd-accent);
   font-style: italic;
   font-size: 1.08em;
-  color: var(--rd-head);
+  color: var(--rd-prose);
 }
 
 .reader-article blockquote p:last-child {
