@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Meanwhile, elsewhere | Lab | Stefano Straus</title>
+  <meta name="description" content="Twelve thousand years of history side by side: what was happening in every part of the world at the same moment, and what the school version leaves out.">
+  <meta name="author" content="Stefano Straus">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../lib/links.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="../../lib/links.js"></script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="titles">
+      <p class="kicker">Meanwhile,</p>
+      <h1>elsewhere</h1>
+      <p class="hook">School teaches history as one line: Egypt, Greece, Rome, Europe. It was always many lines at once.</p>
+    </div>
+    <div class="now">
+      <div class="tiles">
+        <div class="tile"><span class="tile-label">Year</span><span class="tile-value" id="m-year">–</span></div>
+        <div class="tile"><span class="tile-label">Alive</span><span class="tile-value" id="m-alive">–</span></div>
+        <div class="tile"><span class="tile-label">Ago</span><span class="tile-value" id="m-ago">–</span></div>
+      </div>
+      <p class="live" id="live" aria-live="polite">Drag the map through time. The line in the middle is “now”.</p>
+    </div>
+  </header>
+
+  <main id="map" aria-label="Timeline of world history by region">
+    <canvas id="canvas"></canvas>
+    <div class="tip" id="tip" hidden></div>
+  </main>
+
+  <nav class="sheet glass" aria-label="Controls">
+    <div class="phases" id="phases" role="tablist" aria-label="Phases"></div>
+    <div class="actions">
+      <div class="segmented" id="mode">
+        <button data-mode="real" class="on">As it happened</button>
+        <button data-mode="school">As taught</button>
+      </div>
+      <button id="about" class="icon" title="How to read this" aria-label="How to read this">?</button>
+      <div id="lab-links"></div>
+    </div>
+  </nav>
+
+  <article class="card glass" id="card" hidden>
+    <button class="close" id="card-close" aria-label="Close">×</button>
+    <p class="card-lane" id="card-lane"></p>
+    <h2 id="card-title"></h2>
+    <p class="card-dates" id="card-dates"></p>
+    <p class="card-text" id="card-text"></p>
+    <h3>Meanwhile, elsewhere</h3>
+    <ul class="meanwhile" id="card-meanwhile"></ul>
+    <a class="wiki" id="card-wiki" target="_blank" rel="noopener">Read more on Wikipedia →</a>
+  </article>
+
+  <article class="card essay glass" id="essay" hidden>
+    <button class="close" id="essay-close" aria-label="Close">×</button>
+    <h2>How to read this</h2>
+    <p>Each row is a part of the world, from the Americas in the west to the Pacific in the east. Bars are states, cultures and periods; dots are single events. Drag to move through time, pinch or scroll to zoom, tap anything to open it. The line in the middle is the moment you are looking at: every bar it crosses was alive at the same time.</p>
+    <h2>As taught</h2>
+    <p>A European school book walks one thread: Sumer, Egypt, Babylon, Greece, Rome, Charlemagne, the Renaissance, Columbus, the Industrial Revolution, the world wars. It is a real story, but it hops between three or four rows and leaves the others dark until Europeans arrive in them. Chinese, Indian or Mexican school books have their own single threads, with the same blind spots in other places.</p>
+    <h2>Time is shorter than it looks</h2>
+    <ul id="surprises"></ul>
+    <h2>What is simplified</h2>
+    <p>A bar is a convenient fiction: states grew and shrank, and cultures faded into each other without a start date. Dates before about 500 BC are approximate (“c.”), and many earlier ones are debated within a few centuries. The selection is a prototype: about 165 items, chosen to show parallels, not to be complete. Regions are broad and their borders are arbitrary; Egypt sits in Africa, where the Nile is.</p>
+  </article>
+
+</body>
+</html>

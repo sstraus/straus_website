@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>One Electron at a Time | Lab | Stefano Straus</title>
+  <meta name="description" content="Fire marbles through two slits, then electrons one at a time, as in Tonomura's 1989 film. The dots build stripes where no marble lands, until a lamp watches the slits.">
+  <meta name="author" content="Stefano Straus">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="theme-color" content="#040507">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../lib/intro.css">
+  <link rel="stylesheet" href="../../lib/links.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../../lib/importmap.js"></script>
+  <script type="module" src="../../lib/intro.js"></script>
+  <script type="module" src="../../lib/links.js"></script>
+  <script type="module" src="main.js"></script>
+</head>
+<body class="loading">
+  <div id="stage"></div>
+
+  <!-- Loader: the hub pen sketch of the bench draws itself as the load progresses (lab/lib/intro.js). -->
+  <div id="lab-loader" class="lab-loader" data-sketch="doubleSlit" data-seed="207"></div>
+
+  <header class="hero">
+    <h1><span>Two slits.</span><strong>One surprise.</strong></h1>
+    <p class="hook">Marbles first. Then electrons, one at a time, through the same two slits.</p>
+    <div class="tiles">
+      <div class="tile"><span class="tile-label">Marbles</span><span class="tile-value" id="m-marbles">—</span></div>
+      <div class="tile"><span class="tile-label">Electrons</span><span class="tile-value" id="m-count">0</span></div>
+      <div class="tile"><span class="tile-label">Stripes</span><span class="tile-value" id="m-vis">—</span></div>
+    </div>
+    <p class="sentence glass" id="sentence" aria-live="polite">&nbsp;</p>
+  </header>
+
+  <section class="console glass" aria-label="Controls">
+    <button id="fire" class="fire" disabled><i class="spark" aria-hidden="true"></i><span id="fire-label">Fire marbles</span></button>
+    <div class="trio">
+      <button id="eye" aria-pressed="false" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.4 1.5 12c1.2 2.6 5 7 10.5 7s9.3-4.4 10.5-7C21.3 9.4 17.5 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>
+        <span>Watch the slits</span><b id="eye-state">off</b>
+      </button>
+      <button id="restart" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>
+        Marbles
+      </button>
+      <button id="camera">View · <span id="camera-name">Screen</span></button>
+    </div>
+  </section>
+
+  <section class="panel card glass" id="card" aria-live="polite" hidden>
+    <button class="close" id="card-close" aria-label="Close">×</button>
+    <h3 id="card-title"></h3>
+    <p id="card-text"></p>
+    <p class="card-live" id="card-live"></p>
+  </section>
+
+  <div id="object-tip" class="object-tip glass" role="tooltip" hidden></div>
+
+  <div class="corner">
+    <nav id="lab-links"></nav>
+    <button id="info" class="icon" aria-label="The physics">?</button>
+  </div>
+
+  <aside class="essay glass" id="essay" aria-hidden="true">
+    <button class="close" id="essay-close" aria-label="Close">×</button>
+    <h2>What you are looking at</h2>
+    <p>The screen of an electron detector, as in the experiment Akira Tonomura's team filmed at Hitachi in 1989. In front of it stands a thin metal foil with two slits, drawn translucent so the screen stays in view. Behind you, the electron gun: a hot tungsten wire and 50,000 volts. In a real instrument one vacuum pipe encloses the whole path, with electron lenses between the slits and the screen. The pipe is left out here so you can see the path.</p>
+    <p>The chrome marbles are a thought experiment. Each one flies straight through one slit or the other, so they pile up in two bands, the shadows of the slits. The electrons arrive whole, one dot each, at places nobody can predict. After ten dots there is no pattern, after a hundred there is a hint, after a few thousand the stripes are plain, including the middle where no marble ever lands. The run holds on 10, 100 and 3,000 dots and stops on 70,000, close to the frames of Tonomura's film (10, 100, 3,000, 20,000 and 70,000).</p>
+    <h2>Why stripes</h2>
+    <p>Quantum mechanics gives each electron a wave ψ that passes through both slits. The chance of a dot at a point is |ψ|². The two halves of ψ add up in step on the bright stripes and cancel on the dark ones. The screen never sees a wave. It sees single hits, distributed like the interference pattern of one. The blue curve on the display under the screen is that pattern; the orange one is where marbles land.</p>
+    <h2>Watching the slits</h2>
+    <p>Switch on the lamp and light bounces off every electron at the slits, so its path is recorded. Both slits stay open, yet the two halves of ψ no longer interfere, and the screen shows the plain sum of two single-slit patterns: two bands, like the marbles. This is Feynman's thought experiment from the third volume of his Lectures on Physics, chapter 1.</p>
+    <p>One thing the lamp cannot do is empty the middle. Interference only moves electrons within a region about one stripe wide, from the dark stripes to the bright ones. Any stripe-wide window collects almost the same number of electrons with the lamp on or off. So the middle cannot be both bright without the lamp and empty with it. With the lamp on it keeps about 30% of the density of the band peaks, spread evenly instead of in a stripe. The marbles, which fly straight, never reach it.</p>
+    <h2>How honest is this</h2>
+    <p>Every dot is sampled on the GPU by inverse-CDF sampling from I(u) = A₁² + A₂² + 2c·A₁A₂·cos 2πu, with A₁,₂ = sinc(π(u ∓ 2)a/d), d/a = 3, and c = 1 without the lamp and 0 with it. Here u is the position in stripe spacings. The sampler and the formula are tested. In the textbook far-field setup the two single-slit patterns lie on top of each other, and the lamp gives one broad hump. Here the screen is close to the slits, so each slit's pattern sits behind its own slit, two stripes from the middle. Each slit on its own is still in its far field, so the single-slit shape stays valid. With the lamp on, an electron seen at one slit is drawn from that slit's pattern, so its dot lands behind the slit that flashed.</p>
+    <p>The scene is not to scale. In Jönsson's 1961 two-slit geometry the slits are 0.5 µm wide and 2 µm apart, the wavelength at 50 kV is 5.36 pm (the electrons move at 41% of the speed of light), and the stripes are 0.94 µm apart before electron lenses magnify them. The vertical spread of the dots is the beam profile, not diffraction. The run speeds up independent samples for the build-up; it does not model electrons meeting each other. In Tonomura's instrument about a thousand electrons arrived per second, so far apart that there was almost never more than one inside the microscope. He used an electron biprism, a charged wire between two plates, not two slits. The slits here are the textbook version of the same idea. The marble bands are straight-line shadows of the slits.</p>
+    <h2>Who did it first</h2>
+    <p>Pier Giorgio Merli, Gian Franco Missiroli and Giulio Pozzi recorded the build-up one electron at a time in Bologna in 1974, with a biprism. Tonomura, Endo, Matsuda, Kawasaki and Ezawa repeated it at Hitachi with a position-sensitive counter and published it in the American Journal of Physics 57, 117 (1989). Their film is the image most physicists remember.</p>
+  </aside>
+</body>
+</html>

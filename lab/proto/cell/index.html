@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The cell that dies for you | Lab | Stefano Straus</title>
+  <meta name="description" content="Interactive 3D bench: one human airway cell you can cut open and take apart, layer by layer. Then run the two simulations: watch it divide, and watch influenza get in until a killer T cell tells the cell to take itself apart.">
+  <meta name="author" content="Stefano Straus">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../lib/intro.css">
+  <link rel="stylesheet" href="../../lib/links.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../../lib/importmap.js"></script>
+  <script type="module" src="../../lib/intro.js"></script>
+  <script type="module" src="../../lib/links.js"></script>
+  <script type="module" src="main.js"></script>
+</head>
+<body class="loading">
+  <div id="stage"></div>
+  <div id="chips"></div>
+  <div id="object-tip" role="tooltip"></div>
+
+  <!-- Loader: the hub pen sketch of the bench draws itself as the load progresses (lab/lib/intro.js). -->
+  <div id="lab-loader" class="lab-loader" data-sketch="cell" data-seed="1468"></div>
+
+  <header class="hud hud-left">
+    <p class="eyebrow">One cell of your airway, taken apart</p>
+    <h1><span>The cell</span> <strong>that dies for you</strong></h1>
+    <p class="hook">A single cell from the lining of your airway. Take it apart to see what it is made of, watch it split in two, or let influenza in: its last move is the one that saves the tissue, because it takes itself apart with the virus still inside.</p>
+    <div class="tiles">
+      <div class="tile"><span class="tile-label">Age</span><b id="t-age">0 min</b></div>
+      <div class="tile"><span class="tile-label">Energy <small>per s</small></span><b id="t-atp">0</b></div>
+      <div class="tile"><span class="tile-label">Virus <small>inside</small></span><b id="t-virus">0</b></div>
+    </div>
+    <p class="sentence glass" id="sentence" aria-live="polite"></p>
+  </header>
+
+  <section class="hud console glass" id="console" aria-label="Controls">
+    <div class="segmented" id="modes" aria-label="Mode">
+      <button data-mode="cell" class="active">Cell</button>
+      <button data-mode="divide">Divide</button>
+      <button data-mode="virus">Virus attack</button>
+    </div>
+    <div class="row-head"><span id="slider-label">Take apart</span><span class="value" id="slider-value">closed</span></div>
+    <div class="timeline">
+      <button class="round play" id="play" aria-label="Play" aria-pressed="false" hidden></button>
+      <input id="scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Take the cell apart">
+    </div>
+    <div class="row-foot">
+      <button class="pill" id="cut" aria-pressed="false">Cut open</button>
+      <button class="pill danger" id="necrosis" aria-pressed="false" hidden>Burst instead</button>
+      <button class="round" id="about-open" aria-label="How it works">?</button>
+    </div>
+  </section>
+
+  <aside class="card glass" id="card" aria-hidden="true">
+    <button class="round close" id="card-close" aria-label="Close">×</button>
+    <p class="card-kicker" id="card-kicker"></p>
+    <h2 id="card-title"></h2>
+    <dl id="card-rows"></dl>
+    <p class="card-note" id="card-note"></p>
+    <p class="card-virus" id="card-virus"></p>
+  </aside>
+
+  <aside class="essay glass" id="essay" aria-hidden="true">
+    <button class="round close" id="about-close" aria-label="Close">×</button>
+    <h2>How it works</h2>
+
+    <h3>What you are seeing</h3>
+    <p>One cell from the lining of a small airway, deep in a human lung, standing alone on a small cut disc of the sheet it grows on (the basement membrane) and a puck of the tissue under it. The kind modelled here is a club cell: a secretory cell of the bronchioles that protects the airway and can still divide to replace a neighbour that dies. At load you see it where it lives, in a cut block of that lining; then the neighbours fade and the camera goes in to the one cell.</p>
+    <p>The slider takes it apart in five layers on one vertical axis, top to bottom: the membrane (its two faces, the microvilli, the sugar coat, the seal to the neighbours and the display holders), the skeleton (the actin net under the surface, the microtubule rails from the centrosome, the intermediate filaments and the kinesin rail), the factory (rough ER with its ribosomes, smooth ER, the Golgi stack and its vesicles), the mitochondria with the lysosomes, peroxisomes, endosome and proteasomes, and the nucleus at the bottom. In the cell these all sit inside one another; the exploded view lifts each one straight up until it clears the one below by the same gap, and the thin rings are the outline of the cell at that height. "Cut open" slices a wedge out of whatever is on screen, closed or apart.</p>
+    <p>The two simulations bring the neighbours back. <b>Divide</b> plays the hour in which the cell's mother splits in two. <b>Virus attack</b> plays the roughly fifteen hours from an influenza particle landing on the surface to the cell's death, with a toggle for the other ending. Each simulation has its own clock and its own real time in the tiles; everything on screen is driven by one model of the cell's life, so scrubbing backwards puts every particle back where it was.</p>
+
+    <h3>The numbers, and where they come from</h3>
+    <p>Nothing here is invented. Each number below was checked against a primary source or a standard reference, and the ones the literature does not pin down are marked as such.</p>
+    <ul class="sources">
+      <li><b>About 24 h</b> for one round of the cell cycle, of which <b>about 1 h</b> is the division itself (BioNumbers BNID 112260, after Cooper &amp; Hausman, <i>The Cell</i>).</li>
+      <li><b>10 to 20 µm</b> for a typical human cell and <b>5 to 10 µm</b> for its nucleus (BNID 109953). The nucleus holds <b>about 2 m of DNA</b> in its 46 chromosomes (Alberts et al., <i>Molecular Biology of the Cell</i>). No source gives a size for a club cell in particular, so the model uses a 14 µm tall, 10 µm wide column, inside that range.</li>
+      <li><b>9.5 million ribosomes</b> in a HeLa cell (BNID 107347, Wolf &amp; Schlessinger 1977). Each one is about 25 nm across.</li>
+      <li><b>About 10<sup>9</sup> units of ATP per second</b> for a mammalian cell of about 3000 µm³ (BNID 111476, the companion to Milo &amp; Phillips, <i>Cell Biology by the Numbers</i>).</li>
+      <li><b>Hundreds to thousands of mitochondria</b>, each roughly 0.2 to 0.7 µm thick and 1 to 2 µm long (BNID 101942). The count is strongly cell-type dependent.</li>
+      <li><b>About 2000 nuclear pores</b> per nucleus, each about 120 nm across. The scene draws 54 of them, so they can be seen.</li>
+      <li><b>8 nm per step</b> for kinesin-1, one step per ATP, about 800 nm per second in vitro (BNID 101506; Schnitzer &amp; Block, <i>Nature</i> 1997).</li>
+      <li><b>50 to 1000 lysosomes</b> (BNID 107483) and <b>about 800,000 proteasomes</b> per cell (BNID 113783).</li>
+      <li><b>80 to 120 nm</b> for an influenza A particle, carrying <b>300 to 400</b> binding spikes and <b>40 to 50</b> cutting spikes, and <b>8 pieces of RNA</b> totalling about 13.5 thousand letters.</li>
+      <li><b>About 6 h</b> from the virus getting in to the first new particles leaving (the classic one-step growth curve, Henle et al., <i>J Exp Med</i> 1947, and modern kinetic models).</li>
+      <li><b>1 to 970 plaque-forming particles from a single cell</b> (Heldt et al., <i>Nature Communications</i> 6:8938, 2015). Most particles never form a plaque, so the total is higher; the model builds up to 2000 and the spread between cells is enormous.</li>
+      <li><b>20 to 120 minutes</b> from a killer T cell touching its target to that target breaking up, measured in living tissue (Halle et al., <i>Immunity</i> 2016). The older "kills in seconds" figure comes from cells in a dish.</li>
+      <li><b>About 6 months</b> as the average life of a club cell, from genetic lineage tracing (<i>Cell Reports</i>, 2015). The model gives it 180 days of work before the infection; the one cell you take apart is 90 days into that work.</li>
+    </ul>
+
+    <h3>What is simplified</h3>
+    <p>Sizes: the cell, the nucleus, the mitochondria, the Golgi and the killer T cell are at true relative scale. Anything smaller than about a fifth of a micrometre would be invisible at that scale, so it is drawn larger, and its card says by how much: the virus particle 5×, the ribosomes 8×, the nuclear pores 3×, the display holders on the surface 20×, the sheet of the membrane 35× thicker than its real 5 nm.</p>
+    <p>Counts: the scene shows 54 nuclear pores of about 2000, 9 mitochondria of hundreds, 360 ribosomes of ten million, 12 chromosomes of 46, and up to 60 display holders where the model counts 600 carrying virus pieces. Drawing the real numbers would fill the cell with a solid fog.</p>
+    <p>Chemistry: the alarm is drawn as one expanding shell of light. In the cell it is a chain of signals, from a sensor that recognises the wrong kind of RNA, through a platform on the surface of the mitochondria, to interferon leaving the cell and switching hundreds of genes on in its neighbours. The virus protein NS1 blocks part of that chain, which is why the alarm in the model never passes about half strength. One honest caveat: single-cell measurements show that many infected cells never raise a detectable alarm at all, and this model always raises one.</p>
+    <p>The growth of the virus inside the cell follows a smooth curve. In reality it is stochastic and wildly different from cell to cell, and the number of particles a single cell makes is one of the least settled numbers in this whole list.</p>
+    <p>Time: each simulation compresses its real time onto one slider, and not linearly inside Virus attack, so the hours of quiet copying and the minutes of dying share the screen. The Age tile always shows real time since the cell was born.</p>
+    <p>The exploded view: a real cell cannot be taken apart this way. Its organelles are not nested shells but a crowded tangle held together by the skeleton, and the ER is one continuous membrane with the envelope of the nucleus. The layers are a way of seeing what is there, grouped by what each part does, not a claim that the cell is built in floors.</p>
+
+    <h3>Why the death is the point</h3>
+    <p>A virus is not alive and can do nothing on its own. It has no ribosomes, no energy supply and no way to move: every new particle is built by the cell it is inside, with the cell's machines and the cell's ATP. That means the cell has exactly one way to stop it once the copying has started, and it is to stop being a working cell. It raises the alarm so its neighbours lock down, it shows pieces of the virus on its surface so the immune system can read them, and then it dismantles itself from the inside and packs the pieces into sealed parcels that a macrophage swallows whole.</p>
+    <p>The alternative is on the "Burst instead" toggle. A cell that dies untidily spills its contents into the tissue, and everything it had built goes with them: the virus gets out, and the mess itself causes the inflammation you feel as illness. Most of what makes influenza feel bad is not the virus breaking things. It is the response.</p>
+
+    <h3>History</h3>
+    <p>Robert Hooke gave the cell its name in 1665, after the small rooms of a monastery, looking at cork through his own microscope. That a cell chooses its own death took three more centuries: the word apoptosis was coined in 1972 by Kerr, Wyllie and Currie, who saw that dying cells in healthy tissue shrink and pack themselves away in an orderly, repeatable manner instead of bursting. Brenner, Horvitz and Sulston shared the 2002 Nobel Prize for showing that this programme is written into the genes.</p>
+  </aside>
+
+  <nav id="lab-links" class="hud"></nav>
+  <span class="hud" id="perf"></span>
+</body>
+</html>
