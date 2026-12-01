@@ -569,6 +569,89 @@ export function scramjet(p) {
   p.text(200, 240, 'no moving parts', { anchor: 'middle' });
 }
 
+export function cell(p) {
+  // The lining of a small airway, cut like a slide: a row of cells on their basement membrane,
+  // the hero cell in the middle with a wedge taken out of it, a virus above and a killer cell.
+  const BASE = 214;
+
+  // The sheet the cells stand on, and the tissue under it.
+  p.line(22, BASE, 378, BASE, { width: 1.6 });
+  p.line(22, BASE + 8, 378, BASE + 8);
+  p.hatch([[22, BASE], [378, BASE], [378, BASE + 8], [22, BASE + 8]], { gap: 5, angle: 60 });
+  p.hatch([[26, BASE + 10], [374, BASE + 10], [368, BASE + 36], [32, BASE + 36]], { gap: 9, angle: -35 });
+
+  // The neighbours: rounded columns, all reaching the same surface.
+  const column = (cx, w, top, cilia) => {
+    p.line(cx - w, top + 16, cx - w, BASE);
+    p.line(cx + w, top + 16, cx + w, BASE);
+    p.ellipse(cx, top + 16, w, 16, { from: Math.PI, to: Math.PI * 2 });
+    p.ellipse(cx, top + 30, w * 0.34, 8, { tone: 'faint' }); // the nucleus, deep in the cell
+    if (cilia) {
+      p.group('rise', () => {
+        for (let k = -3; k <= 3; k++) p.line(cx + k * 6, top + 4, cx + k * 6 - 3, top - 22, { tone: 'faint', passes: 1 });
+      });
+    }
+  };
+  column(52, 22, 122, true);
+  column(100, 20, 118, false);
+  column(144, 18, 124, false);
+  column(256, 19, 120, true);
+  column(302, 21, 116, false);
+  column(350, 20, 124, false);
+
+  // The hero cell: taller, open on the right so the inside can be read.
+  const HX = 200;
+  p.line(HX - 44, 118, HX - 44, BASE);
+  p.ellipse(HX, 118, 44, 20, { from: Math.PI, to: Math.PI * 1.62, width: 1.8 });
+  p.line(HX + 44, 132, HX + 44, BASE, { width: 1.8 });
+  // The wedge: two cut faces meeting at the middle of the cell.
+  p.line(HX + 12, 108, HX + 12, 196, { tone: 'red' });
+  p.line(HX + 12, 196, HX + 44, 178, { tone: 'red' });
+  p.hatch([[HX + 12, 112], [HX + 44, 134], [HX + 44, 176], [HX + 12, 194]], { gap: 7, angle: 25, tone: 'red' });
+
+  // Inside: the nucleus with its doors, a power station, the sheets of the factory, the stack.
+  p.circle(HX - 14, 176, 22, { width: 1.6 });
+  p.circle(HX - 14, 176, 17, { tone: 'faint' });
+  for (let k = 0; k < 9; k++) {
+    const a = (k * TAU) / 9 + 0.4;
+    p.dot(HX - 14 + 22 * Math.cos(a), 176 + 22 * Math.sin(a), 1.8, { tone: 'blue', step: 1 });
+  }
+  p.dot(HX - 8, 172, 4, { tone: 'blue' });
+  p.group('pulse-soft', () => {
+    p.ellipse(HX - 24, 134, 16, 7, { rot: -18, tone: 'orange' });
+    for (let k = -2; k <= 2; k++) p.line(HX - 24 + k * 5 - 2, 129, HX - 24 + k * 5 + 2, 139, { tone: 'orange', passes: 1, overshoot: 0 });
+  });
+  for (const r of [30, 34, 38]) p.ellipse(HX - 10, 182, r, r * 0.8, { from: 2.5, to: 4.0, tone: 'faint' });
+  for (let k = 0; k < 7; k++) {
+    const a = 2.6 + k * 0.2;
+    p.dot(HX - 10 + 38 * Math.cos(a), 182 + 30 * Math.sin(a), 1.6, { tone: 'green', step: 1 });
+  }
+  for (let k = 0; k < 4; k++) p.ellipse(HX - 6, 146 + k * 6, 13 - k, 3, { tone: 'blue', passes: 1 });
+
+  // The particle that starts it all, on its way down to the sugar coat.
+  p.group('pulse', () => {
+    p.circle(312, 46, 13, { tone: 'purple', width: 1.6 });
+    for (let k = 0; k < 12; k++) {
+      const a = (k * TAU) / 12;
+      p.line(312 + 13 * Math.cos(a), 46 + 13 * Math.sin(a), 312 + 19 * Math.cos(a), 46 + 19 * Math.sin(a), { tone: 'purple', passes: 1, overshoot: 0 });
+    }
+  });
+  p.arrow(300, 62, 232, 100, { tone: 'purple', dash: true, flow: true });
+
+  // The killer cell, coming for the evidence on the surface.
+  p.group('rock-small', () => {
+    p.circle(74, 54, 22, { tone: 'red', width: 1.7 });
+    p.ellipse(74, 54, 26, 24, { tone: 'red', passes: 1, rough: 2.2 });
+    p.ellipse(70, 50, 11, 9, { tone: 'faint' });
+  }, { origin: [74, 54] });
+  p.arrow(96, 68, 166, 104, { tone: 'red', dash: true });
+
+  p.text(246, 176, 'cut open', { tone: 'red' });
+  p.text(336, 22, 'virus', { tone: 'purple' });
+  p.text(20, 24, 'killer cell', { tone: 'red' });
+  p.text(200, 252, 'one cell of the airway lining', { anchor: 'middle' });
+}
+
 export function marsRover(p) {
   // A field of dunes seen from the side: long windward slopes, short steep slip faces. The rover
   // jumps from one crest and comes down on the slip face of the next; the arc shows the move.
