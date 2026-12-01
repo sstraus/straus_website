@@ -1,6 +1,23 @@
 {
   "articles": [
     {
+      "slug": "quantum-crypto-shor-grover-lattice-scare",
+      "title": "Shor, Grover and the lattice scare: what quantum computers will really break",
+      "date": "2026-12-01",
+      "description": "After the rumours about Anthropic and RSA-2048, what the lattice papers actually show, why Shor breaks RSA and elliptic curves while Grover only dents AES, what crypto-agility really takes, which data is most exposed and what it means for IT, finance and crypto.",
+      "tags": [
+        "security",
+        "cryptography",
+        "quantum",
+        "ai",
+        "post-quantum",
+        "crypto"
+      ],
+      "file": "2026-12-01-quantum-crypto-shor-grover-lattice-scare.md",
+      "cover": "img/quantum-crypto-shor-grover-lattice-scare-cover.png",
+      "coverAlt": "Stylised illustration of a glowing quantum chip sending amber beams toward three padlocks, two cracking apart and one with a lattice pattern holding firm, on a dark navy background"
+    },
+    {
       "slug": "aristocracy-of-expertise-ai-backlash",
       "title": "The aristocracy of expertise and the politics of the electricity bill",
       "date": "2026-11-13",
