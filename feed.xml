@@ -7,13 +7,40 @@
     <link>https://straus.it</link>
     <description>Engineering Manager specializing in AI-driven development, software architecture, and developer productivity. Insights on intent-based programming, Claude Code, and modern development patterns.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://straus.it/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://straus.it/img/profile.jpg</url>
       <title>Stefano Straus</title>
       <link>https://straus.it</link>
     </image>
+
+    <item>
+      <title>Specialized agents or just more agents?</title>
+      <link>https://straus.it/blog/specialized-agents-or-more-agents/</link>
+      <guid isPermaLink="true">https://straus.it/blog/specialized-agents-or-more-agents/</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Why building &quot;teams&quot; of specialized bots often copies the bottlenecks of a human org chart, and why fungible agents, well-decomposed tasks and an orchestrator that handles logistics scale better.</description>
+      <content:encoded><![CDATA[<h1>Specialized agents or just more agents?</h1>
+<p>In recent months, a very appealing idea has taken hold: building &quot;teams&quot; of specialized bots. A sales bot, a support bot, a development bot, a review bot. The corporate org chart transferred into the world of agents.</p>
+<p>It&#39;s a powerful metaphor. It&#39;s easy to explain and easy to sell. But operationally, it&#39;s often a mistake.</p>
+<p>A frontier model doesn&#39;t have a &quot;sales brain&quot; and a &quot;technical brain.&quot; It has general capabilities that become specialized the moment you give it context, tools, and a clear objective. Real specialization happens almost entirely through the prompt and the task, not through a permanent label on the bot.</p>
+<p>When we lock in rigid roles, we introduce unnecessary complexity: more communication between bots, more fragility when one of them crashes or loses context, and more coordination overhead.</p>
+<p>The result is a system that resembles a human organization, with all its bottlenecks, instead of leveraging what agents do best: working in parallel on well-defined units of work.</p>
+<p>A more robust approach looks different:</p>
+<ul>
+<li>fungible bots (interchangeable)</li>
+<li>well-decomposed tasks with clear dependencies</li>
+<li>an orchestrator that mainly handles logistics (starting, monitoring, rate limits, verification), not role assignment</li>
+<li>routing intelligence that lives in the task graph, not in a &quot;boss bot&quot;</li>
+</ul>
+<p>The kind of specialization that would actually make sense is another one entirely: model cost. Using a cheaper, faster model for simple tasks and a more powerful one only where it&#39;s truly needed. But in practice, this option is often unavailable or not natively managed by the systems we use.</p>
+<p>In short: multiply raw capacity in parallel instead of replicating org charts. The &quot;role&quot; becomes something temporary and contextual (worn by the bot working on that specific task at that moment), not a fixed property of the instance.</p>
+<p>This idea isn&#39;t new in the open-source world of people building serious agent-coding systems. It&#39;s still a minority view compared to the simpler, more reassuring narrative of &quot;specialized bots.&quot;</p>
+<p>I believe we&#39;ll see more systems move in this direction in the coming months, because it scales better, is more resilient, and drastically reduces coordination complexity.</p>
+<p>How are you approaching this? Are you building teams of specialized bots or fleets of generalist agents?</p>
+]]></content:encoded>
+    </item>
 
     <item>
       <title>Shor, Grover and the lattice scare: what quantum computers will really break</title>

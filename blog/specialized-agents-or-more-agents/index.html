@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" class="reader">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <!-- Same theme preference as the terminal; applied before paint -->
+  <script>
+    try {
+      if (localStorage.getItem('straus-terminal-theme') === 'light') {
+        document.documentElement.classList.add('light-theme');
+      }
+    } catch (e) {}
+  </script>
+  <script src="/js/analytics.js"></script>
+  <script>
+    window.siteAnalytics.track("/blog/specialized-agents-or-more-agents/", "Specialized agents or just more agents? | Stefano Straus");
+  </script>
+  <title>Specialized agents or just more agents? | Stefano Straus</title>
+  <meta name="description" content="Why building &quot;teams&quot; of specialized bots often copies the bottlenecks of a human org chart, and why fungible agents, well-decomposed tasks and an orchestrator that handles logistics scale better.">
+  <meta name="author" content="Stefano Straus">
+  <link rel="canonical" href="https://straus.it/blog/specialized-agents-or-more-agents/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Stefano Straus" href="/feed.xml">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Specialized agents or just more agents?">
+  <meta property="og:description" content="Why building &quot;teams&quot; of specialized bots often copies the bottlenecks of a human org chart, and why fungible agents, well-decomposed tasks and an orchestrator that handles logistics scale better.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://straus.it/blog/specialized-agents-or-more-agents/">
+  <meta property="og:image" content="https://straus.it/img/specialized-agents-or-more-agents-cover.png">
+  <meta property="og:image:alt" content="Stylised illustration split in two: on the left a rigid corporate org chart of robots in labelled boxes connected by fixed lines, on the right a fluid swarm of identical small robots working in parallel across a glowing network of task nodes, on a dark navy background">
+  <meta property="og:site_name" content="Stefano Straus">
+  <meta property="article:published_time" content="2026-12-11">
+  <meta property="article:author" content="https://straus.it">
+  <meta property="article:tag" content="ai">
+  <meta property="article:tag" content="agents">
+  <meta property="article:tag" content="orchestration">
+  <meta property="article:tag" content="architecture">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@StefanoStraus">
+  <meta name="twitter:title" content="Specialized agents or just more agents?">
+  <meta name="twitter:description" content="Why building &quot;teams&quot; of specialized bots often copies the bottlenecks of a human org chart, and why fungible agents, well-decomposed tasks and an orchestrator that handles logistics scale better.">
+  <meta name="twitter:image" content="https://straus.it/img/specialized-agents-or-more-agents-cover.png">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Specialized agents or just more agents?",
+  "description": "Why building \"teams\" of specialized bots often copies the bottlenecks of a human org chart, and why fungible agents, well-decomposed tasks and an orchestrator that handles logistics scale better.",
+  "url": "https://straus.it/blog/specialized-agents-or-more-agents/",
+  "image": "https://straus.it/img/specialized-agents-or-more-agents-cover.png",
+  "author": {
+    "@type": "Person",
+    "name": "Stefano Straus",
+    "url": "https://straus.it"
+  },
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "publisher": {
+    "@type": "Person",
+    "name": "Stefano Straus"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://straus.it/blog/specialized-agents-or-more-agents/"
+  },
+  "keywords": "ai, agents, orchestration, architecture"
+}
+  </script>
+
+  <link rel="stylesheet" href="/css/reader.css?v=1.7.12">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: var(--rd-sans);
+      max-width: calc(680px + 2.5rem); margin: 0 auto; padding: 0 1.25rem 3rem;
+    }
+    a { color: var(--rd-link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .site-nav {
+      display: flex; gap: 1.25rem; align-items: baseline;
+      padding: 1.25rem 0; margin-bottom: 3rem;
+      border-bottom: 1px solid var(--rd-rule);
+      font-family: var(--rd-mono); font-size: 0.95rem;
+    }
+    .site-nav .brand { font-weight: 700; color: var(--rd-head); }
+    .theme-toggle {
+      margin-left: auto; font-size: 1rem; color: var(--rd-soft);
+      background: none; border: 1px solid var(--rd-rule); border-radius: 6px;
+      padding: 0.1rem 0.55rem; cursor: pointer;
+    }
+    .terminal-link {
+      margin-top: 3rem; padding: 0.875rem 1.25rem;
+      background: var(--rd-surface); border: 1px solid var(--rd-rule);
+      border-radius: 6px; font-family: var(--rd-mono); font-size: 0.95rem;
+    }
+    .terminal-link::before { content: '$ '; color: var(--rd-soft); }
+    .post-nav {
+      display: flex; justify-content: space-between; gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .post-nav-link {
+      display: block; max-width: 48%; line-height: 1.4;
+    }
+    .post-nav-link span {
+      display: block; font-family: var(--rd-mono); font-size: 0.85rem;
+      color: var(--rd-soft); margin-bottom: 0.25rem;
+    }
+    .post-nav-link.next { text-align: right; margin-left: auto; }
+    .site-footer {
+      margin-top: 3rem; padding-top: 1.25rem;
+      border-top: 1px solid var(--rd-rule);
+      font-family: var(--rd-mono); font-size: 0.9rem; color: var(--rd-soft);
+      display: flex; gap: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <a class="brand" href="/">stefano@straus.it:~$</a>
+    <a href="/#blog">blog</a>
+    <a href="/feed.xml">rss</a>
+    <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme">&#9680;</button>
+  </nav>
+  <article class="reader-article">
+    <header>
+      <h1>Specialized agents or just more agents?</h1>
+      <div class="reader-meta">
+        <time datetime="2026-12-11">December 11, 2026</time> · <span>2 min read</span>
+        <span class="tag">#ai</span> <span class="tag">#agents</span> <span class="tag">#orchestration</span> <span class="tag">#architecture</span>
+      </div>
+    </header>
+<img src="/img/specialized-agents-or-more-agents-cover.png" alt="Stylised illustration split in two: on the left a rigid corporate org chart of robots in labelled boxes connected by fixed lines, on the right a fluid swarm of identical small robots working in parallel across a glowing network of task nodes, on a dark navy background" style="max-width:100%;height:auto"><p>In recent months, a very appealing idea has taken hold: building &quot;teams&quot; of specialized bots. A sales bot, a support bot, a development bot, a review bot. The corporate org chart transferred into the world of agents.</p>
+<p>It&#39;s a powerful metaphor. It&#39;s easy to explain and easy to sell. But operationally, it&#39;s often a mistake.</p>
+<p>A frontier model doesn&#39;t have a &quot;sales brain&quot; and a &quot;technical brain.&quot; It has general capabilities that become specialized the moment you give it context, tools, and a clear objective. Real specialization happens almost entirely through the prompt and the task, not through a permanent label on the bot.</p>
+<p>When we lock in rigid roles, we introduce unnecessary complexity: more communication between bots, more fragility when one of them crashes or loses context, and more coordination overhead.</p>
+<p>The result is a system that resembles a human organization, with all its bottlenecks, instead of leveraging what agents do best: working in parallel on well-defined units of work.</p>
+<p>A more robust approach looks different:</p>
+<ul>
+<li>fungible bots (interchangeable)</li>
+<li>well-decomposed tasks with clear dependencies</li>
+<li>an orchestrator that mainly handles logistics (starting, monitoring, rate limits, verification), not role assignment</li>
+<li>routing intelligence that lives in the task graph, not in a &quot;boss bot&quot;</li>
+</ul>
+<p>The kind of specialization that would actually make sense is another one entirely: model cost. Using a cheaper, faster model for simple tasks and a more powerful one only where it&#39;s truly needed. But in practice, this option is often unavailable or not natively managed by the systems we use.</p>
+<p>In short: multiply raw capacity in parallel instead of replicating org charts. The &quot;role&quot; becomes something temporary and contextual (worn by the bot working on that specific task at that moment), not a fixed property of the instance.</p>
+<p>This idea isn&#39;t new in the open-source world of people building serious agent-coding systems. It&#39;s still a minority view compared to the simpler, more reassuring narrative of &quot;specialized bots.&quot;</p>
+<p>I believe we&#39;ll see more systems move in this direction in the coming months, because it scales better, is more resilient, and drastically reduces coordination complexity.</p>
+<p>How are you approaching this? Are you building teams of specialized bots or fleets of generalist agents?</p>
+
+  </article>
+  <div class="terminal-link">
+    Read this in the <a href="/#read/specialized-agents-or-more-agents">terminal view</a>
+  </div>
+  <nav class="post-nav" aria-label="Post navigation">
+    <a class="post-nav-link prev" href="/blog/quantum-crypto-shor-grover-lattice-scare/" rel="prev"><span>&larr; Older</span>Shor, Grover and the lattice scare: what quantum computers will really break</a>
+    <span></span>
+  </nav>
+  <footer class="site-footer">
+    <a href="/">&larr; straus.it</a>
+    <span>&copy; Stefano Straus</span>
+  </footer>
+  <script>
+    document.querySelector('.theme-toggle').addEventListener('click', function () {
+      var light = document.documentElement.classList.toggle('light-theme');
+      try { localStorage.setItem('straus-terminal-theme', light ? 'light' : 'dark'); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
