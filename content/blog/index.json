@@ -1,6 +1,22 @@
 {
   "articles": [
     {
+      "slug": "why-1200-euro-ai-paywall-will-not-happen",
+      "title": "Why the 1,200 Euro AI Paywall Probably Will Not Happen",
+      "date": "2026-12-20",
+      "description": "Why falling inference costs and open-weight models undercut the five-year AI paywall thesis, and which real risks remain.",
+      "tags": [
+        "ai",
+        "economics",
+        "open-weight",
+        "inference",
+        "llm"
+      ],
+      "file": "2026-12-20-why-1200-euro-ai-paywall-will-not-happen.md",
+      "cover": "img/ai-paywall-open-weight-cover.png",
+      "coverAlt": "Stylized editorial illustration of a heavy stone tollgate with a golden velvet rope bypassed by a luminous stream of modular blocks flowing toward laptops in an open landscape"
+    },
+    {
       "slug": "specialized-agents-or-more-agents",
       "title": "Specialized agents or just more agents?",
       "date": "2026-12-11",
