@@ -1,6 +1,22 @@
 {
   "articles": [
     {
+      "slug": "why-anthropic-is-blocking-pretraining-research-on-claude",
+      "title": "Why Anthropic Is Blocking Pretraining Research on Claude",
+      "date": "2026-12-21",
+      "description": "Anthropic is blocking LLM pretraining research on public Claude models while keeping internal models uncapped: real technical moat, post-IPO stock theater, or both.",
+      "tags": [
+        "ai",
+        "anthropic",
+        "llm",
+        "pretraining",
+        "markets"
+      ],
+      "file": "2026-12-21-why-anthropic-is-blocking-pretraining-research-on-claude.md",
+      "cover": "img/anthropic-pretraining-block-cover.png",
+      "coverAlt": "Stylized editorial illustration of a locked ornate iron gate facing a crimson velvet theater curtain parting around a glowing golden geometric neural core inside a glass chamber, with a stepped ascending skyline under searchlights"
+    },
+    {
       "slug": "why-1200-euro-ai-paywall-will-not-happen",
       "title": "Why the 1,200 Euro AI Paywall Probably Will Not Happen",
       "date": "2026-12-20",
