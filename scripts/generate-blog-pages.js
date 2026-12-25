@@ -286,6 +286,33 @@ index.articles.forEach((article, i) => {
   count++;
 });
 
+const archiveItems = index.articles
+  .map(article => `        <li><a href="/blog/${article.slug}/">${escapeAttr(article.title)}</a> <time datetime="${article.date}">${formatDate(article.date)}</time></li>`)
+  .join('\n');
+
+fs.writeFileSync(path.join(BLOG_DIR, 'index.html'), `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Articles | Stefano Straus</title>
+  <meta name="description" content="Articles on AI engineering, coding agent workflows, software development, and technology by Stefano Straus.">
+  <link rel="canonical" href="${BASE_URL}/blog/">
+  <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Stefano Straus">
+  <script src="/js/analytics.js"></script>
+</head>
+<body>
+  <nav aria-label="Main"><a href="/">Stefano Straus</a> · <a href="/feed.xml">RSS</a></nav>
+  <main>
+    <h1>Articles</h1>
+    <ul>
+${archiveItems}
+    </ul>
+  </main>
+</body>
+</html>
+`);
+
 console.log(`Generated ${count} static blog pages in blog/`);
 
 // Refresh the crawler-visible article list on the homepage
@@ -315,6 +342,15 @@ sitemap = sitemap.replace(
   /<loc>https:\/\/straus\.it\/blog\/([^<]+?)(?<!\/)(?=<\/loc>)/g,
   (match, urlPath) => (path.extname(urlPath) ? match : `<loc>https://straus.it/blog/${urlPath}/`)
 );
+
+const archiveEntry = `  <url>
+    <loc>${BASE_URL}/blog/</loc>
+    <lastmod>${index.articles[0].date}</lastmod>
+  </url>`;
+const archivePattern = /  <url>\s*<loc>https:\/\/straus\.it\/blog\/<\/loc>[\s\S]*?<\/url>/;
+sitemap = archivePattern.test(sitemap)
+  ? sitemap.replace(archivePattern, archiveEntry)
+  : sitemap.replace('</urlset>', `${archiveEntry}\n</urlset>`);
 
 const sitemapUrls = new Set(
   [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url)
