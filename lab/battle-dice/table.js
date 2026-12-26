@@ -10,12 +10,12 @@ import {
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { TRAY } from './throw.js';
 import { SIDE_COLORS } from './palette.js';
-import { glowOutput, unlit } from './post.js';
+import { glowOutput } from './post.js';
 
 const FRAME_WIDTH = 0.85;
 export const OUTER = { x: TRAY.outer + FRAME_WIDTH, z: TRAY.halfWidth + FRAME_WIDTH };
 const DIVIDER_HEIGHT = TRAY.divider;
-const MAX_WAVES = 14;
+const MAX_WAVES = 8;
 const WAVE_SPEED = 7.5;
 const WAVE_LIFE = 1.6;
 
@@ -40,11 +40,13 @@ function raise(shape, y0, y1, bevel) {
 }
 
 /** Walnut. The grain follows each rail and meets in a mitre at the corners. */
-function walnut(alongZ) {
+function walnut() {
   const material = new THREE.MeshPhysicalNodeMaterial({ clearcoat: 0.22, clearcoatRoughness: 0.4, specularIntensity: 0.5 });
   material.name = 'walnut';
   const p = positionWorld;
-  const shortRail = alongZ ? step(0, 1) : step(abs(p.z).sub(TRAY.halfWidth), abs(p.x).sub(TRAY.outer));
+  // Along z: the two short rails, and the divider in the middle of the tray.
+  const divider = step(abs(p.x), 0.5).mul(step(abs(p.z), TRAY.halfWidth));
+  const shortRail = max(step(abs(p.z).sub(TRAY.halfWidth), abs(p.x).sub(TRAY.outer)), divider);
   const run = mix(p.x, p.z, shortRail);
   const cross = mix(p.z, p.x, shortRail);
   const q = vec3(run.mul(0.22), cross.mul(1.9), p.y.mul(1.9)).add(vec3(0, shortRail.mul(17), 0));
@@ -135,6 +137,19 @@ function feltMaterial(waves, strips) {
   return material;
 }
 
+/** One material for both strips (one shader to build): colour and power come from the mesh. */
+let stripShared = null;
+function stripMaterial() {
+  if (stripShared) return stripShared;
+  stripShared = new THREE.MeshBasicNodeMaterial();
+  stripShared.name = 'light strip';
+  const tint = uniform(new THREE.Color()).onObjectUpdate(({ object }) => object.userData.tint);
+  const power = uniform(1).onObjectUpdate(({ object }) => object.userData.power.value);
+  stripShared.colorNode = tint.mul(power);
+  stripShared.mrtNode = glowOutput(stripShared.colorNode);
+  return stripShared;
+}
+
 function strip(side, power) {
   const sign = side === 'attack' ? -1 : 1;
   const inset = 0.05;
@@ -143,19 +158,18 @@ function strip(side, power) {
   const z = TRAY.halfWidth - inset;
   const outline = roundedRect(THREE.Path, x0, -z, x1, z, 0.2).getSpacedPoints(240).slice(0, -1);
   const curve = new THREE.CatmullRomCurve3(outline.map((p) => new THREE.Vector3(p.x, 0.07, p.y)), true);
-  const material = new THREE.MeshBasicNodeMaterial();
-  material.name = 'light strip';
-  material.colorNode = color(SIDE_COLORS[side].light).mul(power);
-  material.mrtNode = glowOutput(material.colorNode);
-  return unlit(new THREE.Mesh(new THREE.TubeGeometry(curve, 480, 0.035, 8, true), material));
+  const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 480, 0.035, 8, true), stripMaterial());
+  mesh.userData = { tint: new THREE.Color(SIDE_COLORS[side].light), power };
+  return mesh;
 }
 
-function screw(material, slot) {
-  const group = new THREE.Group();
+/** A slotted brass screw head: the slot is cut into the profile, so it needs no second material. */
+function screw(material) {
   const head = new THREE.Mesh(new THREE.LatheGeometry([[0.2, 0], [0.18, 0.04], [0.12, 0.056], [0, 0.06]].map((p) => new THREE.Vector2(...p)), 32), material);
-  head.castShadow = true;
-  const cut = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.012, 0.045), slot);
-  cut.position.y = 0.055;
+  const cut = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.012, 0.045), material);
+  cut.position.y = 0.05;
+  cut.scale.y = 0.2;
+  const group = new THREE.Group();
   group.add(head, cut);
   return group;
 }
@@ -170,7 +184,7 @@ function lights(rig) {
   };
   const key = spot(0xffe6c8, 1900, 0.52, [-5, 19, -5]);
   key.castShadow = true;
-  key.shadow.mapSize.set(4096, 4096);
+  key.shadow.mapSize.set(2048, 2048);
   key.shadow.camera.near = 6;
   key.shadow.camera.far = 36;
   key.shadow.bias = -0.0002;
@@ -207,9 +221,10 @@ export function createTable() {
   const rail = centred(THREE.Shape, OUTER.x, OUTER.z, 0.7);
   rail.holes.push(centred(THREE.Path, TRAY.outer, TRAY.halfWidth, 0.2));
   const divider = new RoundedBoxGeometry(2 * TRAY.inner, DIVIDER_HEIGHT + 0.2, 2 * TRAY.halfWidth + 0.1, 5, 0.09);
+  const wood = walnut();
   for (const mesh of [
-    new THREE.Mesh(raise(rail, -0.35, TRAY.rim, 0.13), walnut(false)),
-    new THREE.Mesh(divider.translate(0, DIVIDER_HEIGHT / 2 - 0.1, 0), walnut(true)),
+    new THREE.Mesh(raise(rail, -0.35, TRAY.rim, 0.13), wood),
+    new THREE.Mesh(divider.translate(0, DIVIDER_HEIGHT / 2 - 0.1, 0), wood),
   ]) {
     mesh.castShadow = true;
     mesh.receiveShadow = true;
@@ -228,9 +243,8 @@ export function createTable() {
   const spine = new THREE.Mesh(new RoundedBoxGeometry(0.09, 0.05, 2 * TRAY.halfWidth, 3, 0.012), metal);
   spine.position.y = DIVIDER_HEIGHT - 0.008;
   trim.add(spine);
-  const dark = new THREE.MeshStandardMaterial({ color: 0x120c06, roughness: 0.8 });
   [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sz], i) => {
-    const s = screw(metal, dark);
+    const s = screw(metal);
     s.position.set(sx * (TRAY.outer + 0.33), TRAY.rim, sz * (TRAY.halfWidth + 0.33));
     s.rotation.y = 0.5 + i * 1.1;
     trim.add(s);

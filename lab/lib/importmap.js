@@ -13,5 +13,12 @@
       'three/addons/': `${base}/examples/jsm/`,
     },
   });
-  document.currentScript.after(map);
+  // Fetch the three.js builds at once, not after the bench module has been parsed.
+  const links = ['three.webgpu.min.js', 'three.core.js', 'three.tsl.min.js'].map((file) => {
+    const link = document.createElement('link');
+    link.rel = 'modulepreload';
+    link.href = `${base}/build/${file}`;
+    return link;
+  });
+  document.currentScript.after(map, ...links);
 })();

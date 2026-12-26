@@ -178,6 +178,8 @@ async function start() {
     flight = null;
     jumpHome();
   });
+  // The panels change size when the web fonts arrive: frame again, without waiting for them.
+  document.fonts.ready.then(() => { measure(); jumpHome(); });
   controls.addEventListener('start', () => { flight = null; });
 
   // A tap on one half of the tray throws the dice of that side. A drag orbits.
@@ -199,7 +201,6 @@ async function start() {
 
   // ---- warm-up behind the loader ----
   ui.render();
-  await document.fonts.ready;
   measure();
   jumpHome();
   show.update(0);
@@ -208,6 +209,8 @@ async function start() {
     sparks[side].update(0);
   }
   const render = () => post.render();
+  // Small frames while the shaders compile: the same pipelines, a fraction of the pixels.
+  renderer.setPixelRatio(window.devicePixelRatio / 4);
   await precompile(renderer, {
     scene, render,
     groups: [
@@ -218,6 +221,7 @@ async function start() {
       ['Striking the sparks', [effects]],
     ],
   });
+  renderer.setPixelRatio(window.devicePixelRatio);
   await warmUp(renderer, [['Turning on the lamps', render]]);
 
   // ---- frame loop ----

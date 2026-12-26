@@ -1,18 +1,27 @@
 /** Sparks: short glowing streaks that fly, fall and die. One instanced mesh per side. */
 import * as THREE from 'three/webgpu';
-import { color } from 'three/tsl';
+import { uniform } from 'three/tsl';
 import { SIDE_COLORS } from './palette.js';
-import { glowOutput, unlit } from './post.js';
+import { glowOutput } from './post.js';
 
 const COUNT = 160;
 const FALL = 26;
 
+/** One material for both sides (one shader to build): the colour comes from the mesh. */
+let shared = null;
+function sparkMaterial() {
+  if (shared) return shared;
+  shared = new THREE.MeshBasicNodeMaterial();
+  shared.name = 'spark';
+  const tint = uniform(new THREE.Color()).onObjectUpdate(({ object }) => object.userData.tint);
+  shared.colorNode = tint.add(0.22).mul(2.4);
+  shared.mrtNode = glowOutput(shared.colorNode);
+  return shared;
+}
+
 export function createSparks(side) {
-  const material = new THREE.MeshBasicNodeMaterial();
-  material.name = 'spark';
-  material.colorNode = color(SIDE_COLORS[side].light).add(0.22).mul(2.4);
-  material.mrtNode = glowOutput(material.colorNode);
-  const mesh = unlit(new THREE.InstancedMesh(new THREE.BoxGeometry(0.028, 0.028, 1), material, COUNT));
+  const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.028, 0.028, 1), sparkMaterial(), COUNT);
+  mesh.userData.tint = new THREE.Color(SIDE_COLORS[side].light);
   mesh.frustumCulled = false;
   const sparks = Array.from({ length: COUNT }, () => ({ p: new THREE.Vector3(), v: new THREE.Vector3(), age: 1, life: 1 }));
   const helper = new THREE.Object3D();
