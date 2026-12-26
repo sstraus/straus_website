@@ -265,8 +265,12 @@ async function start() {
     renderer.setAnimationLoop(frame);
   }
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) renderer.setAnimationLoop(null);
-    else run();
+    if (document.hidden) {
+      renderer.setAnimationLoop(null);
+    } else {
+      sound.wake();
+      run();
+    }
   });
   if (!document.hidden) run();
 }

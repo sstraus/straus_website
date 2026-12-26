@@ -5,6 +5,7 @@ import { rollDice, resolveBattle, createRound } from './rules.js';
 import { simulateThrow, faceUp, faceTurn, FACE_NORMALS, TRAY } from './throw.js';
 import * as CANNON from '../../vendor/cannon-es.min.js';
 import { seeded } from '../lib/sketch.js';
+import { wake } from './sound.js';
 
 // Catches: modulo bias. Every accepted byte value once must give each face exactly 42 times.
 test('the roll is uniform over the accepted bytes and rejects the rest', () => {
@@ -110,4 +111,37 @@ test('every throw ends flat, apart and inside its own half', () => {
       for (const q of rest.slice(i + 1)) assert.ok(Math.hypot(p[0] - q[0], p[2] - q[2]) > 0.97, `seed ${seed}: overlap`);
     });
   }
+});
+
+/** An AudioContext as iOS leaves it after a screen lock. The clock runs only while `alive`. */
+function lockedContext(state, alive) {
+  const context = {
+    state, alive, currentTime: 4.3,
+    async suspend() { context.state = 'suspended'; context.alive = false; },
+    // As in WebKit: resume() on a context that says it is running does not touch the output.
+    async resume() { if (context.state !== 'running') { context.state = 'running'; context.alive = true; } },
+  };
+  return context;
+}
+
+// Catches: silence after a screen lock, both when the context says so and when it claims to run.
+test('the audio clock runs again after a screen lock', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  for (const context of [lockedContext('interrupted', false), lockedContext('suspended', false), lockedContext('running', false)]) {
+    const left = context.state;
+    wake(context);
+    t.mock.timers.tick(1000);
+    await new Promise(setImmediate);
+    assert.ok(context.state === 'running' && context.alive, `left ${left}`);
+  }
+});
+
+// Catches: a gap in the sound at every throw, from restarting a context that works.
+test('a healthy context is never suspended', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const context = lockedContext('running', true);
+  context.suspend = () => assert.fail('suspended a working context');
+  wake(context);
+  context.currentTime += 0.5;
+  t.mock.timers.tick(1000);
 });

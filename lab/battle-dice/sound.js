@@ -8,6 +8,7 @@ const KNOCK = [5, 6, 7, 8]; // wood on wood
 const GRAB = [9];
 const FULL_SPEED = 17; // impact speed that gives full loudness
 const STORE = 'battle-dice.muted';
+const CLOCK_CHECK = 500; // ms in which the clock of a healthy context must have moved
 
 /** What each kind of contact plays: [slots, gain, low-pass in Hz, playback rate]. Felt is soft. */
 const VOICES = {
@@ -20,6 +21,21 @@ const VOICES = {
 
 /** Loudness 0..1 of a contact at `speed`. Quiet taps stay audible, but well below a real hit. */
 export const loudness = (speed) => Math.min(1, Math.max(0, speed) / FULL_SPEED) ** 1.4;
+
+let clockCheck;
+/**
+ * Bring a context back after iOS took the audio away (screen lock, another app). It is left either
+ * 'interrupted', and resume() is enough, or 'running' with a stopped clock (WebKit bug 263627):
+ * there resume() does nothing, and only suspend() then resume() restarts the output.
+ */
+export function wake(context) {
+  if (context.state !== 'running') context.resume();
+  const before = context.currentTime;
+  clearTimeout(clockCheck);
+  clockCheck = setTimeout(() => {
+    if (context.state === 'running' && context.currentTime === before) context.suspend().then(() => context.resume());
+  }, CLOCK_CHECK);
+}
 
 function readMuted() {
   try { return localStorage.getItem(STORE) === '1'; } catch { return false; } // private mode
@@ -47,8 +63,10 @@ export function createSound() {
         master.connect(limiter).connect(context.destination);
         bytes.then((data) => context.decodeAudioData(data)).then((decoded) => { buffer = decoded; }, () => {});
       }
-      if (context.state !== 'running') context.resume();
+      wake(context);
     },
+    /** The page is visible again. No gesture needed: the first one has already unlocked the context. */
+    wake() { if (context) wake(context); },
     /** `kind` is a key of VOICES, `level` 0..1, `pan` -1..1. */
     play(kind, level, pan = 0) {
       if (!buffer || muted || document.hidden || level < 0.012) return;

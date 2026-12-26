@@ -36,7 +36,7 @@ export const config = {
   site: {
     name: 'straus.it',
     author: 'Stefano Straus',
-    version: '1.7.15',
+    version: '1.7.16',
   },
 
   // Debug mode
