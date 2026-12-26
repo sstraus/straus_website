@@ -51,4 +51,7 @@ export const EXPERIMENTS = [
   { slug: 'mars-rover', draw: 'marsRover', open: true, title: 'Mars Rover',
     hook: 'One button. Jump on the crest and land on the slip face, in 38 % gravity.',
     tags: 'game · Mars · physics' },
+  { slug: 'battle-dice', draw: 'battleDice', open: true, title: 'Dice for a small war',
+    hook: 'Red attacks, blue defends. Each player throws their own, and the tray counts the losses.',
+    tags: 'game · rigid bodies · two players' },
 ];

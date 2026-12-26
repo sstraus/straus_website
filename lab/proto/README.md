@@ -81,7 +81,8 @@ Each bench is one story with one surprise inside a spectacular object you can op
   module. Do not write local copies of these links.
 - **Style: site accents only.** JetBrains Mono for numbers and labels, the site palette and a
   light glass UI. No Mac terminal windows.
-- **Sound: trial FAILED** (Boss: "obscene and unreal"), removed. Do not add sound anywhere.
+- **Sound: trial FAILED** (Boss: "obscene and unreal"), removed. Do not add sound anywhere
+  without his request (exception: `battle-dice`, Boss, 2026-12-26: CC0 recordings, one per contact).
   Root cause: pure oscillators and noise with guessed parameters, for events that make no sound
   (a phosphor hit, marbles in a vacuum). If sound returns, use a hybrid: CC0 recordings driven
   by the simulation, and only on benches where the sound physically exists.
@@ -293,6 +294,7 @@ v1.0 is online. The hub already shows every coming bench as a sketch on the draw
 | `brakes/` | Disc brakes (glowing disc) vs regenerative braking | Not reviewed | Redo to the standard |
 | `scramjet/` | Rocket vs scramjet: shocks, airflow, moving sky | "The most insipid thing so far" (first version) | Restart at the new quality bar |
 | `meanwhile/` | Parallel world history, 10,000 BC to today: 8 regional lanes, a fixed "now" line, 8 phases, deep-dive cards, "As taught" school thread. 2D canvas, not three.js | New (2026-10-04), not reviewed | Boss review; live check of gestures and fly-to animations (rAF untested: screen was locked) |
+| `../battle-dice/` | Dice tray for two players: 1 to 3 red dice attack, 1 to 3 blue dice defend, each side throws its own, the tray compares them. A tool, not a physics story | Approved for publication (2026-12-26) | PUBLISHED (lab/battle-dice) |
 
 Nothing is dropped without Boss's explicit decision.
 

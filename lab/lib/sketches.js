@@ -705,3 +705,41 @@ export function marsRover(p) {
   p.text(110, 196, 'not here', { tone: 'red', anchor: 'middle' });
   p.text(200, 254, 'one button: jump', { anchor: 'middle' });
 }
+
+export function battleDice(p) {
+  // The tray from the front: a frame, a divider in the middle, a red die and a blue die in the air.
+  p.poly([[62, 122], [338, 122], [386, 232], [14, 232]], { closed: true, width: 1.8 });
+  p.poly([[78, 131], [322, 131], [360, 221], [40, 221]], { closed: true });
+  p.line(197, 131, 194, 221);
+  p.line(203, 131, 206, 221);
+  p.line(14, 232, 16, 246);
+  p.line(386, 232, 384, 246);
+  p.line(16, 246, 384, 246);
+  // The contour lines printed on the felt.
+  for (const [x, y, rx, ry] of [[120, 178, 46, 20], [122, 180, 28, 11], [282, 176, 48, 22], [280, 178, 30, 12]]) {
+    p.ellipse(x, y, rx, ry, { tone: 'faint', rough: 2.4, passes: 1 });
+  }
+
+  // A die: a hexagon with three faces and the pips of each one.
+  const die = (cx, cy, s, tone) => {
+    const at = (u, v, w) => [cx + (u - v) * s * 0.87, cy + (u + v) * s * 0.5 - w * s];
+    p.shape([at(0, 0, 1), at(1, 0, 1), at(1, 0, 0), at(1, 1, 0), at(0, 1, 0), at(0, 1, 1)], { closed: true, sharp: true, tone, width: 1.8 });
+    p.line(...at(1, 1, 1), ...at(1, 0, 1), { tone });
+    p.line(...at(1, 1, 1), ...at(0, 1, 1), { tone });
+    p.line(...at(1, 1, 1), ...at(1, 1, 0), { tone });
+    for (const [u, v] of [[0.25, 0.25], [0.5, 0.5], [0.75, 0.75], [0.25, 0.75], [0.75, 0.25]]) p.dot(...at(u, v, 1), 2.6, { tone });
+    for (const [u, w] of [[0.28, 0.72], [0.72, 0.28]]) p.dot(...at(u, 1, w), 2.4, { tone });
+    p.dot(...at(1, 0.5, 0.5), 2.8, { tone });
+  };
+  p.group('rock-small', () => die(132, 74, 36, 'red'), { origin: [132, 90] });
+  p.group('rock-small', () => die(270, 58, 36, 'blue'), { origin: [270, 74] });
+  p.smooth([[34, 96], [62, 58], [92, 66]], { tone: 'red', dash: true, flow: true });
+  p.smooth([[370, 84], [342, 44], [312, 50]], { tone: 'blue', dash: true, flow: true });
+
+  // Three red dice against two blue dice, at rest along the divider.
+  for (const [x, y] of [[166, 146], [162, 170], [158, 196]]) p.rect(x, y, 16, 14, { tone: 'red', overshoot: 0.4 });
+  for (const [x, y] of [[219, 146], [222, 170]]) p.rect(x, y, 16, 14, { tone: 'blue', overshoot: 0.4 });
+
+  p.text(70, 24, 'attack', { tone: 'red' });
+  p.text(318, 24, 'defence', { tone: 'blue' });
+}

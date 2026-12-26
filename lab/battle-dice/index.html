@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Battle Dice: red attacks, blue defends | Lab | Stefano Straus</title>
+  <meta name="description" content="3D dice for two players at one table: up to three red dice for the attack, up to three blue dice for the defence. Each player throws their own, the tray compares them and counts the losses.">
+  <meta name="author" content="Stefano Straus">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../lib/intro.css">
+  <link rel="stylesheet" href="../lib/links.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../lib/importmap.js"></script>
+  <script type="module" src="../lib/intro.js"></script>
+  <script type="module" src="../lib/links.js"></script>
+  <script type="module" src="main.js"></script>
+  <link rel="canonical" href="https://straus.it/lab/battle-dice/">
+</head>
+<body>
+  <div id="stage"></div>
+  <div id="lab-loader" class="lab-loader" data-sketch="battleDice" data-seed="1662"></div>
+
+  <header class="hero">
+    <nav id="lab-links"></nav>
+    <h1>Battle Dice</h1>
+  </header>
+
+  <section class="side attack glass" id="attack" aria-label="Attack">
+    <h2>Attack<span class="loss" aria-label="Losses"></span></h2>
+    <div class="values" aria-live="polite"></div>
+    <div class="segmented" role="group" aria-label="Attack dice">
+      <button data-count="1" aria-label="1 die">1</button><button data-count="2" aria-label="2 dice">2</button><button data-count="3" aria-label="3 dice">3</button>
+    </div>
+    <button class="go">Throw</button>
+  </section>
+
+  <section class="side defence glass" id="defence" aria-label="Defence">
+    <h2>Defence<span class="loss" aria-label="Losses"></span></h2>
+    <div class="values" aria-live="polite"></div>
+    <div class="segmented" role="group" aria-label="Defence dice">
+      <button data-count="1" aria-label="1 die">1</button><button data-count="2" aria-label="2 dice">2</button><button data-count="3" aria-label="3 dice">3</button>
+    </div>
+    <button class="go">Throw</button>
+  </section>
+
+  <p class="live" id="live" aria-live="polite"></p>
+
+  <div class="tools">
+    <button class="round" id="sound" aria-label="Sound">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M15.5 9.5l5 5m0-5l-5 5"/></svg>
+    </button>
+    <button class="round" id="view" aria-label="Table view or view from above">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
+    </button>
+    <button class="round" id="about" aria-label="How it works">?</button>
+  </div>
+
+  <aside class="essay glass" id="essay" hidden>
+    <button class="round close" id="essay-close" aria-label="Close">×</button>
+    <h2>The battle</h2>
+    <p>Each side takes one, two or three dice and throws them once. The highest red die meets the highest blue die, then the second meets the second, then the third. The lower die of each pair costs its side one army. A tie goes to the defence. A die without an opponent does not count.</p>
+    <h2>Are the dice fair?</h2>
+    <p>Yes, and not because of the tumble. The six faces come from the random generator that your browser uses for cryptography, so each one has exactly the same chance. The throw is then a real rigid-body simulation, with gravity, friction and bounces off the walls and the other dice. It runs to the end before you see the first frame, and the pips are placed on each cube so that the face on top is the one that was drawn. A blank cube has no favourite side, so nothing in the motion is steered.</p>
+    <h2>What is simplified</h2>
+    <p>For the simulation the dice are cubes with sharp corners, and they feel larger and heavier than the ones in your box: gravity is slowed down so that you can follow the bounces. Throws that end with a die on its edge, or on top of another one, are thrown again before you see them, as you would do at the table.</p>
+    <h2>Sound</h2>
+    <p>Recordings of real dice, by Kenney (kenney.nl) and from OpenGameArt.org, all CC0. Each contact in the simulation plays one hit, as loud as the impact.</p>
+  </aside>
+</body>
+</html>
